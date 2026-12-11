@@ -1,0 +1,19 @@
+{
+  "model": "UnimeType/Transliteration-2.0-4B",
+  "release_tag": "v2.6",
+  "format": "MLX 6-bit affine, group size 64",
+  "model_sha256": "865e05509d57f004633a9c4c56406a2eb5106cedd6ff4530f7438a8f0d2b3bc7",
+  "chat_template_sha256": "78d80b316fff3ee43d587b08954f2e1055ad549c8ac45d956fc0f151fe0606b9",
+  "hash_verification": "Both hashes matched the downloaded SHA256SUMS manifest before measurement",
+  "hardware": "MacBook Air / Apple M4 / 24 GB unified memory",
+  "app": "LM Studio 0.4.28+2",
+  "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.14.0",
+  "loaded_context_tokens": 8192,
+  "loaded_parallel_capacity": 4,
+  "benchmark_concurrency": 1,
+  "server_model_identifier": "transliteration-2.0-4b",
+  "other_loaded_models_at_start": ["transliteration-2.0-0.8b (idle)"],
+  "model_size_bytes_reported_by_lmstudio": 3438528775,
+  "memory_consumption": null,
+  "memory_note": "Disk model size and LM Studio load estimate (3.20 GiB) are not measured peak RAM consumption"
+}
