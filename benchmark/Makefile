@@ -62,6 +62,9 @@ GOOGLE_IME_CGI_RESULTS := google_ime_cgi.json
 RESULT_DIR_V23 := result_ver2.3.0
 RESULT_DIR_V24 := result_ver2.4.0
 RESULT_DIR_PCC := result_pcc_ios
+QWEN_V1_MLX := $(RESULT_DIR_V24)/qwen3.5-9b-mlx-4bit
+QWEN_V1_EXPORTS := $(addprefix $(QWEN_V1_MLX),.json _hiragana.json _katakana.json)
+QWEN_V1_EXPORT_DEPS := export_qwen_v1_results.py run_qwen38_romaji.py $(EVAL)
 
 # Notification script to run after benchmark completion
 define run_notify
@@ -221,10 +224,19 @@ plots: ../images/plot_errorrate_vs_cost.png ../images/plot_errorrate_vs_cost_zoo
 
 pcc_comparison: PCC_IOS_COMPARISON.md ../images/plot_pcc_all_models_v1.png
 
-PCC_IOS_COMPARISON.md: generate_pcc_comparison.py import_pcc_ios.py $(RESULT_DIR_V23) $(RESULT_DIR_V24) $(RESULT_DIR_PCC)
+$(QWEN_V1_MLX).json: issue223/full-qwen35-9b.jsonl $(QWEN_V1_EXPORT_DEPS)
+	python3 export_qwen_v1_results.py $< $@ --mode romaji_direct_input
+
+$(QWEN_V1_MLX)_hiragana.json: issue223/full-qwen35-9b-hiragana.jsonl $(QWEN_V1_EXPORT_DEPS)
+	python3 export_qwen_v1_results.py $< $@ --mode hiragana_input
+
+$(QWEN_V1_MLX)_katakana.json: issue223/full-qwen35-9b-katakana.jsonl $(QWEN_V1_EXPORT_DEPS)
+	python3 export_qwen_v1_results.py $< $@ --mode katakana_input
+
+PCC_IOS_COMPARISON.md: generate_pcc_comparison.py import_pcc_ios.py $(RESULT_DIR_V23) $(RESULT_DIR_V24) $(RESULT_DIR_PCC) $(QWEN_V1_EXPORTS)
 	python3 generate_pcc_comparison.py -o $@
 
-../images/plot_pcc_all_models_v1.png: plot_pcc_all_models.py generate_pcc_comparison.py $(RESULT_DIR_V23) $(RESULT_DIR_V24) $(RESULT_DIR_PCC)
+../images/plot_pcc_all_models_v1.png: plot_pcc_all_models.py generate_pcc_comparison.py $(RESULT_DIR_V23) $(RESULT_DIR_V24) $(RESULT_DIR_PCC) $(QWEN_V1_EXPORTS)
 	python3 plot_pcc_all_models.py -o $@
 
 # plot_errorrate_vs_cost.py はスクリプト内の DATA_V24 に数値をハードコードしており
@@ -235,18 +247,18 @@ PCC_IOS_COMPARISON.md: generate_pcc_comparison.py import_pcc_ios.py $(RESULT_DIR
 ../images/plot_errorrate_vs_cost_zoomed.png: plot_errorrate_vs_cost.py
 	python3 $< --range 1 -o $@
 
-../images/plot_errorrate_vs_paramsize.png: plot_errorrate_vs_paramsize.py $(RESULT_DIR_V23) $(RESULT_DIR_V24)
+../images/plot_errorrate_vs_paramsize.png: plot_errorrate_vs_paramsize.py $(RESULT_DIR_V23) $(RESULT_DIR_V24) $(QWEN_V1_EXPORTS)
 	python3 $< -o $@
 
 ../images/plot_errorrate_vs_paramsize_zoomed.png: ../images/plot_errorrate_vs_paramsize.png
 
-../images/plot_mean_response_time.png: plot_mean_response_time.py $(RESULT_DIR_V24) $(RESULT_DIR_PCC)
+../images/plot_mean_response_time.png: plot_mean_response_time.py $(RESULT_DIR_V24) $(RESULT_DIR_PCC) $(QWEN_V1_EXPORTS)
 	python3 $< -o $@
 
-../images/plot_errorrate_vs_inputtype.png: plot_errorrate_vs_inputtype.py $(RESULT_DIR_V24) $(RESULT_DIR_PCC)
+../images/plot_errorrate_vs_inputtype.png: plot_errorrate_vs_inputtype.py $(RESULT_DIR_V24) $(RESULT_DIR_PCC) $(QWEN_V1_EXPORTS)
 	python3 $< -o $@
 
-../images/plot_errorrate_vs_inputtype_hiragana.png: plot_errorrate_vs_inputtype_hiragana.py $(RESULT_DIR_V24) $(RESULT_DIR_PCC)
+../images/plot_errorrate_vs_inputtype_hiragana.png: plot_errorrate_vs_inputtype_hiragana.py $(RESULT_DIR_V24) $(RESULT_DIR_PCC) $(QWEN_V1_EXPORTS)
 	python3 $< -o $@
 
 ../images/plot_errorrate_vs_cost_1000x600.png: ../images/plot_errorrate_vs_cost.png
