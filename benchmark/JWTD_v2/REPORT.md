@@ -291,7 +291,7 @@ Hydrogen はv2のみ実測したため、図中に「v2 only」と表示して�
 Gemini 4 Hydrogen を含む全7モデルの、v2実測値だけを比較したグラフです。
 
 ### 入力タイプ別エラー率と応答時間（1000x600 棒グラフ＋折れ線）
-v1の `images/plot_errorrate_vs_inputtype_1000x600.png` と同様の形式（棒グラフ: 入力方式別CER、折れ線: 平均レスポンス時間）で描画したグラフです。
+v1の[入力方式別グラフ](../../images/plot_errorrate_vs_inputtype_portrait.png)と同じ指標（入力方式別CERと平均応答時間）を、v2では下の棒グラフと折れ線で比較します。
 
 ![Error Rate and Response Time Comparison by Input Type (JWTD_v2)](figures-7models/plot_errorrate_vs_inputtype_jwtd_v2_1000x600.png)
 

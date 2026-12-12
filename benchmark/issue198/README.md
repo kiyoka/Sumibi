@@ -29,7 +29,7 @@
 
 ![ひらがな入力の比較](../../images/plot_errorrate_vs_inputtype_hiragana_1000x600.png)
 
-![入力方式別の比較](../../images/plot_errorrate_vs_inputtype_1000x600.png)
+![入力方式別の比較](../../images/plot_errorrate_vs_inputtype_portrait.png)
 
 ![ローマ字入力のCER・固定トークン費用の比較](../../images/plot_errorrate_vs_cost_zoomed_1000x600.png)
 

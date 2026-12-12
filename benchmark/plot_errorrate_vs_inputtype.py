@@ -14,9 +14,11 @@ import glob
 import json
 import os
 import sys
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
+from matplotlib.transforms import offset_copy
 import numpy as np
 
 # aggregate_results.pyのsummarize関数をインポート
@@ -125,7 +127,7 @@ def load_model_data(result_dir: str = "result_ver2.4.0") -> List[Dict[str, float
 def plot_errorrate_comparison(
     models_data: List[Dict[str, float]],
     output_path: str,
-    figsize: Tuple[int, int] = (14, 8)
+    figsize: Optional[Tuple[float, float]] = None,
 ):
     """
     入力タイプ別のエラー率とレスポンス時間の比較グラフを生成する。
@@ -133,7 +135,7 @@ def plot_errorrate_comparison(
     Args:
         models_data: モデルとCER、レスポンス時間のデータ
         output_path: 出力ファイルパス
-        figsize: 図のサイズ
+        figsize: 図のサイズ（インチ）。省略時はモデル数から高さを決める。
     """
     # データの準備
     models = [d['model'] for d in models_data]
@@ -146,59 +148,51 @@ def plot_errorrate_comparison(
                  for d in models_data]
 
     # グラフの設定
-    fig, ax1 = plt.subplots(figsize=figsize)
+    if figsize is None:
+        figsize = (10, max(10.5, 1.6 + len(models) * 0.34))
+    fig, error_ax = plt.subplots(figsize=figsize, layout='constrained')
+    time_ax = error_ax.twiny()
+    y = np.arange(len(models))
+    bar_height = 0.24
+    for offset, values, label, color in (
+        (-bar_height, romaji_cers, 'Romaji', 'tab:blue'),
+        (0, katakana_cers, 'Katakana', 'tab:green'),
+        (bar_height, hiragana_cers, 'Hiragana', 'tab:red'),
+    ):
+        error_ax.barh(y + offset, values, height=bar_height, label=label, color=color)
+    dots = time_ax.scatter(avg_times, y, s=28, facecolors='white', edgecolors='#222222',
+                           linewidths=1.3, label='Response time')
 
-    x = np.arange(len(models))
-    width = 0.25
+    error_ax.set_yticks(y, models, fontsize=11)
+    error_ax.set_ylim(len(models) - 0.45, -0.55)
+    error_ax.set_xlim(left=0)
+    error_ax.set_xlabel('Character error rate (%)', fontsize=11)
+    error_ax.xaxis.tick_top()
+    error_ax.xaxis.set_label_position('top')
+    error_ax.tick_params(axis='x', labelsize=10)
+    error_ax.set_axisbelow(True)
+    error_ax.grid(axis='x', color='#dddddd', linewidth=0.6)
+    error_ax.grid(axis='y', color='#eeeeee', linewidth=0.6)
 
-    # 棒グラフの作成（ローマ字、カタカナ、ひらがなの順）- 左Y軸
-    bars1 = ax1.bar(x - width, romaji_cers, width, label='Romaji Input (Error Rate)',
-                   color='tab:blue', alpha=0.7)
-    bars2 = ax1.bar(x, katakana_cers, width, label='Katakana Input (Error Rate)',
-                   color='tab:green', alpha=0.7)
-    bars3 = ax1.bar(x + width, hiragana_cers, width, label='Hiragana Input (Error Rate)',
-                   color='tab:red', alpha=0.7)
+    time_ax.set_xlim(left=0)
+    time_ax.set_xlabel('Mean response time (s)¹', fontsize=11)
+    time_ax.xaxis.tick_bottom()
+    time_ax.xaxis.set_label_position('bottom')
+    time_ax.tick_params(axis='x', labelsize=10)
+    time_ax.xaxis.set_major_locator(MaxNLocator(nbins=8))
 
-    # 左Y軸のラベルと設定
-    ax1.set_xlabel('Model', fontsize=12, fontweight='bold')
-    ax1.set_ylabel('Character Error Rate (%)', fontsize=12, fontweight='bold', color='black')
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(models, rotation=45, ha='right')
-    ax1.set_ylim(bottom=0)
-    ax1.tick_params(axis='y', labelcolor='black')
-    ax1.grid(axis='y', alpha=0.3, linestyle='--')
+    bars, _ = error_ax.get_legend_handles_labels()
+    legend_transform = offset_copy(error_ax.transAxes, fig=fig, y=37, units='points')
+    error_ax.legend(handles=[*bars, dots], loc='lower center', bbox_to_anchor=(0.5, 1),
+                    bbox_transform=legend_transform, ncols=4, frameon=False)
 
-    # 右Y軸の作成（レスポンス時間用）
-    ax2 = ax1.twinx()
-
-    # 折れ線グラフの作成（平均レスポンス時間）- 右Y軸
-    line = ax2.plot(x, avg_times, marker='o', linestyle='-',
-                    color='black', linewidth=2.5, markersize=7,
-                    label='Average Response Time', zorder=5)
-
-    # 右Y軸のラベルと設定
-    ax2.set_ylabel('Mean Response Time (sec, 95th percentile)',
-                   fontsize=12, fontweight='bold', color='black')
-    ax2.set_ylim(bottom=0)
-    ax2.tick_params(axis='y', labelcolor='black')
-
-    # タイトル
-    ax1.set_title('Error Rate and Response Time Comparison by Input Type\n' +
-                  '(Bars: Error Rate by Input Type, Line: Average Response Time)',
-                  fontsize=14, fontweight='bold', pad=20)
-
-    # 凡例の統合
-    lines_labels = [ax1.get_legend_handles_labels(), ax2.get_legend_handles_labels()]
-    lines, labels = [sum(lol, []) for lol in zip(*lines_labels)]
-
-    # 凡例を表示（エラー率3つ + レスポンス時間1つ = 計4つ）
-    ax1.legend(lines, labels, loc='upper left', fontsize=9)
-
-    # レイアウト調整
-    plt.tight_layout()
-
-    # 保存
-    plt.savefig(output_path, dpi=150, bbox_inches='tight')
+    fig.suptitle(
+        'Error rate and response time by input type — AJIMEE-Bench v1\n'
+        '¹ Average across the three input types, excluding times above each type’s p95.',
+        fontsize=13,
+    )
+    fig.savefig(output_path, dpi=150, facecolor='white')
+    plt.close(fig)
     print(f"Graph saved to: {output_path}")
 
 
@@ -218,22 +212,28 @@ def main():
     )
     parser.add_argument(
         "-s", "--size",
-        default="1000x600",
-        help="Figure size in pixels (default: 1000x600)"
+        metavar="WIDTHxHEIGHT",
+        help="Optional figure size at 100 dpi (default: portrait height based on model count)"
     )
 
     args = parser.parse_args()
 
     # サイズをパース
-    if 'x' in args.size:
-        width_px, height_px = map(int, args.size.split('x'))
-        figsize = (width_px / 100, height_px / 100)  # 100 DPI換算
-    else:
-        figsize = (10, 6)
+    figsize = None
+    if args.size:
+        try:
+            width_px, height_px = map(int, args.size.split('x'))
+            if min(width_px, height_px) <= 0:
+                raise ValueError
+        except ValueError:
+            parser.error("--size must be a positive WIDTHxHEIGHT")
+        figsize = (width_px / 100, height_px / 100)
 
     # データ読み込み
     print(f"Loading data from {args.result_dir}...")
     models_data = load_model_data(args.result_dir)
+    if not models_data:
+        parser.error("no models with all three input types found")
     print(f"Found {len(models_data)} models with all 3 input types")
 
     # グラフ生成
