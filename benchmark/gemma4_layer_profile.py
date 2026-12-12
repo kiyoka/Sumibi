@@ -18,11 +18,10 @@ from mlx_lm.models.gemma4_text import DecoderLayer, ModelArgs, logit_softcap
 from mlx_lm.utils import load_tokenizer
 import numpy as np
 
+from gemma4_inputs import CONVERTERS, prompt_tokens
 from gemma4_mask_sweep import sweep_set, sweep_masks
 from gemma4_moe_smoke import system_memory
 from jwtd_v2 import DATA_HASH, REVISION, load_dataset
-from katakana_to_romaji_converter import KatakanaToRomajiConverter
-from sumibi_typical_convert_client import conversion_messages
 
 
 class Checkpoint:
@@ -86,9 +85,9 @@ class Checkpoint:
         return self.load(layer, path)
 
 
-def samples(root, dataset):
+def samples(root, dataset, input_mode='romaji'):
     tokenizer = load_tokenizer(root)
-    convert = KatakanaToRomajiConverter().convert
+    convert = CONVERTERS[input_mode]
     entries, _ = load_dataset()
     rows = []
     if dataset in ('mask-dev', 'legacy-v1'):
@@ -97,12 +96,9 @@ def samples(root, dataset):
         selected = [e for e in entries if e['source'] == 'v2-add'][:5]
     for entry in selected:
         text = convert(entry['input'])
-        if any(c.isspace() for c in text):
-            raise ValueError(f"Unexpected whitespace in romaji: {entry['index']}")
-        messages = conversion_messages(entry.get('context_text', '') + text, text)
-        prompt = tokenizer.apply_chat_template(messages, tokenize=False,
-                                              add_generation_prompt=True, enable_thinking=False)
-        prefix = tokenizer.encode(prompt, add_special_tokens=False)
+        if not text or (input_mode == 'romaji' and any(c.isspace() for c in text)):
+            raise ValueError(f"Invalid {input_mode} input: {entry['index']}")
+        prefix = prompt_tokens(tokenizer, entry.get('context_text', ''), text)
         target = entry['expected_output'][0]
         suffix = tokenizer.encode(target, add_special_tokens=False)
         if not prefix or not suffix or tokenizer.decode(suffix) != target:
@@ -288,6 +284,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('model_dir', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--input-mode', choices=CONVERTERS, default='romaji')
     parser.add_argument('--dataset', choices=('smoke', 'legacy-v1'), default='smoke',
                         help='Five v2 additions (default), or all 200 original v1 items')
     mode = parser.add_mutually_exclusive_group()
@@ -298,6 +295,8 @@ def main():
     parser.add_argument('--batch-prefix', action='store_true',
                         help='Share the common prompt per condition and batch suffixes')
     args = parser.parse_args()
+    if args.input_mode != 'romaji' and (args.sweep or args.mask or args.probe or args.dataset != 'legacy-v1'):
+        parser.error('Kana modes require an unmasked --dataset legacy-v1 profile')
     masks = {}
     if args.batch_prefix and not args.sweep:
         parser.error('--batch-prefix requires --sweep')
@@ -346,7 +345,8 @@ def main():
         mx.set_cache_limit(128 * 2**20)
         emit('start', device=mx.device_info()['device_name'], mlx=version('mlx'),
              dataset=args.dataset, revision=REVISION, data_sha256=DATA_HASH,
-             method='teacher_forcing', mode='romaji_direct_input', reference_index=0,
+             method='teacher_forcing', input_mode=args.input_mode, reference_index=0,
+             mode='romaji_direct_input' if args.input_mode == 'romaji' else args.input_mode + '_input',
              mlx_lm=version('mlx-lm'), probe=args.probe, masks='sweep' if args.sweep else masks, **initial)
         if args.sweep:
             emit('plans', masks=masks, profile_sha256=hashlib.sha256(args.sweep.read_bytes()).hexdigest())
@@ -354,7 +354,7 @@ def main():
         watcher.start()
         try:
             checkpoint = Checkpoint(args.model_dir)
-            rows = samples(args.model_dir, args.dataset)
+            rows = samples(args.model_dir, args.dataset, args.input_mode)
             emit('cases', tokens=[(key, len(p), len(s)) for key, p, s in rows])
             if args.probe:
                 probe(checkpoint, rows, emit)

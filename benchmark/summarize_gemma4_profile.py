@@ -5,10 +5,11 @@ import json
 import math
 from pathlib import Path
 
+from gemma4_inputs import CONVERTERS
 from jwtd_v2 import DATA_HASH, REVISION, load_dataset
 
 
-def read_profile(path):
+def read_profile(path, input_mode='romaji'):
     with path.open(encoding='utf-8') as stream:
         events = [json.loads(line) for line in stream]
     if not events or events[0]['event'] != 'start' or events[-1]['event'] != 'complete':
@@ -16,8 +17,15 @@ def read_profile(path):
     start = events[0]
     if start['probe'] or start['masks']:
         raise ValueError('Expected an unmasked profile, not a probe or mask experiment')
-    if (start.get('method', 'teacher_forcing') != 'teacher_forcing'
-            or start.get('mode', 'romaji_direct_input') != 'romaji_direct_input'
+    mode = 'romaji_direct_input' if input_mode == 'romaji' else input_mode + '_input'
+    # Only the original romaji smoke profile predates the dataset metadata.
+    if input_mode != 'romaji' and (start.get('dataset') != 'legacy-v1'
+                                   or not {'method', 'reference_index', 'revision', 'data_sha256'} <= start.keys()):
+        raise ValueError('Unexpected measurement settings')
+    if (input_mode not in CONVERTERS or start.get('input_mode', 'romaji') != input_mode
+            or start.get('method', 'teacher_forcing') != 'teacher_forcing'
+            or start.get('mode', 'romaji_direct_input') != mode
+            or start.get('reference_index', 0) != 0
             or start.get('data_sha256', DATA_HASH) != DATA_HASH
             or start.get('revision', REVISION) != REVISION):
         raise ValueError('Unexpected measurement settings')
@@ -43,8 +51,8 @@ def read_profile(path):
     return cases, layers, summary
 
 
-def aggregate(path):
-    cases, layers, summary = read_profile(path)
+def aggregate(path, input_mode='romaji'):
+    cases, layers, summary = read_profile(path, input_mode)
     records = []
     for layer in layers:
         if set(layer['cases']) != {key for key, _, _ in cases}:
@@ -82,8 +90,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('log', type=Path)
     parser.add_argument('output', type=Path, help='New CSV with one row per layer/expert pair')
+    parser.add_argument('--input-mode', choices=CONVERTERS, default='romaji')
     args = parser.parse_args()
-    rows, summary = aggregate(args.log)
+    rows, summary = aggregate(args.log, args.input_mode)
     with args.output.open('x', newline='', encoding='utf-8') as output:
         writer = csv.DictWriter(output, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()

@@ -9,28 +9,14 @@ from pathlib import Path
 import threading
 import time
 
+from gemma4_inputs import CONVERTERS, prompt_tokens
 from gemma4_mask_sweep import sweep_masks, sweep_set
 from jwtd_v2 import DATA_HASH, REVISION, load_dataset
-from katakana_to_hiragana_converter import KatakanaToHiraganaConverter
-from katakana_to_romaji_converter import KatakanaToRomajiConverter
-from sumibi_typical_convert_client import conversion_messages
 
 
 PROFILE = Path(__file__).parent / 'issue225/romaji200-experts.csv'
 CONDITIONS = ('baseline', 'low_100', 'low_200', 'low_400')
 MAX_TOKENS = 96
-CONVERTERS = {
-    'romaji': KatakanaToRomajiConverter().convert,
-    'hiragana': KatakanaToHiraganaConverter().convert,
-    'katakana': lambda text: text,
-}
-
-
-def prompt_tokens(tokenizer, context, text):
-    messages = conversion_messages(context + text, text)
-    prompt = tokenizer.apply_chat_template(messages, tokenize=False,
-                                           add_generation_prompt=True, enable_thinking=False)
-    return tokenizer.encode(prompt, add_special_tokens=False)
 
 
 @contextmanager

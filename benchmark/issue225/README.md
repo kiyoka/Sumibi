@@ -2,7 +2,7 @@
 
 2026-12-12、MacBook Air M4（統合メモリ24 GiB）で[MLX 4bit版](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit/tree/0d77464eeb233a2da68ebf9d7dc4edaac7db956d)を1層ずつロードした。Routerの射影は8bit。Python 3.11.14、MLX 0.32.5、MLX-LM 0.32.2。この200件ではマスクや重みの変更は行っていない。
 
-続く実験：[通常生成の3入力方式比較（各200件）](GENERATION_200.md) ／ [同じ200件での段階的マスク](MASK_SWEEP_200.md) ／ [別の24件での段階的マスク](MASK_SWEEP.md)
+続く実験：[3入力方式からの削減候補の再選定](JOINT_PROFILE_200.md) ／ [通常生成の3入力方式比較（各200件）](GENERATION_200.md) ／ [同じ200件での段階的マスク](MASK_SWEEP_200.md) ／ [別の24件での段階的マスク](MASK_SWEEP.md)
 
 ## 何を測ったか
 
