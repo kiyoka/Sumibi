@@ -5,10 +5,9 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from gemma4_generate import CONDITIONS, MAX_TOKENS, PROFILE
+from gemma4_generate import CONDITIONS, CONVERTERS, MAX_TOKENS, PROFILE
 from gemma4_mask_sweep import sweep_masks, sweep_set
 from jwtd_v2 import DATA_HASH, REVISION, load_dataset
-from katakana_to_romaji_converter import KatakanaToRomajiConverter
 
 
 def paired(baseline, variant):
@@ -31,9 +30,16 @@ def summarize(events):
                     profile_sha256=hashlib.sha256(PROFILE.read_bytes()).hexdigest())
     if any(events[0].get(k) != v for k, v in settings.items()):
         raise ValueError('Unexpected measurement settings')
+    # Original #225 logs predate input_mode and were exclusively romaji.
+    mode = events[0].get('input_mode', 'romaji')
+    if mode not in CONVERTERS:
+        raise ValueError('Unexpected input mode')
     masks = sweep_masks(PROFILE)
     entries, utils = load_dataset()
     cases = sweep_set('legacy-v1', entries)
+    inputs = {str(e['index']): {mode: CONVERTERS[mode](e['input']),
+                                'context': e.get('context_text', ''),
+                                'references': e['expected_output']} for e in cases}
     records = [e for e in events if e['event'] in ('condition', 'case')]
     results = {}
     expected = len(cases) + 1
@@ -48,6 +54,9 @@ def summarize(events):
         for entry, row in zip(cases, rows, strict=True):
             if row['condition'] != name or row['index'] != str(entry['index']):
                 raise ValueError('Unexpected condition or case order')
+            if ('input_mode' in events[0] or 'input_text' in row) and (
+                    row.get('input_text') != inputs[row['index']][mode]):
+                raise ValueError('Unexpected input text: ' + row['index'])
             text, n = row['output'], row['generated_tokens']
             refs = entry['expected_output']
             if (not 0 <= n <= MAX_TOKENS or row['truncated'] != (n == MAX_TOKENS)
@@ -62,9 +71,6 @@ def summarize(events):
                              truncated=sum(r['truncated'] for r in rows), outputs=outputs)
         if name != 'baseline':
             results[name]['vs_baseline'] = paired(results['baseline']['outputs'], outputs)
-    convert = KatakanaToRomajiConverter().convert
-    inputs = {str(e['index']): dict(romaji=convert(e['input']), context=e.get('context_text', ''),
-                                    references=e['expected_output']) for e in cases}
     return dict(settings=events[0], elapsed_seconds=events[-1]['seconds'], inputs=inputs,
                 peak_mib=events[-1]['peak_mib'],
                 swapout_growth_mib=max(e['swapout_growth_mib'] for e in events if e['event'] == 'sample'),

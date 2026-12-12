@@ -11,6 +11,7 @@ import time
 
 from gemma4_mask_sweep import sweep_masks, sweep_set
 from jwtd_v2 import DATA_HASH, REVISION, load_dataset
+from katakana_to_hiragana_converter import KatakanaToHiraganaConverter
 from katakana_to_romaji_converter import KatakanaToRomajiConverter
 from sumibi_typical_convert_client import conversion_messages
 
@@ -18,6 +19,11 @@ from sumibi_typical_convert_client import conversion_messages
 PROFILE = Path(__file__).parent / 'issue225/romaji200-experts.csv'
 CONDITIONS = ('baseline', 'low_100', 'low_200', 'low_400')
 MAX_TOKENS = 96
+CONVERTERS = {
+    'romaji': KatakanaToRomajiConverter().convert,
+    'hiragana': KatakanaToHiraganaConverter().convert,
+    'katakana': lambda text: text,
+}
 
 
 def prompt_tokens(tokenizer, context, text):
@@ -120,14 +126,14 @@ def run(args, emit):
          mlx=version('mlx'), mlx_lm=version('mlx-lm'), dataset='legacy-v1', revision=REVISION,
          data_sha256=DATA_HASH, profile_sha256=hashlib.sha256(PROFILE.read_bytes()).hexdigest(),
          limit=args.limit, batch_size=args.batch_size, max_tokens=MAX_TOKENS,
-         resident=args.resident)
+         resident=args.resident, input_mode=args.input_mode)
     mx.set_cache_limit(128 * 2**20)
     with guard(emit):
         model, tokenizer = load_paged(args.model_dir, PROFILE, args.resident, emit)
         emit('loaded', eos=sorted(tokenizer.eos_token_ids), **memory())
-        convert = KatakanaToRomajiConverter().convert
-        prompts = [prompt_tokens(tokenizer, e.get('context_text', ''), convert(e['input']))
-                   for e in selected]
+        inputs = [CONVERTERS[args.input_mode](e['input']) for e in selected]
+        prompts = [prompt_tokens(tokenizer, e.get('context_text', ''), text)
+                   for e, text in zip(selected, inputs, strict=True)]
         for name in CONDITIONS:
             plan = masks[name]
             emit('condition', name=name, removed=sum(map(len, plan.values())))
@@ -135,7 +141,8 @@ def run(args, emit):
                 outputs = generate(model, tokenizer, prompts, args.batch_size)
                 for i, (entry, (text, size)) in enumerate(zip(selected, outputs, strict=True), 1):
                     refs = entry['expected_output']
-                    emit('case', condition=name, index=str(entry['index']), output=text,
+                    emit('case', condition=name, index=str(entry['index']), input_text=inputs[i-1],
+                         output=text,
                          generated_tokens=size, truncated=size == MAX_TOKENS,
                          min_cer=utils.calculate_MinCER(refs, text),
                          exact=utils.calculate_accuracy_at1(refs, text))
@@ -149,6 +156,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('model_dir', type=Path)
     parser.add_argument('log', type=Path)
+    parser.add_argument('--input-mode', choices=CONVERTERS, default='romaji')
     parser.add_argument('--limit', type=int, default=200)
     parser.add_argument('--batch-size', type=int, default=4)
     parser.add_argument('--resident', type=int, default=36, choices=range(4, 49))
