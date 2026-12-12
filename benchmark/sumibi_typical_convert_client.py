@@ -21,6 +21,54 @@ def remove_reasoning_tags(text):
         return ""
     return re.sub(r'<reasoning>.*?</reasoning>', '', text, flags=re.DOTALL).strip()
 
+def conversion_messages(surrounding_text, text):
+    """Build the shared Sumibi conversion prompt, including its few-shot examples."""
+    return [
+        {
+            "role": "system",
+            "content": (
+                "あなたはローマ字とひらがなを日本語に変換するアシスタントです。"
+                "ローマ字の 「nn」 は 「ん」と読んでください。"
+                "[](URL)のようなmarkdown構文は維持してください。"
+                "# や ## や ### や #### のようなmarkdown構文は維持してください。"
+                "ローマ字とひらがなの文を漢字仮名混じり文にしてください。"
+                "ローマ字の字面をそのままひらがなや漢字にするだけで、元のローマ字にない文章を作り出さないでください。"
+                "出力は変換後の一文のみ。注釈や説明は一切付けないください。"
+                "もし、入力された文章が英語の文章と判断できた場合は、日本語に翻訳してください。"
+            ),
+        },
+        {
+            "role": "user",
+            "content": (
+                "ローマ字とひらがなの文を漢字仮名混じり文にしてください。"
+                " 周辺の文章は、「こんにちは、中野です。watashi no namae ha nakano desu . どうぞよろしくお願いします。」"
+                "のような文章になっています。"
+                "周辺の文脈を見てそれに合った語彙を選んでください。: watashi no namae ha nakano desu ."
+            ),
+        },
+        {"role": "assistant", "content": "私の名前は中野です。"},
+        {
+            "role": "user",
+            "content": (
+                "ローマ字とひらがなの文を漢字仮名混じり文にしてください。"
+                "周辺の文章は、「説明はここまでです。それ以外は ikano toori desu .」"
+                "のような文章になっています。"
+                "周辺の文脈を見てそれに合った語彙を選んでください。: ikano toori desu ."
+            ),
+        },
+        {"role": "assistant", "content": "以下の通りです。"},
+        {
+            "role": "user",
+            "content": (
+                "ローマ字とひらがなの文を漢字仮名混じり文にしてください。"
+                f" 周辺の文章は、「{surrounding_text}」"
+                "のような文章になっています。"
+                f" 周辺の文脈を見てそれに合った語彙を選んでください。: {text}"
+            ),
+        },
+    ]
+
+
 class SumibiTypicalConvertClient:
     """
     このライブラリは、sumibi.elのsumibi-roman-to-kanji-with-surrounding()関数と同じプロンプトで、
@@ -74,50 +122,7 @@ class SumibiTypicalConvertClient:
         Returns:
             str: The converted Japanese text.
         """
-        messages = [
-            {
-                "role": "system",
-                "content": (
-                    "あなたはローマ字とひらがなを日本語に変換するアシスタントです。"
-                    "ローマ字の 「nn」 は 「ん」と読んでください。"
-                    "[](URL)のようなmarkdown構文は維持してください。"
-                    "# や ## や ### や #### のようなmarkdown構文は維持してください。"
-                    "ローマ字とひらがなの文を漢字仮名混じり文にしてください。"
-                    "ローマ字の字面をそのままひらがなや漢字にするだけで、元のローマ字にない文章を作り出さないでください。"
-                    "出力は変換後の一文のみ。注釈や説明は一切付けないください。"
-                    "もし、入力された文章が英語の文章と判断できた場合は、日本語に翻訳してください。"
-                ),
-            },
-            {
-                "role": "user",
-                "content": (
-                    "ローマ字とひらがなの文を漢字仮名混じり文にしてください。"
-                    " 周辺の文章は、「こんにちは、中野です。watashi no namae ha nakano desu . どうぞよろしくお願いします。」"
-                    "のような文章になっています。"
-                    "周辺の文脈を見てそれに合った語彙を選んでください。: watashi no namae ha nakano desu ."
-                ),
-            },
-            {"role": "assistant", "content": "私の名前は中野です。"},
-            {
-                "role": "user",
-                "content": (
-                    "ローマ字とひらがなの文を漢字仮名混じり文にしてください。"
-                    "周辺の文章は、「説明はここまでです。それ以外は ikano toori desu .」"
-                    "のような文章になっています。"
-                    "周辺の文脈を見てそれに合った語彙を選んでください。: ikano toori desu ."
-                ),
-            },
-            {"role": "assistant", "content": "以下の通りです。"},
-            {
-                "role": "user",
-                "content": (
-                    "ローマ字とひらがなの文を漢字仮名混じり文にしてください。"
-                    f" 周辺の文章は、「{surrounding_text}」"
-                    "のような文章になっています。"
-                    f" 周辺の文脈を見てそれに合った語彙を選んでください。: {text}"
-                ),
-            },
-        ]
+        messages = conversion_messages(surrounding_text, text)
         # Create API call parameters
         api_params = {
             "model": self.model,
