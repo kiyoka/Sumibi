@@ -40,6 +40,7 @@ MODEL_PARAM_SIZES = {
     'openai/gpt-oss-20b': 20,
     'gpt-oss-20b': 20,
     'qwen3.5-9b': 9,
+    'qwen3.5-9b-mlx-4bit': 9,
 }
 
 # モデルタイプごとのマーカー設定
@@ -229,7 +230,7 @@ def plot_data(data_romaji_direct_input, data_hiragana_input, data_katakana_input
                    marker=item['marker'], alpha=0.7, label='romaji_direct_input' if item == data_romaji_direct_input[0] else '', zorder=3)
         plt.annotate(item['name'],
                     xy=(item['param_size'], pct),
-                    xytext=(5, 5),
+                    xytext=(5, -10 if item['name'] == 'qwen3.5-9b-mlx-4bit' else 5),
                     textcoords='offset points',
                     ha='left', va='bottom', clip_on=False, fontsize=8)
 

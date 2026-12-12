@@ -1,8 +1,8 @@
-# Qwen3.5-9B・Qwen3.8-27Bのローマ字変換（Issue #223）
+# Qwen3.5-9B・Qwen3.8-27Bの日本語変換（Issue #223）
 
-2026-12-12に、旧AJIMEE-Bench（JWTD_v2/v1）の `romaji_direct_input` を、単語間に空白を入れずに計測した。**9Bは200件で文字誤り率85.44%、完全一致0件、応答中央値5.11秒だった。** 保存済みのGemma 4 26B-A4Bに対し、今回の条件では精度・応答時間ともに上回らなかった。27Bは先頭5件のみ計測した。
+2026-12-12に、旧AJIMEE-Bench（JWTD_v2/v1）で、9Bのローマ字（単語間空白なし）・ひらがな・カタカナを各200件計測した。**9Bではひらがなの文字誤り率が最も低かった（57.63%）が、3入力方式とも保存済みのGemma 4 26B-A4Bの精度には届かなかった。** 27Bはローマ字の先頭5件のみ計測した。
 
-## 9BとGemmaの全200件比較
+## 9BとGemmaの全200件比較：ローマ字
 
 | モデル | 文字誤り率（CER） | 完全一致 | 応答中央値 | p95以下の平均 | 実測 |
 |---|---:|---:|---:|---:|---|
@@ -11,6 +11,21 @@
 | Gemma 4 26B-A4B MLX（保存済み） | 44.52% | 15/200 | 2.12秒 | 2.17秒 | [JSON](../result_ver2.4.0/gemma-4-26b-a4b-it-mlx.json) |
 
 9Bは空出力・通信エラーともに0件。1件（93件目）が出力上限に達したが、除外せず集計に含めた。外れ値を除かない全200件の平均は6.00秒だった。
+
+## 9BとGemmaの全200件比較：ひらがな・カタカナ
+
+| 入力 | モデル | 文字誤り率（CER） | 完全一致 | 応答中央値 | p95以下の平均 | 実測 |
+|---|---|---:|---:|---:|---:|---|
+| ひらがな | Qwen3.5-9B MLX 4bit | 57.63% | 3/200 | 3.97秒 | 4.17秒 | [JSONL](full-qwen35-9b-hiragana.jsonl) |
+| ひらがな | Gemma 4 26B-A4B（保存済み） | 15.61% | 54/200 | 4.98秒 | 5.60秒 | [JSON](../result_ver2.4.0/gemma-4-26b-a4b_hiragana.json) |
+| ひらがな | Gemma 4 26B-A4B MLX（保存済み） | 18.28% | 55/200 | 2.12秒 | 2.21秒 | [JSON](../result_ver2.4.0/gemma-4-26b-a4b-it-mlx_hiragana.json) |
+| カタカナ | Qwen3.5-9B MLX 4bit | 71.26% | 2/200 | 3.98秒 | 4.37秒 | [JSONL](full-qwen35-9b-katakana.jsonl) |
+| カタカナ | Gemma 4 26B-A4B（保存済み） | 26.73% | 31/200 | 3.76秒 | 4.06秒 | [JSON](../result_ver2.4.0/gemma-4-26b-a4b_katakana.json) |
+| カタカナ | Gemma 4 26B-A4B MLX（保存済み） | 27.55% | 33/200 | 2.06秒 | 2.16秒 | [JSON](../result_ver2.4.0/gemma-4-26b-a4b-it-mlx_katakana.json) |
+
+9Bの追加400件は、空出力・通信エラー・出力上限到達がすべて0件だった。入力文字列と周辺文脈は、従来の計測スクリプトが各かな方式で送る内容と全件一致することをオフラインで確認した。
+
+[旧200件の入力方式別グラフ](../../images/plot_errorrate_vs_inputtype_portrait.png)には、今回の実測を `qwen3.5-9b-mlx-4bit` として掲載している。既存の `qwen3.5-9b` は上書きせず、27Bは共通5件のみのため全件比較には加えていない。
 
 ## 共通の先頭5件
 
@@ -40,6 +55,11 @@ python3 -u benchmark/run_qwen38_romaji.py --model qwen3.5-9b-mlx --template qwen
 python3 -u benchmark/run_qwen38_romaji.py --model qwen3.5-9b-mlx --template qwen3.5 \
   --lm-studio-version '0.4.28+2' --revision b455506 \
   --output benchmark/issue223/full-qwen35-9b-rerun.jsonl
+for mode in hiragana_input katakana_input; do
+  python3 -u benchmark/run_qwen38_romaji.py --model qwen3.5-9b-mlx --template qwen3.5 --mode "$mode" \
+    --lm-studio-version '0.4.28+2' --revision b455506 \
+    --output "benchmark/issue223/full-qwen35-9b-${mode%_input}-rerun.jsonl" || break
+done
 python3 -u benchmark/run_qwen38_romaji.py --model qwen3.8-27b-mlx --limit 5 \
   --lm-studio-version '0.4.28+2' --revision 6067b15 \
   --output benchmark/issue223/smoke-qwen38-27b-rerun.jsonl
