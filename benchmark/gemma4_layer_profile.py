@@ -1,5 +1,6 @@
 """Layer-streamed teacher forcing for the MLX Gemma 4 26B-A4B 4-bit checkpoint."""
 import argparse
+from dataclasses import replace
 import gc
 import hashlib
 from importlib.metadata import version
@@ -28,6 +29,11 @@ class Checkpoint:
     """Read only the selected tensors. Preserve BF16 bits without a float32 copy."""
     def __init__(self, root):
         config = json.loads((root / 'config.json').read_text())
+        self.expert_ids = config.get('sumibi_expert_ids')
+        if self.expert_ids is not None:
+            from gemma4_prune import retained, FINAL_MASK_SHA
+            if self.expert_ids != retained() or config.get('sumibi_mask_sha256') != FINAL_MASK_SHA:
+                raise ValueError('Invalid compact expert mapping')
         self.args = a = ModelArgs.from_dict(config['text_config'])
         self.q = config['quantization']
         if (a.num_hidden_layers, a.num_experts, a.top_k_experts, a.num_kv_shared_layers,
@@ -79,7 +85,9 @@ class Checkpoint:
         router = self.q[f'language_model.model.{path}.router.proj']
         if router['bits'] != 8:
             raise ValueError('Expected 8-bit router')
-        layer = DecoderLayer(self.args, idx)
+        args = self.args if self.expert_ids is None else replace(
+            self.args, num_experts=len(self.expert_ids[idx]))
+        layer = DecoderLayer(args, idx)
         nn.quantize(layer, group_size=64, bits=4, class_predicate=lambda name, mod:
                     router if name == 'router.proj' else hasattr(mod, 'to_quantized'))
         return self.load(layer, path)
@@ -354,6 +362,8 @@ def main():
         watcher.start()
         try:
             checkpoint = Checkpoint(args.model_dir)
+            if checkpoint.expert_ids is not None:
+                raise ValueError('Profiling expects original expert IDs')
             rows = samples(args.model_dir, args.dataset, args.input_mode)
             emit('cases', tokens=[(key, len(p), len(s)) for key, p, s in rows])
             if args.probe:

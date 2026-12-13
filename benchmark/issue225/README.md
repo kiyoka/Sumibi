@@ -4,6 +4,8 @@
 
 続く実験：[未使用24文で新旧候補を比較](VALIDATION_24.md) ／ [3入力方式からの削減候補の再選定](JOINT_PROFILE_200.md) ／ [通常生成の3入力方式比較（各200件）](GENERATION_200.md) ／ [同じ200件での段階的マスク](MASK_SWEEP_200.md) ／ [開発用24件での段階的マスク](MASK_SWEEP.md)
 
+[STEP 5 最終364文の評価](final/REPORT.md) ／ [STEP 6 Expertの物理削減とロード検証](PRUNED.md)
+
 ## 何を測ったか
 
 [AJIMEE-Benchの固定データ](../JWTD_v2/upstream/README.md)から `source=v1` の200件だけを取り出した。ローマ字、周辺文脈、正解候補と並び順は[既存のローマ字200件](../result_ver2.4.0/gemma-4-26b-a4b-it-mlx.json)と一致する。新版の追加428件を含む全件評価ではない。

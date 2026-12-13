@@ -16,7 +16,8 @@ class PagedExperts:
 
     def __init__(self, checkpoint, layer, experts, resident):
         self.experts = experts
-        self.slots = np.full(128, -1, dtype=np.int32)
+        n = len(checkpoint.expert_ids[layer]) if checkpoint.expert_ids else 128
+        self.slots = np.full(n, -1, dtype=np.int32)
         self.slots[resident] = np.arange(len(resident))
         self.pages = []
         for name in ('up_proj', 'gate_proj', 'down_proj'):
@@ -27,7 +28,7 @@ class PagedExperts:
                 original = getattr(projection, field)
                 dtype = {'BF16': '<u2', 'U32': '<u4'}[spec['dtype']]
                 disk = np.memmap(path, mode='r', offset=offset, dtype=dtype, shape=tuple(spec['shape']))
-                if disk.shape != original.shape or disk.shape[0] != 128 or disk.nbytes != size:
+                if disk.shape != original.shape or disk.shape[0] != n or disk.nbytes != size:
                     raise ValueError(key)
                 hot = mx.contiguous(original[mx.array(resident)])
                 mx.eval(hot)
@@ -66,10 +67,11 @@ def load_paged(root, profile, keep, emit):
                            for r in csv.DictReader(stream)]).reshape(30, 128)
     for i in range(30):
         layer = checkpoint.layer(i)
-        resident = np.argsort(-counts[i], kind='stable')[:keep].tolist()
+        freq = counts[i, checkpoint.expert_ids[i]] if checkpoint.expert_ids else counts[i]
+        resident = np.argsort(-freq, kind='stable')[:keep].tolist()
         if i == 0:
             # Force both resident and nonresident rows into the same native top-8 call.
-            ids = mx.array([[resident[:4] + sorted(set(range(128)) - set(resident))[:4]]])
+            ids = mx.array([[resident[:4] + sorted(set(range(len(freq))) - set(resident))[:4]]])
             weights = mx.full(ids.shape, 0.125, dtype=mx.bfloat16)
             x = mx.ones((1, 1, args.hidden_size), dtype=mx.bfloat16)
             expected = layer.experts(x, ids, weights)

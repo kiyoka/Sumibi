@@ -1,0 +1,21 @@
+"""Offline checks of the physical expert row layout."""
+import unittest
+
+from gemma4_prune import retained, slices
+
+
+class PruneTest(unittest.TestCase):
+    def test_shared_and_compact_rows(self):
+        ids = retained()
+        self.assertEqual(sum(map(len, ids)), 2592)
+        spec = dict(shape=[128, 2], data_offsets=[8, 520])
+        prefix = 'language_model.model.layers.0.'
+        for suffix in ('router.proj.weight', 'router.per_expert_scale',
+                       'experts.switch_glu.gate_proj.scales', 'experts.switch_glu.up_proj.biases'):
+            shape, spans = slices(prefix + suffix, spec, ids)
+            self.assertEqual(shape, [len(ids[0]), 2])
+            self.assertEqual(spans, [(8 + 4*j, 12 + 4*j) for j in ids[0]])
+        for suffix in ('router.scale', 'mlp.down_proj.weight'):
+            self.assertEqual(slices(prefix + suffix, spec, ids), ([128, 2], [(8, 520)]))
+        with self.assertRaises(ValueError):
+            slices(prefix + 'router.proj.weight', dict(spec, shape=[127, 2]), ids)
