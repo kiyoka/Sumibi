@@ -1,0 +1,566 @@
+{
+  "settings": {
+    "model": "Gemma-4-26B-88E-4bit-MLX",
+    "experts": 80,
+    "input_mode": "romaji",
+    "dataset": "v2-validation24",
+    "data_sha256": "69a0dde4c1f67b3d06268c761ee3a7b7d38680a4f1c81360cc2d4f0f120e731f",
+    "indices": [
+      "3318",
+      "447",
+      "4293",
+      "colloquial-speech-007",
+      "1098",
+      "zenzai-fb-036",
+      "2096",
+      "business-001",
+      "3626",
+      "business-022",
+      "tech-web-015",
+      "business-008",
+      "tech-web-018",
+      "803",
+      "2762",
+      "4302",
+      "3857",
+      "colloquial-speech-013",
+      "business-006",
+      "colloquial-chat-017",
+      "1795",
+      "3047",
+      "3825",
+      "business-003"
+    ],
+    "method": "greedy",
+    "batch_size": 4,
+    "max_tokens": 96,
+    "resident": 36,
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.2",
+    "blocked_slots": {
+      "0": [
+        9,
+        15,
+        21,
+        29,
+        35,
+        45,
+        49,
+        66
+      ],
+      "1": [
+        18,
+        20,
+        24,
+        34,
+        47,
+        67,
+        74,
+        76
+      ],
+      "2": [
+        4,
+        21,
+        24,
+        33,
+        37,
+        43,
+        57,
+        85
+      ],
+      "3": [
+        20,
+        28,
+        34,
+        41,
+        47,
+        55,
+        74,
+        83
+      ],
+      "4": [
+        8,
+        41,
+        46,
+        64,
+        76,
+        79,
+        83,
+        84
+      ],
+      "5": [
+        0,
+        14,
+        16,
+        44,
+        46,
+        47,
+        66,
+        80
+      ],
+      "6": [
+        3,
+        17,
+        25,
+        30,
+        36,
+        56,
+        63,
+        66
+      ],
+      "7": [
+        2,
+        17,
+        43,
+        53,
+        56,
+        62,
+        71,
+        74
+      ],
+      "8": [
+        0,
+        9,
+        13,
+        14,
+        18,
+        74,
+        80,
+        87
+      ],
+      "9": [
+        5,
+        14,
+        18,
+        30,
+        51,
+        63,
+        64,
+        80
+      ],
+      "10": [
+        4,
+        37,
+        44,
+        48,
+        57,
+        58,
+        81,
+        82
+      ],
+      "11": [
+        4,
+        6,
+        21,
+        32,
+        66,
+        73,
+        76,
+        83
+      ],
+      "12": [
+        20,
+        23,
+        27,
+        28,
+        51,
+        59,
+        66,
+        83
+      ],
+      "13": [
+        6,
+        14,
+        17,
+        26,
+        29,
+        36,
+        60,
+        83
+      ],
+      "14": [
+        12,
+        29,
+        30,
+        47,
+        56,
+        70,
+        71,
+        84
+      ],
+      "15": [
+        1,
+        21,
+        32,
+        41,
+        48,
+        70,
+        74,
+        84
+      ],
+      "16": [
+        11,
+        43,
+        44,
+        50,
+        54,
+        58,
+        76,
+        79
+      ],
+      "17": [
+        3,
+        8,
+        38,
+        52,
+        59,
+        74,
+        76,
+        79
+      ],
+      "18": [
+        14,
+        16,
+        19,
+        41,
+        42,
+        45,
+        50,
+        66
+      ],
+      "19": [
+        7,
+        17,
+        18,
+        51,
+        62,
+        70,
+        76,
+        79
+      ],
+      "20": [
+        1,
+        12,
+        44,
+        45,
+        75,
+        83,
+        85,
+        86
+      ],
+      "21": [
+        1,
+        4,
+        14,
+        20,
+        27,
+        32,
+        42,
+        84
+      ],
+      "22": [
+        32,
+        36,
+        45,
+        52,
+        69,
+        73,
+        82,
+        83
+      ],
+      "23": [
+        9,
+        23,
+        28,
+        30,
+        33,
+        41,
+        43,
+        71
+      ],
+      "24": [
+        1,
+        6,
+        13,
+        21,
+        25,
+        41,
+        58,
+        79
+      ],
+      "25": [
+        0,
+        3,
+        33,
+        46,
+        66,
+        72,
+        73,
+        77
+      ],
+      "26": [
+        5,
+        15,
+        25,
+        40,
+        48,
+        68,
+        74,
+        82
+      ],
+      "27": [
+        20,
+        22,
+        29,
+        31,
+        63,
+        64,
+        82,
+        87
+      ],
+      "28": [
+        10,
+        21,
+        26,
+        38,
+        49,
+        50,
+        65,
+        68
+      ],
+      "29": [
+        2,
+        11,
+        18,
+        24,
+        31,
+        44,
+        58,
+        77
+      ]
+    }
+  },
+  "summary": {
+    "min_cer": 0.28529855265389154,
+    "exact": 3,
+    "truncated": 0
+  },
+  "cases": [
+    {
+      "index": "3318",
+      "input_text": "kokodehatyuukunnaikokunokouwagaokonawareta.",
+      "output": "ここで、鉄君な内国の構わが思われた。",
+      "generated_tokens": 13,
+      "truncated": false,
+      "min_cer": 0.4117647058823529,
+      "exact": 0
+    },
+    {
+      "index": "447",
+      "input_text": "shikamobeigunnniha，sennsuikannniyottebunngosuidouwonukeruataridehosokusareteita.",
+      "output": "しかも、北西軍には、先水管によって文語水道を抜けるあたりで伏せられていた。",
+      "generated_tokens": 24,
+      "truncated": false,
+      "min_cer": 0.3142857142857143,
+      "exact": 0
+    },
+    {
+      "index": "4293",
+      "input_text": "maekarawakareyoutoomotteitakaratyoudoii]",
+      "output": "前は枯れようと思っていたからちょうどいい。",
+      "generated_tokens": 10,
+      "truncated": false,
+      "min_cer": 0.18181818181818182,
+      "exact": 0
+    },
+    {
+      "index": "colloquial-speech-007",
+      "input_text": "ichidomochikaettekenntoushitemimasu.",
+      "output": "一度持ち帰って検討してみます。",
+      "generated_tokens": 8,
+      "truncated": false,
+      "min_cer": 0.0,
+      "exact": 1
+    },
+    {
+      "index": "1098",
+      "input_text": "nisennrokujuuninennnojikuukonnrannniyoriichijitekinigijutsutaikeigahoukaishi,",
+      "output": "2061年目の時空混乱により一時的に技術体系が放棄し、",
+      "generated_tokens": 18,
+      "truncated": false,
+      "min_cer": 0.2692307692307692,
+      "exact": 0
+    },
+    {
+      "index": "zenzai-fb-036",
+      "input_text": "konochiikinosuidousuihakousuidatoiwareteiru.",
+      "output": "この地域の水道水は、広域水道といわれている。",
+      "generated_tokens": 12,
+      "truncated": false,
+      "min_cer": 0.25,
+      "exact": 0
+    },
+    {
+      "index": "2096",
+      "input_text": "shinnetsuhousounosoudannyakumotsutometa.",
+      "output": "新熱放出の送電用蓄電を求めた。",
+      "generated_tokens": 13,
+      "truncated": false,
+      "min_cer": 0.7692307692307693,
+      "exact": 0
+    },
+    {
+      "index": "business-001",
+      "input_text": "kaitoukekkawoshuukeishitehoukokuitashimasu.",
+      "output": "回答結果を集計して報告いたします。",
+      "generated_tokens": 8,
+      "truncated": false,
+      "min_cer": 0.0,
+      "exact": 1
+    },
+    {
+      "index": "3626",
+      "input_text": "chiriniarujuuhachikinobouennkyouwoyousurutennmonndaidearu.",
+      "output": "チリにある78キロの望遠鏡を使用する天文学である。",
+      "generated_tokens": 16,
+      "truncated": false,
+      "min_cer": 0.2608695652173913,
+      "exact": 0
+    },
+    {
+      "index": "business-022",
+      "input_text": "kakinotoorikeijoushiteorimasunode,isaihabesshiwogorannkudasai.",
+      "output": "下記のとおり形式上しておりますので、一切の別紙をごらんください。",
+      "generated_tokens": 16,
+      "truncated": false,
+      "min_cer": 0.23333333333333334,
+      "exact": 0
+    },
+    {
+      "index": "tech-web-015",
+      "input_text": "sukuri-nnshottowotottesapo-toniokutta",
+      "output": "スクリーンショットを撮ってサポートに送った",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.0,
+      "exact": 1
+    },
+    {
+      "index": "business-008",
+      "input_text": "omitsumorinonaiyouwogokakuninnnoue,gokaitoukudasai.",
+      "output": "漏れのない内容をご確認の上、ご回答ください。",
+      "generated_tokens": 11,
+      "truncated": false,
+      "min_cer": 0.30434782608695654,
+      "exact": 0
+    },
+    {
+      "index": "tech-web-018",
+      "input_text": "kaisennnojissokuchiwohakaruapuriwo3tsukurabetemita",
+      "output": "海岸の測地を測るアプリを3つ作ってみた",
+      "generated_tokens": 14,
+      "truncated": false,
+      "min_cer": 0.3,
+      "exact": 0
+    },
+    {
+      "index": "803",
+      "input_text": "nisennyonennkugatsunisanngiinnsokkishayouseishohayouseityuushiwokouhyoushita.",
+      "output": "2000年6月3日、エンジニア速報は養成中を公開表示した。",
+      "generated_tokens": 22,
+      "truncated": false,
+      "min_cer": 0.5357142857142857,
+      "exact": 0
+    },
+    {
+      "index": "2762",
+      "input_text": "tyottoshitafutyuuiyakikainofuguaide,",
+      "output": "ちょっとした注意義務違反で、",
+      "generated_tokens": 7,
+      "truncated": false,
+      "min_cer": 0.4444444444444444,
+      "exact": 0
+    },
+    {
+      "index": "4302",
+      "input_text": "dehamisakatougekarakawaguchikoniutsurusakasafujigaegakareteiru.",
+      "output": "では、三坂峠から川口にうつる坂砂風が描かれている。",
+      "generated_tokens": 19,
+      "truncated": false,
+      "min_cer": 0.4,
+      "exact": 0
+    },
+    {
+      "index": "3857",
+      "input_text": "ikkinimaaiwotsumekonndesemerusekkinnsenntaipu.",
+      "output": "一気に間合いを詰めて攻める、接近戦タイプ。",
+      "generated_tokens": 14,
+      "truncated": false,
+      "min_cer": 0.18181818181818182,
+      "exact": 0
+    },
+    {
+      "index": "colloquial-speech-013",
+      "input_text": "ishanishibouwoherasetteiwaretyattayo.",
+      "output": "医者に脂肪を減らされてやったよ。",
+      "generated_tokens": 10,
+      "truncated": false,
+      "min_cer": 0.35,
+      "exact": 0
+    },
+    {
+      "index": "business-006",
+      "input_text": "hoshoukikannnainokoshoudesunode,mushoudeshuuriitashimasu.",
+      "output": "保守機器内の故障ですので、無償で修理いたします。",
+      "generated_tokens": 12,
+      "truncated": false,
+      "min_cer": 0.125,
+      "exact": 0
+    },
+    {
+      "index": "colloquial-chat-017",
+      "input_text": "kinoukamikittanndakedodarenimokidukarenakattaw",
+      "output": "昨日髪切ったんだけど誰にも気づかれなかったわ",
+      "generated_tokens": 11,
+      "truncated": false,
+      "min_cer": 0.045454545454545456,
+      "exact": 0
+    },
+    {
+      "index": "1795",
+      "input_text": "nihajisshitoshiteichinannnijowonoseru.",
+      "output": "二冊として一軒に載せる。",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.5625,
+      "exact": 0
+    },
+    {
+      "index": "3047",
+      "input_text": "sesshoumaruikkounikuwawaru.",
+      "output": "殺生丸一国は割れる。",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.4,
+      "exact": 0
+    },
+    {
+      "index": "3825",
+      "input_text": "tougousurukotojitainozehinitsuitehakobetsuniyatteitadakukotoninarimasu.",
+      "output": "闘うこと自体、否として搬送にやっていただくことになります。",
+      "generated_tokens": 15,
+      "truncated": false,
+      "min_cer": 0.38235294117647056,
+      "exact": 0
+    },
+    {
+      "index": "business-003",
+      "input_text": "kessaiwoetekarahattyuushitekudasai.",
+      "output": "決済を以てから発注してください。",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.125,
+      "exact": 0
+    }
+  ]
+}

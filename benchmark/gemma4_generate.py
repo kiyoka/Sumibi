@@ -54,18 +54,18 @@ def guard(emit):
 
 
 @contextmanager
-def masked(model, plan):
+def masked(model, plan, *, width=128):
     import mlx.core as mx
     from mlx_lm.models.gemma4_text import Router
 
     routers = [layer.router for layer in model.layers]
-    if len(routers) != 30 or any(type(r) is not Router or r.config.num_experts != 128
+    if len(routers) != 30 or any(type(r) is not Router or r.config.num_experts != width
                                  or r.config.top_k_experts != 8 for r in routers):
         raise ValueError('Unexpected Gemma 4 router layout')
     original = [r.proj for r in routers]
     try:
         for i, ids in plan.items():
-            blocked = mx.array([j in ids for j in range(128)])
+            blocked = mx.array([j in ids for j in range(width)])
             routers[i].proj = lambda x, p=original[i], m=blocked: mx.where(m, -float('inf'), p(x))
         yield
     finally:

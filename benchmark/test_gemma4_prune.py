@@ -1,10 +1,24 @@
 """Offline checks of the physical expert row layout."""
 import unittest
 
-from gemma4_prune import retained, slices, uniform88
+from gemma4_prune import compact_rows, retained, slices, uniform88, uniform_ids
 
 
 class PruneTest(unittest.TestCase):
+    def test_recompact_88(self):
+        base = uniform88()
+        for n in (80, 64):
+            target = uniform_ids(n)
+            slots = compact_rows(base, target)
+            for i in range(30):
+                key = f'language_model.model.layers.{i}.router.per_expert_scale'
+                spec = dict(shape=[88], data_offsets=[0, 176])
+                shape, spans = slices(key, spec, slots, 88)
+                self.assertEqual(shape, [n])
+                self.assertEqual([base[i][start // 2] for start, end in spans], target[i])
+        with self.assertRaises(ValueError):
+            compact_rows([[1, 3]], [[1, 2]])
+
     def test_uniform_experts(self):
         ids = uniform88()
         self.assertEqual(len(ids), 30)

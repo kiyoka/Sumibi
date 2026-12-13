@@ -1,0 +1,4424 @@
+[
+  {
+    "surrounding_text": "男性青年誌で描くことが多いが、男性seinennshidekakukotonoriyuutoshite,dannseiseinennshiniokerudannseiyuuinoseiishiki(",
+    "henkan_text": "seinennshidekakukotonoriyuutoshite,dannseiseinennshiniokerudannseiyuuinoseiishiki(",
+    "expect": [
+      "青年誌で描くことの理由として、男性青年誌における男性優位の性意識（",
+      "青年誌で書くことの理由として、男性青年誌における男性優位の性意識（"
+    ],
+    "result": "青年誌で描くことのリユウトとして、男性青年誌における男性優位の性意識（",
+    "cer": 0.12121212121212122,
+    "at1": 0,
+    "elapsed_sec": 1.6634234160010237,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "きっかけで、漫画の仕事noiraigakuruyouni",
+    "henkan_text": "noiraigakuruyouni",
+    "expect": [
+      "の依頼が来るように"
+    ],
+    "result": "依頼が来るように",
+    "cer": 0.1111111111111111,
+    "at1": 0,
+    "elapsed_sec": 0.9197956249990966,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "２００６年７月５日、名古屋市内の６７歳nodannseikatanodozoukara,munakatashikousakuhinntoomowareruhannganado,kottouhinnsannbyakutenngatounann",
+    "henkan_text": "nodannseikatanodozoukara,munakatashikousakuhinntoomowareruhannganado,kottouhinnsannbyakutenngatounann",
+    "expect": [
+      "の男性方の土蔵から、棟方志功作品と思われる版画など、骨董品３００点が盗難",
+      "の男性方の土蔵から、棟方志功作品と思われる版画など、骨董品300点が盗難",
+      "の男性方の土蔵から、棟方志功作品と思われる版画など、骨董品三百点が盗難"
+    ],
+    "result": "のだんせいかたのどぞうから、むなかたしこうさくひんと おもわれる はんがななど、こっとうひん さんびゃくてん がとうなん",
+    "cer": 1.3055555555555556,
+    "at1": 0,
+    "elapsed_sec": 4.171478333999403,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "tatoebatyokkouzahyouheimennjounoninninotennnogenntennkara",
+    "henkan_text": "tatoebatyokkouzahyouheimennjounoninninotennnogenntennkara",
+    "expect": [
+      "例えば直交座標平面上の任意の点の原点から",
+      "たとえば直交座標平面上の任意の点の原点から"
+    ],
+    "result": "例えば、直交座表平面上の任意の点の原点から",
+    "cer": 0.1,
+    "at1": 0,
+    "elapsed_sec": 1.6711165420001635,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "主人公とすることが多く,honnsakumosono",
+    "henkan_text": ",honnsakumosono",
+    "expect": [
+      "、本作もその"
+    ],
+    "result": "、本作もその",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 0.9682984579994809,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ある。それが無かったら、その後の重要な科学的な発見は成しえなかっta.]tokojinntekinakannsouwonokoshitaga,ainnshutainnharekishiwosennkoushiteorazu,konoyounakannchigaiwoshita",
+    "henkan_text": "ta.]tokojinntekinakannsouwonokoshitaga,ainnshutainnharekishiwosennkoushiteorazu,konoyounakannchigaiwoshita",
+    "expect": [
+      "た。」と個人的な感想を残したが、アインシュタインは歴史を専攻しておらず、このような勘違いをした"
+    ],
+    "result": "た。どこ個人的な感想を残したが、アインシュタインは歴史を先攻しておらず、このような勘違いをした。",
+    "cer": 0.0851063829787234,
+    "at1": 0,
+    "elapsed_sec": 3.0878224589996535,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "deha,giinnnofutaihotokkenn",
+    "henkan_text": "deha,giinnnofutaihotokkenn",
+    "expect": [
+      "では、議員の不逮捕特権"
+    ],
+    "result": "では、義員の不退保特典",
+    "cer": 0.36363636363636365,
+    "at1": 0,
+    "elapsed_sec": 1.1670310419995076,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "配偶者の氏nihennkou,aruihafukugouseiwosenntakusurutamenihasonoyounikonninnmaenitetsudukiwookonawa",
+    "henkan_text": "nihennkou,aruihafukugouseiwosenntakusurutamenihasonoyounikonninnmaenitetsudukiwookonawa",
+    "expect": [
+      "に変更、あるいは複合姓を選択するためにはそのように婚姻前に手続きを行わ",
+      "に変更、あるいは複合姓を選択するためにはそのように婚姻前に手続きをおこなわ",
+      "に変更、あるいは複合姓を選択する為にはそのように婚姻前に手続きを行わ",
+      "に変更、あるいは複合姓を選択する為にはそのように婚姻前に手続きをおこなわ"
+    ],
+    "result": "二変更、あるいは復合姓を選択するためにはそのように婚姻前に手続きを行うわ",
+    "cer": 0.08571428571428572,
+    "at1": 0,
+    "elapsed_sec": 2.2584360830005608,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "改暦以降hashinnrekihachigatsutsuitachimoshikuhatsukiokurenokugatsutsuitachi",
+    "henkan_text": "hashinnrekihachigatsutsuitachimoshikuhatsukiokurenokugatsutsuitachi",
+    "expect": [
+      "は新暦８月１日もしくは月遅れの９月１日",
+      "は新暦八月一日もしくは月遅れの九月一日",
+      "は新暦8月1日もしくは月遅れの9月1日"
+    ],
+    "result": "八新暦は八月一、もしくは八月遅れの九月一。",
+    "cer": 0.2631578947368421,
+    "at1": 0,
+    "elapsed_sec": 1.9692848750000849,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "mitasebahennshinnberutowotenishitamonogadaredemokamennraida-ninarerutoiu,kokomadenoheiseiraida-detsuchikawaretaime-jinoshuutaiseitekinasakuhinn",
+    "henkan_text": "mitasebahennshinnberutowotenishitamonogadaredemokamennraida-ninarerutoiu,kokomadenoheiseiraida-detsuchikawaretaime-jinoshuutaiseitekinasakuhinn",
+    "expect": [
+      "満たせば変身ベルトを手にしたものが誰でも仮面ライダーになれるという、ここまでの平成ライダーで培われたイメージの集大成的な作品",
+      "満たせば変身ベルトを手にした者が誰でも仮面ライダーになれるという、ここまでの平成ライダーで培われたイメージの集大成的な作品"
+    ],
+    "result": "見せば変身ベルトを手にした者が誰でも仮面ライダーになれるという、ここまでの平成ライダーで打ち外われたイメージの主体的的な作品。",
+    "cer": 0.14754098360655737,
+    "at1": 0,
+    "elapsed_sec": 3.50764133300072,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "路線はその西端の中野駅から東京都心部を横断しtaato,sonomamahigashihoukouninobi",
+    "henkan_text": "taato,sonomamahigashihoukouninobi",
+    "expect": [
+      "た後、そのまま東方向に延び",
+      "た後、そのまま東方向に伸び",
+      "たあと、そのまま東方向に延び",
+      "たあと、そのまま東方向に伸び"
+    ],
+    "result": "通って、そのまま東方向に伸び",
+    "cer": 0.21428571428571427,
+    "at1": 0,
+    "elapsed_sec": 1.2544801250005548,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "歳だった１９６sannnennkugatsujuugonichi,yuujinnnodeni-su・makune-agahakujinnyuuetsuronnshaniyorujuurokubanngaiseiyohanekyoukaidenobakudanntero",
+    "henkan_text": "sannnennkugatsujuugonichi,yuujinnnodeni-su・makune-agahakujinnyuuetsuronnshaniyorujuurokubanngaiseiyohanekyoukaidenobakudanntero",
+    "expect": [
+      "３年９月１５日、友人のデニース・マクネーアが白人優越論者による１６番街聖ヨハネ教会での爆弾テロ",
+      "３年９月１５日、友人のデニース・マクネーアが白人優越論者による16番街聖ヨハネ教会での爆弾テロ",
+      "３年９月１５日、友人のデニース・マクネーアが白人優越論者による十六番街聖ヨハネ教会での爆弾テロ",
+      "3年9月15日、友人のデニース・マクネーアが白人優越論者による１６番街聖ヨハネ教会での爆弾テロ",
+      "3年9月15日、友人のデニース・マクネーアが白人優越論者による16番街聖ヨハネ教会での爆弾テロ",
+      "3年9月15日、友人のデニース・マクネーアが白人優越論者による十六番街聖ヨハネ教会での爆弾テロ",
+      "三年九月十五日、友人のデニース・マクネーアが白人優越論者による１６番街聖ヨハネ教会での爆弾テロ",
+      "三年九月十五日、友人のデニース・マクネーアが白人優越論者による16番街聖ヨハネ教会での爆弾テロ",
+      "三年九月十五日、友人のデニース・マクネーアが白人優越論者による十六番街聖ヨハネ教会での爆弾テロ"
+    ],
+    "result": "三年六月十五日、友人ドニース・マクニールが、人権擁護論者による六番街、西パネ協会での爆弾テロ",
+    "cer": 0.2978723404255319,
+    "at1": 0,
+    "elapsed_sec": 3.7913472919990454,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kukeijounihairetsushita",
+    "henkan_text": "kukeijounihairetsushita",
+    "expect": [
+      "矩形状に配列した"
+    ],
+    "result": "駆形状に配置した",
+    "cer": 0.25,
+    "at1": 0,
+    "elapsed_sec": 1.026373541999419,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nokennkyuute-madearutahennsuufukusokannsuuronn",
+    "henkan_text": "nokennkyuute-madearutahennsuufukusokannsuuronn",
+    "expect": [
+      "の研究テーマである多変数複素関数論",
+      "の研究テーマである多変数複素函数論"
+    ],
+    "result": "の研究テーマである多変数複層関数論",
+    "cer": 0.058823529411764705,
+    "at1": 0,
+    "elapsed_sec": 1.5442291670005943,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "また同シリーズのキャラクター商品権によるビジネスで成功woosametaru-kasuhasonoshikinnwoeizou・onnkyoukannkeinodejitarukawotyuushinntoshitagijutsukaihatsunitoushishi,eigakainitadai",
+    "henkan_text": "woosametaru-kasuhasonoshikinnwoeizou・onnkyoukannkeinodejitarukawotyuushinntoshitagijutsukaihatsunitoushishi,eigakainitadai",
+    "expect": [
+      "を収めたルーカスはその資金を映像・音響関係のデジタル化を中心とした技術開発に投資し、映画界に多大"
+    ],
+    "result": "を収めたルーカスは、その資金を映像・音響関係のデジタル化を中等とした技術開発に投資し、映画界に多大",
+    "cer": 0.041666666666666664,
+    "at1": 0,
+    "elapsed_sec": 3.4429877920010767,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "、急性中毒や、sapurimenntonosesshunadoniyorikeizokutekinikajousesshushitabaainihaikanoyou",
+    "henkan_text": "sapurimenntonosesshunadoniyorikeizokutekinikajousesshushitabaainihaikanoyou",
+    "expect": [
+      "サプリメントの摂取などにより継続的に過剰摂取した場合には以下のよう"
+    ],
+    "result": "サプリメントの摂取などにより継続的に過剰摂取した場合に以下のよう",
+    "cer": 0.030303030303030304,
+    "at1": 0,
+    "elapsed_sec": 2.0357805410003493,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "部屋新設の基準が厳格化されたこともari(koujutsu),sumoubeyanokazuhagennshoukeikou",
+    "henkan_text": "ari(koujutsu),sumoubeyanokazuhagennshoukeikou",
+    "expect": [
+      "あり（後述）、相撲部屋の数は減少傾向"
+    ],
+    "result": "あり（講述）、相撲部屋の数は減少傾向",
+    "cer": 0.05555555555555555,
+    "at1": 0,
+    "elapsed_sec": 1.6626319159986451,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "joudoshinnshuujitennga,doreniteishokusurunndesu",
+    "henkan_text": "joudoshinnshuujitennga,doreniteishokusurunndesu",
+    "expect": [
+      "浄土真宗事典が、どれに抵触するんです",
+      "浄土真宗辞典が、どれに抵触するんです"
+    ],
+    "result": "浄土真宗、どれに退食するんです。",
+    "cer": 0.3333333333333333,
+    "at1": 0,
+    "elapsed_sec": 1.5630527499997697,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "釈尊の入滅はsuusetsuaruga,",
+    "henkan_text": "suusetsuaruga,",
+    "expect": [
+      "数説あるが、"
+    ],
+    "result": "吹雪あるが、",
+    "cer": 0.3333333333333333,
+    "at1": 0,
+    "elapsed_sec": 0.9689272080013325,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "歯のないくちばしを持つこと、kataikarawomotsutamagowoumukoto,takaitaisharitsu",
+    "henkan_text": "kataikarawomotsutamagowoumukoto,takaitaisharitsu",
+    "expect": [
+      "堅い殻を持つ卵を産むこと、高い代謝率",
+      "固い殻を持つ卵を産むこと、高い代謝率",
+      "硬い殻を持つ卵を産むこと、高い代謝率",
+      "堅い殻を持つ卵を生むこと、高い代謝率",
+      "固い殻を持つ卵を生むこと、高い代謝率",
+      "硬い殻を持つ卵を生むこと、高い代謝率"
+    ],
+    "result": "硬い殻を持つ卵を産むこと、高い代謝率",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.6664394169984007,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "滞在中のshukushotoshitetsukuttashiro",
+    "henkan_text": "shukushotoshitetsukuttashiro",
+    "expect": [
+      "宿所として造った城"
+    ],
+    "result": "宿泊地として使った白",
+    "cer": 0.4444444444444444,
+    "at1": 0,
+    "elapsed_sec": 1.0481321250008477,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "公共交通機関は、basugakushiroekikaraakannkohannmade",
+    "henkan_text": "basugakushiroekikaraakannkohannmade",
+    "expect": [
+      "バスが釧路駅から阿寒湖畔まで"
+    ],
+    "result": "バスが久里浜駅（くりはまえき）から赤江港まで",
+    "cer": 1.0714285714285714,
+    "at1": 0,
+    "elapsed_sec": 1.9084753329989326,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "死刑判決を受けたスコッツボロー事件では大規模な釈放運動を行い、saishinnnouekaihouwokachitotta",
+    "henkan_text": "saishinnnouekaihouwokachitotta",
+    "expect": [
+      "再審の上解放を勝ち取った",
+      "再審のうえ解放を勝ち取った",
+      "再審の上解放を勝ちとった",
+      "再審のうえ解放を勝ちとった"
+    ],
+    "result": "最新の冤罪解放を勝ち取った",
+    "cer": 0.3076923076923077,
+    "at1": 0,
+    "elapsed_sec": 1.4742622499998106,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "遺言に従い、jikikouteinihakarenomusukodearu",
+    "henkan_text": "jikikouteinihakarenomusukodearu",
+    "expect": [
+      "次期皇帝には彼の息子である"
+    ],
+    "result": "次期皇帝にはかれの息子である。",
+    "cer": 0.23076923076923078,
+    "at1": 0,
+    "elapsed_sec": 1.2797232920001989,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "鉄道ファンによる鉄道撮影へのyokkyuunomuyaminakanetsuwoosaetai",
+    "henkan_text": "yokkyuunomuyaminakanetsuwoosaetai",
+    "expect": [
+      "欲求の無闇な過熱を抑えたい",
+      "欲求のむやみな過熱を抑えたい"
+    ],
+    "result": "急行の暗い夜間を抑えたい",
+    "cer": 0.5384615384615384,
+    "at1": 0,
+    "elapsed_sec": 1.4848256670011324,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "入学案内に経営者２世のyouseiwoutatteita",
+    "henkan_text": "youseiwoutatteita",
+    "expect": [
+      "養成を謳っていた"
+    ],
+    "result": "養成をうたっていた",
+    "cer": 0.25,
+    "at1": 0,
+    "elapsed_sec": 1.0058944169995812,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "しかしエフレムはshounennjidaihatannkidewagamamanaseikakudeari",
+    "henkan_text": "shounennjidaihatannkidewagamamanaseikakudeari",
+    "expect": [
+      "少年時代は短気でわがままな性格であり"
+    ],
+    "result": "少年時代は反抗期でわがままな性格であり",
+    "cer": 0.16666666666666666,
+    "at1": 0,
+    "elapsed_sec": 1.661702499999592,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "本人がjishinnganakattatamekyohishiteita",
+    "henkan_text": "jishinnganakattatamekyohishiteita",
+    "expect": [
+      "自信が無かったため拒否していた",
+      "自信がなかったため拒否していた",
+      "自信が無かった為拒否していた",
+      "自信がなかった為拒否していた"
+    ],
+    "result": "自信がなかったため拒否していた。",
+    "cer": 0.06666666666666667,
+    "at1": 0,
+    "elapsed_sec": 1.2075514169991948,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "設楽統（バナナマン）とは誕生日が同じであり、家族ぐるみで誕生日パーティーを開いたりba-sude-sonnguwookuttarisurunaka.",
+    "henkan_text": "ba-sude-sonnguwookuttarisurunaka.",
+    "expect": [
+      "バースデーソングを送ったりする仲。",
+      "バースデーソングを贈ったりする仲。"
+    ],
+    "result": "バースデーソングを送ったりする仲。",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.4030796669994743,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "koboreochitashushihaakinimebae,rozettodefuyuwokosu",
+    "henkan_text": "koboreochitashushihaakinimebae,rozettodefuyuwokosu",
+    "expect": [
+      "こぼれ落ちた種子は秋に芽生え、ロゼットで冬を越す",
+      "溢れ落ちた種子は秋に芽生え、ロゼットで冬を越す",
+      "零れ落ちた種子は秋に芽生え、ロゼットで冬を越す"
+    ],
+    "result": "コボレ落ちた種は秋に芽生え、露となって冬を越す。",
+    "cer": 0.4166666666666667,
+    "at1": 0,
+    "elapsed_sec": 2.1359584580004594,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "sakuhinnwotennjisurutamenisetsuritsushitabijutsukannde,sonozannshinnnagaikannha",
+    "henkan_text": "sakuhinnwotennjisurutamenisetsuritsushitabijutsukannde,sonozannshinnnagaikannha",
+    "expect": [
+      "作品を展示するために設立した美術館で、その斬新な外観は",
+      "作品を展示する為に設立した美術館で、その斬新な外観は"
+    ],
+    "result": "作品を展示するために設立した美術館で、その残心な感覚は",
+    "cer": 0.14814814814814814,
+    "at1": 0,
+    "elapsed_sec": 1.8882627500006492,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "「飛鳥」のkannjiwowakunnniateteiruyurai",
+    "henkan_text": "kannjiwowakunnniateteiruyurai",
+    "expect": [
+      "漢字を和訓に当てている由来",
+      "漢字を和訓に充てている由来"
+    ],
+    "result": "漢字を分けるに当てている由来",
+    "cer": 0.23076923076923078,
+    "at1": 0,
+    "elapsed_sec": 1.212645125000563,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "dabinifusaretaitai",
+    "henkan_text": "dabinifusaretaitai",
+    "expect": [
+      "荼毘にふされた遺体",
+      "荼毘に付された遺体"
+    ],
+    "result": "たぶん、ふされたい。",
+    "cer": 0.6666666666666666,
+    "at1": 0,
+    "elapsed_sec": 1.1507754169997497,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "gaibunokashunogakkyokuseisakudeha",
+    "henkan_text": "gaibunokashunogakkyokuseisakudeha",
+    "expect": [
+      "外部の歌手の楽曲制作では"
+    ],
+    "result": "外部の課税の逆政策では",
+    "cer": 0.5,
+    "at1": 0,
+    "elapsed_sec": 1.189983916001438,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "両ホームは挟んでいる交差点に関してtenntaishounoichi",
+    "henkan_text": "tenntaishounoichi",
+    "expect": [
+      "点対称の位置"
+    ],
+    "result": "転態状の位置",
+    "cer": 0.5,
+    "at1": 0,
+    "elapsed_sec": 0.9352052500016725,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "tehoshiitonaduketatokiita]tohonnninngaizennkatatteiru",
+    "henkan_text": "tehoshiitonaduketatokiita]tohonnninngaizennkatatteiru",
+    "expect": [
+      "て欲しいと名づけたと聞いた」と本人が以前語っている",
+      "てほしいと名付けたと聞いた」と本人が以前語っている",
+      "て欲しいと名づけたと聞いた」と本人が依然語っている",
+      "てほしいと名付けたと聞いた」と本人が依然語っている"
+    ],
+    "result": "「手押しをなずけたとき言った」と本人が以前語っている。",
+    "cer": 0.44,
+    "at1": 0,
+    "elapsed_sec": 1.9891645420011628,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ディーゼルエンジンとhatsudennkikennyounodennkimo-ta-wokumiawasetesoukousurunogatokutyoude,jisokuyonnjuugokirome-torumimannhadennkimo-ta-",
+    "henkan_text": "hatsudennkikennyounodennkimo-ta-wokumiawasetesoukousurunogatokutyoude,jisokuyonnjuugokirome-torumimannhadennkimo-ta-",
+    "expect": [
+      "発電機兼用の電気モーターを組み合わせて走行するのが特徴で、時速４５ｋｍ未満は電気モーター",
+      "発電機兼用の電気モーターを組み合わせて走行するのが特徴で、時速45km未満は電気モーター",
+      "発電機兼用の電気モーターを組み合わせて走行するのが特徴で、時速四十五km未満は電気モーター",
+      "発電機兼用の電気モーターを組み合わせて走行するのが特徴で、時速４５キロメートル未満は電気モーター",
+      "発電機兼用の電気モーターを組み合わせて走行するのが特徴で、時速45キロメートル未満は電気モーター",
+      "発電機兼用の電気モーターを組み合わせて走行するのが特徴で、時速四十五キロメートル未満は電気モーター"
+    ],
+    "result": "発電機用の電気モーターを組み合わせ、相厚するのが特徴で、自走45キロメートル未満は電気モーター",
+    "cer": 0.125,
+    "at1": 0,
+    "elapsed_sec": 2.8229913329996634,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "wokaerubekutyousennshitaissaku(honnninndann)]de,",
+    "henkan_text": "wokaerubekutyousennshitaissaku(honnninndann)]de,",
+    "expect": [
+      "を変えるべく挑戦した一作（本人談）」で、",
+      "を変えるべく挑戦した１作（本人談）」で、",
+      "を変えるべく挑戦した1作（本人談）」で、"
+    ],
+    "result": "「帰るべき超戦士第一作（本忍ダン）」で、",
+    "cer": 0.5,
+    "at1": 0,
+    "elapsed_sec": 1.8539116669999203,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ドクター・ランドへnofukushuu",
+    "henkan_text": "nofukushuu",
+    "expect": [
+      "の復讐"
+    ],
+    "result": "復習",
+    "cer": 0.6666666666666666,
+    "at1": 0,
+    "elapsed_sec": 0.7484900420004124,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "))nokoukann(soushoushitegiseikanntoiu)wosasuyougo",
+    "henkan_text": "))nokoukann(soushoushitegiseikanntoiu)wosasuyougo",
+    "expect": [
+      "））の高官（総称して議政官という）を指す用語"
+    ],
+    "result": "））の交換（相殺して犠牲勘という）を指す用語",
+    "cer": 0.3181818181818182,
+    "at1": 0,
+    "elapsed_sec": 1.931499124999391,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ha,fuseichiwozennryokushissousurumo-kuga",
+    "henkan_text": "ha,fuseichiwozennryokushissousurumo-kuga",
+    "expect": [
+      "は、不整地を全力疾走するモークが"
+    ],
+    "result": "は、不正を全力で捜査するモークが",
+    "cer": 0.3125,
+    "at1": 0,
+    "elapsed_sec": 1.5594595419988764,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "の場面で登板し現役最終dasekiwomukaetayokohamabeisuta-zunodaidasuzukitakanoriwofa-sutogoroniuchito",
+    "henkan_text": "dasekiwomukaetayokohamabeisuta-zunodaidasuzukitakanoriwofa-sutogoroniuchito",
+    "expect": [
+      "打席を迎えた横浜ベイスターズの代打鈴木尚典をファーストゴロに打ち取っ"
+    ],
+    "result": "退職を迎えた横浜ベイスターズのダイダース鈴木隆則をファーストゴールに打ち取っ",
+    "cer": 0.3235294117647059,
+    "at1": 0,
+    "elapsed_sec": 2.595275749999928,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "６５dowokoeru",
+    "henkan_text": "dowokoeru",
+    "expect": [
+      "℃を超える",
+      "度を超える"
+    ],
+    "result": "を超える",
+    "cer": 0.2,
+    "at1": 0,
+    "elapsed_sec": 0.7995619579996855,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "shatorubasugaunnkousareteitajiki",
+    "henkan_text": "shatorubasugaunnkousareteitajiki",
+    "expect": [
+      "シャトルバスが運行されていた時期"
+    ],
+    "result": "シャトルバスが運行されていた時期",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.151884875000178,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "９０年から)gappeigohafukushityou",
+    "henkan_text": ")gappeigohafukushityou",
+    "expect": [
+      "）合併後は副市長"
+    ],
+    "result": "）合併後は副市長",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 0.9869430830003694,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "は５～６チームずつのguru-puniwakareteri-gusennwookonai,ichiiga",
+    "henkan_text": "guru-puniwakareteri-gusennwookonai,ichiiga",
+    "expect": [
+      "グループに分かれてリーグ戦を行い、１位が",
+      "グループに分かれてリーグ戦を行い、1位が",
+      "グループに分かれてリーグ戦を行い、一位が",
+      "グループに分かれてリーグ戦をおこない、１位が",
+      "グループに分かれてリーグ戦をおこない、1位が",
+      "グループに分かれてリーグ戦をおこない、一位が"
+    ],
+    "result": "グループに分かれてリーグ戦を行い、一位が",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.5606264580001152,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "シーズンでamerikashijouhatsunojoseishusekihosakann",
+    "henkan_text": "amerikashijouhatsunojoseishusekihosakann",
+    "expect": [
+      "アメリカ史上初の女性首席補佐官"
+    ],
+    "result": "アメリカ史上初の女性首相候補。",
+    "cer": 0.26666666666666666,
+    "at1": 0,
+    "elapsed_sec": 1.1409499590008636,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "なると思いますので、とくにコメントは出さず、状況wotyuushishitaitoomoimasuga,saishonoiraidehadetekonakatta",
+    "henkan_text": "wotyuushishitaitoomoimasuga,saishonoiraidehadetekonakatta",
+    "expect": [
+      "を注視したいと思いますが、最初の依頼では出てこなかった"
+    ],
+    "result": "中止したいと思います。最初の依頼では出てこなかった。",
+    "cer": 0.2222222222222222,
+    "at1": 0,
+    "elapsed_sec": 1.5357307079993916,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": ",ichininnmaeninarukotode,jitadomoniseijinnishikiwofukame,konotokikarakarerahahajimetekekkonnshikakuwokouninnsare,",
+    "henkan_text": ",ichininnmaeninarukotode,jitadomoniseijinnishikiwofukame,konotokikarakarerahahajimetekekkonnshikakuwokouninnsare,",
+    "expect": [
+      "、一人前になることで、自他共に成人意識を深め、このときから彼等は初めて結婚資格を公認され、",
+      "、一人前になることで、自他共に成人意識を深め、このときから彼らは初めて結婚資格を公認され、",
+      "、一人前になることで、自他ともに成人意識を深め、このときから彼等は初めて結婚資格を公認され、",
+      "、一人前になることで、自他ともに成人意識を深め、このときから彼らは初めて結婚資格を公認され、",
+      "、一人前になることで、自他共に成人意識を深め、この時から彼等は初めて結婚資格を公認され、",
+      "、一人前になることで、自他共に成人意識を深め、この時から彼らは初めて結婚資格を公認され、",
+      "、一人前になることで、自他ともに成人意識を深め、この時から彼等は初めて結婚資格を公認され、",
+      "、一人前になることで、自他ともに成人意識を深め、この時から彼らは初めて結婚資格を公認され、"
+    ],
+    "result": "、一人前になることで、自らともに成人意識を深め、この時から彼らは初めて結婚資格を公認され、",
+    "cer": 0.022222222222222223,
+    "at1": 0,
+    "elapsed_sec": 3.091827958000067,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "setsuritsukannrennjigyoutoshite[dennwamounonakanomienaimyu-jiamu]gadennwamounonakanikaisetsusa",
+    "henkan_text": "setsuritsukannrennjigyoutoshite[dennwamounonakanomienaimyu-jiamu]gadennwamounonakanikaisetsusa",
+    "expect": [
+      "設立関連事業として「電話網の中の見えないミュージアム」が電話網の中に開設さ"
+    ],
+    "result": "設置関係業者として「電話網の中の見えないミュージアム」が電話網の中に開設さ",
+    "cer": 0.10810810810810811,
+    "at1": 0,
+    "elapsed_sec": 2.3606650839992653,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "に集金を行う事を[asagake],gyakunishinnyanishuukinnwookonaukotowo[yogake]toiu",
+    "henkan_text": "[asagake],gyakunishinnyanishuukinnwookonaukotowo[yogake]toiu",
+    "expect": [
+      "「朝駆け」、逆に深夜に集金を行う事を「夜駆け」という"
+    ],
+    "result": "「朝駆け」、逆に深夜に集金を行うことを「夜駆け」という",
+    "cer": 0.07692307692307693,
+    "at1": 0,
+    "elapsed_sec": 1.9588483749994339,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "saremasu』toiuhyougennha,ikanimowatashigadokokanosaitokaragazouwotouyoushi",
+    "henkan_text": "saremasu』toiuhyougennha,ikanimowatashigadokokanosaitokaragazouwotouyoushi",
+    "expect": [
+      "されます』と言う表現は、いかにも私がどこかのサイトから画像を盗用し",
+      "されます』と言う表現は、いかにも私が何処かのサイトから画像を盗用し",
+      "されます』という表現は、いかにも私がどこかのサイトから画像を盗用し",
+      "されます』という表現は、いかにも私が何処かのサイトから画像を盗用し",
+      "されます』と言う表現は、如何にも私がどこかのサイトから画像を盗用し",
+      "されます』と言う表現は、如何にも私が何処かのサイトから画像を盗用し",
+      "されます』という表現は、如何にも私がどこかのサイトから画像を盗用し",
+      "されます』という表現は、如何にも私が何処かのサイトから画像を盗用し"
+    ],
+    "result": "されます』という表現は、いかにも私がどこかのサイトから画像を投稿し",
+    "cer": 0.06060606060606061,
+    "at1": 0,
+    "elapsed_sec": 2.2342186249989027,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "jinnbunnkagakukennkyuukahakushi",
+    "henkan_text": "jinnbunnkagakukennkyuukahakushi",
+    "expect": [
+      "人文科学研究科博士"
+    ],
+    "result": "文部科学研究科博士",
+    "cer": 0.2222222222222222,
+    "at1": 0,
+    "elapsed_sec": 1.0350558339996496,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "naku,gamirasunodesura-soutoukarahajimetenyuudennshitatokiniha,sakugasutaffuni",
+    "henkan_text": "naku,gamirasunodesura-soutoukarahajimetenyuudennshitatokiniha,sakugasutaffuni",
+    "expect": [
+      "無く、ガミラスのデスラー総統から初めて入電した時には、作画スタッフに",
+      "なく、ガミラスのデスラー総統から初めて入電した時には、作画スタッフに",
+      "無く、ガミラスのデスラー総統から初めて入電したときには、作画スタッフに",
+      "なく、ガミラスのデスラー総統から初めて入電したときには、作画スタッフに"
+    ],
+    "result": "なく、紙送りのデスラーそうとうから始めて入電した時には、作画スタッフに",
+    "cer": 0.2647058823529412,
+    "at1": 0,
+    "elapsed_sec": 2.2242850000002363,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "koreikounozokuhennwokakukotowonanndokairaisarerumo,[gojirawokorosunogakawaisoudakara",
+    "henkan_text": "koreikounozokuhennwokakukotowonanndokairaisarerumo,[gojirawokorosunogakawaisoudakara",
+    "expect": [
+      "これ以降の続編を書くことを何度か依頼されるも、「ゴジラを殺すのがかわいそうだから",
+      "これ以降の続編を書くことを何度か依頼されるも、「ゴジラを殺すのが可哀想だから"
+    ],
+    "result": "これ以降のゾクヘンを書くことを何度も依頼されるも、「ゴジラを殺すのがかわいそうだから」",
+    "cer": 0.15,
+    "at1": 0,
+    "elapsed_sec": 2.838306499999817,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nokyoudoujisshiwohaikeinikyouryoku・rennkeikannkeinotsumikasanegaari,kennnaidemogappeimadenoshoyoukikannhasaisokudea",
+    "henkan_text": "nokyoudoujisshiwohaikeinikyouryoku・rennkeikannkeinotsumikasanegaari,kennnaidemogappeimadenoshoyoukikannhasaisokudea",
+    "expect": [
+      "の共同実施を背景に協力・連携関係の積み重ねが有り、県内でも合併までの所要期間は最速であっ",
+      "の共同実施を背景に協力・連携関係の積み重ねが有り、圏内でも合併までの所要期間は最速であっ",
+      "の共同実施を背景に協力・連携関係の積み重ねがあり、県内でも合併までの所要期間は最速であっ",
+      "の共同実施を背景に協力・連携関係の積み重ねがあり、圏内でも合併までの所要期間は最速であっ",
+      "の共同実施を背景に協力・連携関係の積み重ねが有り、県内でも合併までの所要期間は最速であっ",
+      "の共同実施を背景に協力・連携関係の積み重ねが有り、圏内でも合併までの所要期間は最速であっ",
+      "の共同実施を背景に協力・連携関係の積み重ねがあり、県内でも合併までの所要期間は最速であっ",
+      "の共同実施を背景に協力・連携関係の積み重ねがあり、圏内でも合併までの所要期間は最速であっ"
+    ],
+    "result": "の共同実地を背景に協力・連携関係の積み重ねがあり、県内でも合併までの消滅機関は最速であっ",
+    "cer": 0.11363636363636363,
+    "at1": 0,
+    "elapsed_sec": 3.149920875001044,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "koremomatazennkokudehajimeteno",
+    "henkan_text": "koremomatazennkokudehajimeteno",
+    "expect": [
+      "これもまた全国で初めての"
+    ],
+    "result": "これもまた全国で初めての",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.1431169170009525,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "本人曰く「田園気質」であり、中学２年生の頃、横浜から奈良nitennkoushi,[jibunnnoibashohakokonannda]tokannji",
+    "henkan_text": "nitennkoushi,[jibunnnoibashohakokonannda]tokannji",
+    "expect": [
+      "に転校し、「自分の居場所はここなんだ」と感じ",
+      "に転校し、「自分の居場所は此処なんだ」と感じ"
+    ],
+    "result": "二転向志、「自分の居場所はここなんだ」と感じ",
+    "cer": 0.13636363636363635,
+    "at1": 0,
+    "elapsed_sec": 1.7750334170013957,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": ",yomiuriterebi",
+    "henkan_text": ",yomiuriterebi",
+    "expect": [
+      "、よみうりテレビ",
+      "、読売テレビ",
+      "、よみうりテレビ",
+      "、よみうりTV",
+      "、読売TV"
+    ],
+    "result": "、読売テレビ",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 0.8942620409998199,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "緑茶生産においては、タンニンによる渋味を抑え、テアニンによる甘味を与えるため,tyajuwoshakouka",
+    "henkan_text": ",tyajuwoshakouka",
+    "expect": [
+      "、茶樹を遮光下"
+    ],
+    "result": "、茶を抽出するか",
+    "cer": 0.8571428571428571,
+    "at1": 0,
+    "elapsed_sec": 1.1187873340004444,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "shagekishiseiwotamochiyasukushi",
+    "henkan_text": "shagekishiseiwotamochiyasukushi",
+    "expect": [
+      "射撃姿勢を保ち易くし",
+      "射撃姿勢を保ちやすくし"
+    ],
+    "result": "下着、性質を保ちやすくし",
+    "cer": 0.45454545454545453,
+    "at1": 0,
+    "elapsed_sec": 1.2210967499995604,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "これら喪失領土や、sennryouchiniita",
+    "henkan_text": "sennryouchiniita",
+    "expect": [
+      "占領地にいた",
+      "占領地に居た"
+    ],
+    "result": "占領地に入った",
+    "cer": 0.3333333333333333,
+    "at1": 0,
+    "elapsed_sec": 0.9944720420007798,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ha-zogukanntokuga[yogenn]shitatoori,honnkyochibusshu・sutajiamudehonnruidawoutenainadokitaiwouragiri,dounennkagiridekaikosare",
+    "henkan_text": "ha-zogukanntokuga[yogenn]shitatoori,honnkyochibusshu・sutajiamudehonnruidawoutenainadokitaiwouragiri,dounennkagiridekaikosare",
+    "expect": [
+      "ハーゾグ監督が「予言」した通り、本拠地ブッシュ・スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され",
+      "ハーゾグ監督が「予言」したとおり、本拠地ブッシュ・スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され"
+    ],
+    "result": "はぞぐ監督が「よげん」したとおり、本拠地ブッシュ・スタジアムで本塁打を打えないナイキタイを裏切り、同年かギリで買い越され",
+    "cer": 0.3333333333333333,
+    "at1": 0,
+    "elapsed_sec": 4.184566459000052,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "torannpuwotewatashi,makaotojomanochikyuuseifukukeikakuwososhisuruyoutanomuga,makaotojomano",
+    "henkan_text": "torannpuwotewatashi,makaotojomanochikyuuseifukukeikakuwososhisuruyoutanomuga,makaotojomano",
+    "expect": [
+      "トランプを手渡し、マカオとジョマの地球征服計画を阻止するよう頼むが、マカオとジョマの"
+    ],
+    "result": "トランプを手にわたり、マカオとジョクマの地球征服計画を促進するよう頼むが、マカオとジョクマの",
+    "cer": 0.19047619047619047,
+    "at1": 0,
+    "elapsed_sec": 3.2833350410001003,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "chichinotennkinnnitomonai,ronndonnyaro-ma",
+    "henkan_text": "chichinotennkinnnitomonai,ronndonnyaro-ma",
+    "expect": [
+      "父の転勤に伴い、ロンドンやローマ"
+    ],
+    "result": "父の転勤に伴わない、ロンドンやローマ",
+    "cer": 0.125,
+    "at1": 0,
+    "elapsed_sec": 1.4057099999990896,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "tomonisuiheiannteibannnonaibunihanennryoutannkugamoukerare,shuyokutannkutonoaidadenennryouwoidousase,kitainojuushinnichiwoseigyosurushisutemugatousai",
+    "henkan_text": "tomonisuiheiannteibannnonaibunihanennryoutannkugamoukerare,shuyokutannkutonoaidadenennryouwoidousase,kitainojuushinnichiwoseigyosurushisutemugatousai",
+    "expect": [
+      "ともに水平安定板の内部には燃料タンクが設けられ、主翼タンクとの間で燃料を移動させ、機体の重心位置を制御するシステムが搭載"
+    ],
+    "result": "ともに水兵安定版の内部には燃料タンクが設けられ、主溶融タンクとの間で燃料を移動させ、基地の重心位置を制御するシステムが搭載",
+    "cer": 0.1,
+    "at1": 0,
+    "elapsed_sec": 3.6677716659996804,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nyu-gyarari-nokaikannnisuxwe-dennwodaihyoushite",
+    "henkan_text": "nyu-gyarari-nokaikannnisuxwe-dennwodaihyoushite",
+    "expect": [
+      "ニューギャラリーの開館にスウェーデンを代表して"
+    ],
+    "result": "ニューギャラリーの開館にスウェーデンを代表して",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.623899917000017,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "損害をkuwaetabaainioite,jikonokouinosekininnwobennshikisurunitaruchinouwosonaeteinaitokiha,sonokouinitsuitebaishousekininnwoowanaiga,sonosekininnmunouryokushawokanntokusuruhouteinogimuwooumonohabaishousekininnwo",
+    "henkan_text": "kuwaetabaainioite,jikonokouinosekininnwobennshikisurunitaruchinouwosonaeteinaitokiha,sonokouinitsuitebaishousekininnwoowanaiga,sonosekininnmunouryokushawokanntokusuruhouteinogimuwooumonohabaishousekininnwo",
+    "expect": [
+      "加えた場合において、自己の行為の責任を弁識するに足る知能を備えていない時は、その行為について賠償責任を負わないが、その責任無能力者を監督する法定の義務を負う者は賠償責任を",
+      "加えた場合において、自己の行為の責任を弁識するに足る知能を備えていないときは、その行為について賠償責任を負わないが、その責任無能力者を監督する法定の義務を負う者は賠償責任を"
+    ],
+    "result": "食わえた場合において、自己の行為の責任を弁識するに至る知能を備えていないときは、その行為について賠償責任を負わないが、その責任無能力者を勘得するほうていの義務を負う者は賠償責任を",
+    "cer": 0.10465116279069768,
+    "at1": 0,
+    "elapsed_sec": 5.449056833000213,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nikoganeironokinnitsunayoukaginnnomakuwokeisei",
+    "henkan_text": "nikoganeironokinnitsunayoukaginnnomakuwokeisei",
+    "expect": [
+      "に黄金色の均一なヨウ化銀の膜を形成",
+      "に黄金色の均一な沃化銀の膜を形成"
+    ],
+    "result": "黄金色の均一な溶融銀の膜を形成",
+    "cer": 0.1875,
+    "at1": 0,
+    "elapsed_sec": 1.5452542080001876,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": ",nipponnhatsunosuijoujettoko-suta-",
+    "henkan_text": ",nipponnhatsunosuijoujettoko-suta-",
+    "expect": [
+      "、日本初の水上ジェットコースター"
+    ],
+    "result": "、日本発の水上ジェットコースター",
+    "cer": 0.0625,
+    "at1": 0,
+    "elapsed_sec": 1.2469002079997153,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "、夫・献帝に禅譲を強要したsaini[futyuusha]tohinannshi",
+    "henkan_text": "saini[futyuusha]tohinannshi",
+    "expect": [
+      "際に「不忠者」と非難し"
+    ],
+    "result": "際に「不忠者」と非難し",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.3263705420013139,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "wotoorudourozoinijuutakuchiga",
+    "henkan_text": "wotoorudourozoinijuutakuchiga",
+    "expect": [
+      "を通る道路沿いに住宅地が"
+    ],
+    "result": "通りどおりの路地に住宅地が",
+    "cer": 0.6666666666666666,
+    "at1": 0,
+    "elapsed_sec": 1.2381381249997503,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "peteruburugugunnnokyotennatokarahokutoragahakkutsu",
+    "henkan_text": "peteruburugugunnnokyotennatokarahokutoragahakkutsu",
+    "expect": [
+      "ペテルブルグ軍の拠点跡から北斗らが発掘"
+    ],
+    "result": "ペテルブルグ軍の拠点跡から北斗が発掘",
+    "cer": 0.05263157894736842,
+    "at1": 0,
+    "elapsed_sec": 1.74678374999894,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "gunntoshitehennseishihajimetaga,kijunnniattakosakkuhahotonndoinakattanode,naimujinnminniinnbunoshikannyasekigunnnoheishi",
+    "henkan_text": "gunntoshitehennseishihajimetaga,kijunnniattakosakkuhahotonndoinakattanode,naimujinnminniinnbunoshikannyasekigunnnoheishi",
+    "expect": [
+      "軍として編成し始めたが、基準に合ったコサックは殆どいなかったので、内務人民委員部の士官や赤軍の兵士",
+      "軍として編成し始めたが、基準にあったコサックは殆どいなかったので、内務人民委員部の士官や赤軍の兵士",
+      "軍として編成し始めたが、基準に合ったコサックはほとんどいなかったので、内務人民委員部の士官や赤軍の兵士",
+      "軍として編成し始めたが、基準にあったコサックはほとんどいなかったので、内務人民委員部の士官や赤軍の兵士"
+    ],
+    "result": "軍として編成し始めたが、基準に合った工作はほとんどいなかったので、内務人民委員部の時間や政権軍の兵士",
+    "cer": 0.1568627450980392,
+    "at1": 0,
+    "elapsed_sec": 3.1049518330000865,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kannpannwakinohacchikarataikuukijuugunn",
+    "henkan_text": "kannpannwakinohacchikarataikuukijuugunn",
+    "expect": [
+      "甲板脇のハッチから対空機銃群"
+    ],
+    "result": "艦船は北の八角から対空軌道集団",
+    "cer": 0.7857142857142857,
+    "at1": 0,
+    "elapsed_sec": 1.5879082499996002,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ha[saradapann]toyobareru,mayone-zudeaetatakuannnokomagiriwohasanndasouzaipanngaseizou",
+    "henkan_text": "ha[saradapann]toyobareru,mayone-zudeaetatakuannnokomagiriwohasanndasouzaipanngaseizou",
+    "expect": [
+      "は「サラダパン」と呼ばれる、マヨネーズで和えたたくあんの細切りを挟んだ惣菜パンが製造",
+      "は「サラダパン」と呼ばれる、マヨネーズで和えた沢庵の細切りを挟んだ惣菜パンが製造"
+    ],
+    "result": "は「サラダパン」と呼ばれる、マヨネーズで和えたたくあんの小切りを挟んだ惣菜パンが製造。",
+    "cer": 0.047619047619047616,
+    "at1": 0,
+    "elapsed_sec": 2.9380862079997314,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nado,shokuseikatsunotetteiburinihakannshinnsarerarerumono",
+    "henkan_text": "nado,shokuseikatsunotetteiburinihakannshinnsarerarerumono",
+    "expect": [
+      "など、食生活の徹底ぶりには感心されられるもの",
+      "等、食生活の徹底ぶりには感心されられるもの"
+    ],
+    "result": "など、性生活の定説ぶりには関心されるもの",
+    "cer": 0.2727272727272727,
+    "at1": 0,
+    "elapsed_sec": 1.6755047500009823,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "認められる企業会計nokannkounishitagaubekikoto,nioite,kabushikigaishaha,houmushourei(kaishakeisannkisoku)desadamerutokoroniyori,",
+    "henkan_text": "nokannkounishitagaubekikoto,nioite,kabushikigaishaha,houmushourei(kaishakeisannkisoku)desadamerutokoroniyori,",
+    "expect": [
+      "の慣行に従うべきこと、において、株式会社は、法務省令（会社計算規則）で定めるところにより、"
+    ],
+    "result": "の慣行に従うべきことにおいて、株式会社は、報酬条例（会社計算規則）で定めるところににより、",
+    "cer": 0.13333333333333333,
+    "at1": 0,
+    "elapsed_sec": 2.8098098750015197,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nakeitsuigaikutsukahakkennsareteori,sauroposeidonnto",
+    "henkan_text": "nakeitsuigaikutsukahakkennsareteori,sauroposeidonnto",
+    "expect": [
+      "な頚椎がいくつか発見されており、サウロポセイドンと",
+      "な頚椎が幾つか発見されており、サウロポセイドンと",
+      "な頸椎がいくつか発見されており、サウロポセイドンと",
+      "な頸椎が幾つか発見されており、サウロポセイドンと"
+    ],
+    "result": "ナケイツイガイクツカハッケンサレテオリ、サウロポセイドント",
+    "cer": 0.8,
+    "at1": 0,
+    "elapsed_sec": 2.4200458330014953,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "keisatsuhenokokuhatsuwofukumetakeijisekininnnotsuikyuuwosusumeteiru",
+    "henkan_text": "keisatsuhenokokuhatsuwofukumetakeijisekininnnotsuikyuuwosusumeteiru",
+    "expect": [
+      "警察への告発を含めた刑事責任の追及を進めている"
+    ],
+    "result": "警察への告発を含む刑事責任の追及を勧めている。",
+    "cer": 0.17391304347826086,
+    "at1": 0,
+    "elapsed_sec": 1.7435515420002048,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "autogawaninagasarerutooohaba",
+    "henkan_text": "autogawaninagasarerutooohaba",
+    "expect": [
+      "アウト側に流されると大幅"
+    ],
+    "result": "外に流されると大はば",
+    "cer": 0.5,
+    "at1": 0,
+    "elapsed_sec": 1.168667625001035,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "aitenoashibarai",
+    "henkan_text": "aitenoashibarai",
+    "expect": [
+      "相手の足払い"
+    ],
+    "result": "相手の足払い",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 0.9036374169991177,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "昆虫型ゾイドを思念伝達で自在にコントロールし、個体ないしは群体による直接攻撃やそれらの毒性を利用した幻覚操作によって他者を支配下に置くtokushunanouryokuwoyuushiteori,supekyura-hasononouryokuwosenntoutyuudemozoufukushitekatsuyoudekiruyounihonnkiwokyoukashiteori,koreniyottehonnkitokuyuuno『gennei",
+    "henkan_text": "tokushunanouryokuwoyuushiteori,supekyura-hasononouryokuwosenntoutyuudemozoufukushitekatsuyoudekiruyounihonnkiwokyoukashiteori,koreniyottehonnkitokuyuuno『gennei",
+    "expect": [
+      "特殊な能力を有しており、スペキュラーはその能力を戦闘中でも増幅して活用できるように本機を強化しており、これによって本機特有の『幻影"
+    ],
+    "result": "特殊な能力を有しており、スペキュラーはその能力を戦闘中でも増幅して活用できるよう本気を強化しており、これにより本気特有の『幻影』",
+    "cer": 0.09230769230769231,
+    "at1": 0,
+    "elapsed_sec": 3.96332245800113,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "gorufa-toshitemoyuumeidesannjuumonakabanishitetotsuzenn",
+    "henkan_text": "gorufa-toshitemoyuumeidesannjuumonakabanishitetotsuzenn",
+    "expect": [
+      "ゴルファーとしても有名で３０も半ばにして突然",
+      "ゴルファーとしても有名で30も半ばにして突然",
+      "ゴルファーとしても有名で三十も半ばにして突然"
+    ],
+    "result": "ゴルフとしても有名で、三十、中空に致して突然",
+    "cer": 0.3181818181818182,
+    "at1": 0,
+    "elapsed_sec": 1.6678761249986565,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "made,isuraerunokannsennhasuezuunngawotsuukou",
+    "henkan_text": "made,isuraerunokannsennhasuezuunngawotsuukou",
+    "expect": [
+      "まで、イスラエルの艦船はスエズ運河を通航",
+      "まで、イスラエルの艦船はスエズ運河を通行"
+    ],
+    "result": "まで、イスラエルの艦船はスエズ運河を通過",
+    "cer": 0.05,
+    "at1": 0,
+    "elapsed_sec": 1.824482292000539,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "四国のリアクションは不自然で、hamadaha[majideitaimitaidesuyo]tohatsugenn",
+    "henkan_text": "hamadaha[majideitaimitaidesuyo]tohatsugenn",
+    "expect": [
+      "浜田は「マジで痛いみたいですよ」と発言",
+      "濱田は「マジで痛いみたいですよ」と発言",
+      "浜田は「本気で痛いみたいですよ」と発言",
+      "濱田は「本気で痛いみたいですよ」と発言"
+    ],
+    "result": "ハマダは「マジで退屈ですよ」と発言。",
+    "cer": 0.47368421052631576,
+    "at1": 0,
+    "elapsed_sec": 1.7138971250005852,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "史実をmotonishinagaramo,sorenitorawarezujiyuuna",
+    "henkan_text": "motonishinagaramo,sorenitorawarezujiyuuna",
+    "expect": [
+      "元にしながらも、それに囚われず自由な",
+      "もとにしながらも、それに囚われず自由な",
+      "基にしながらも、それに囚われず自由な",
+      "元にしながらも、それにとらわれず自由な",
+      "もとにしながらも、それにとらわれず自由な",
+      "基にしながらも、それにとらわれず自由な"
+    ],
+    "result": "元にしながらも、それに囚われず自由な",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.4904274580003403,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "motakaku,shunnsokuwobukinishikaketekurudoribura-nisupi-dodemakerukotohahotonndonaku,subayakukaradawoiretebo-ruwodasshusurukotomoshibashibamirare",
+    "henkan_text": "motakaku,shunnsokuwobukinishikaketekurudoribura-nisupi-dodemakerukotohahotonndonaku,subayakukaradawoiretebo-ruwodasshusurukotomoshibashibamirare",
+    "expect": [
+      "も高く、俊足を武器に仕掛けてくるドリブラーにスピードで負けることは殆どなく、素早く体を入れてボールを奪取することもしばしば見られ",
+      "も高く、俊足を武器に仕掛けてくるドリブラーにスピードで負けることはほとんどなく、素早く体を入れてボールを奪取することもしばしば見られ",
+      "も高く、俊足を武器に仕掛けくるドリブラーにスピードで負けることはほとんどなく、素早く体を入れてボールを奪取することもしばしば見られ",
+      "も高く、俊足を武器に仕掛けてくるドリブラーにスピードで負けることは殆どなく、素速く体を入れてボールを奪取することもしばしば見られ",
+      "も高く、俊足を武器に仕掛けてくるドリブラーにスピードで負けることはほとんどなく、素速く体を入れてボールを奪取することもしばしば見られ",
+      "も高く、俊足を武器に仕掛けくるドリブラーにスピードで負けることはほとんどなく、素速く体を入れてボールを奪取することもしばしば見られ"
+    ],
+    "result": "もたかく、瞬速を武器に仕掛けてくるドリブラーにスピードで負けることはほとんどなく、素早く体を入れ、ボールをダッシュすることもしばしば見られ",
+    "cer": 0.13636363636363635,
+    "at1": 0,
+    "elapsed_sec": 3.920278416999281,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ほか，クエン酸、シアン化水素、シュウ酸、フッ化水素,rakusann,ryuukasuiso",
+    "henkan_text": ",rakusann,ryuukasuiso",
+    "expect": [
+      "、酪酸、硫化水素"
+    ],
+    "result": "、酸化剤、硫酸塩",
+    "cer": 0.75,
+    "at1": 0,
+    "elapsed_sec": 1.1666115839998383,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "は水上見張り用の二十二号レーダーwoshagekiyounimochiirujunnbiwoshitaga,nido",
+    "henkan_text": "woshagekiyounimochiirujunnbiwoshitaga,nido",
+    "expect": [
+      "を射撃用に用いる準備をしたが、二度",
+      "を射撃用に用いる準備をしたが、２度",
+      "を射撃用に用いる準備をしたが、2度",
+      "を射撃用にもちいる準備をしたが、二度",
+      "を射撃用にもちいる準備をしたが、２度",
+      "を射撃用にもちいる準備をしたが、2度"
+    ],
+    "result": "を射撃用に持ち入れる準備をしたガ、二度",
+    "cer": 0.2222222222222222,
+    "at1": 0,
+    "elapsed_sec": 1.6297997919991758,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "コンパス航空の３社が,kononamaede",
+    "henkan_text": ",kononamaede",
+    "expect": [
+      "、この名前で"
+    ],
+    "result": "、この名前で",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 0.9216149999992922,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "デッドボールが頭wokyouda,shiboushi",
+    "henkan_text": "wokyouda,shiboushi",
+    "expect": [
+      "を強打、死亡し"
+    ],
+    "result": "を強化だ、死亡死",
+    "cer": 0.42857142857142855,
+    "at1": 0,
+    "elapsed_sec": 1.1242759169999772,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "karahagennsannkokuwokaezuni",
+    "henkan_text": "karahagennsannkokuwokaezuni",
+    "expect": [
+      "からは原産国を変えずに"
+    ],
+    "result": "殻は原産国を変えずに",
+    "cer": 0.18181818181818182,
+    "at1": 0,
+    "elapsed_sec": 1.1835998330006987,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nosennyouunnyoukann",
+    "henkan_text": "nosennyouunnyoukann",
+    "expect": [
+      "の専用運用艦"
+    ],
+    "result": "船舶用運航感",
+    "cer": 0.6666666666666666,
+    "at1": 0,
+    "elapsed_sec": 0.9478203329999815,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "釣りビジョンの『五畳半の狼』ではshikaiwotsutome,jishinnnoburogudemosonotyouka",
+    "henkan_text": "shikaiwotsutome,jishinnnoburogudemosonotyouka",
+    "expect": [
+      "司会を務め、自身のブログでもその釣果"
+    ],
+    "result": "司会を務め、自身のブログでもその動向",
+    "cer": 0.1111111111111111,
+    "at1": 0,
+    "elapsed_sec": 1.5796758330016019,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "noosusumenoshouhinnnogaiyou,naiyounadowo",
+    "henkan_text": "noosusumenoshouhinnnogaiyou,naiyounadowo",
+    "expect": [
+      "のお薦めの商品の概要、内容などを",
+      "のオススメの商品の概要、内容などを",
+      "のおすすめの商品の概要、内容などを",
+      "のお勧めの商品の概要、内容などを"
+    ],
+    "result": "のおすすめの商品概要、内容などを",
+    "cer": 0.058823529411764705,
+    "at1": 0,
+    "elapsed_sec": 1.1980032089995802,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "taga,hannnainohabatsuarasoiniyaburete,ichijiha",
+    "henkan_text": "taga,hannnainohabatsuarasoiniyaburete,ichijiha",
+    "expect": [
+      "たが、藩内の派閥争いに敗れて、一時は"
+    ],
+    "result": "だが、範囲内の派閥争いにやぶれて、一時は",
+    "cer": 0.2777777777777778,
+    "at1": 0,
+    "elapsed_sec": 1.7130877089985006,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "wochikattejoumaewokakerubashogayouisareteori,ooigawatetsudoudehakonojoumae・kagiwohannbaishite",
+    "henkan_text": "wochikattejoumaewokakerubashogayouisareteori,ooigawatetsudoudehakonojoumae・kagiwohannbaishite",
+    "expect": [
+      "を誓って錠前をかける場所が用意されており、大井川鉄道ではこの錠前・鍵を販売して",
+      "を誓って錠前をかける場所が用意されており、大井川鐵道ではこの錠前・鍵を販売して"
+    ],
+    "result": "近くって錠前をかける場所が用意されており、大い川鉄道ではこの錠前・鍵を販売して",
+    "cer": 0.07692307692307693,
+    "at1": 0,
+    "elapsed_sec": 2.7701234169999225,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ikenngawakarete",
+    "henkan_text": "ikenngawakarete",
+    "expect": [
+      "意見が分かれて"
+    ],
+    "result": "意見が分かれて",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 0.8936895419992652,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "shitemukae",
+    "henkan_text": "shitemukae",
+    "expect": [
+      "して迎え"
+    ],
+    "result": "システム改修",
+    "cer": 1.5,
+    "at1": 0,
+    "elapsed_sec": 0.962973375000729,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "似た形をしteitagasennkyuuhyakukyuujuuichinennnidaikaishuuwohodokoshi,fukugouko-na-gatasuuhaichisaregennzai",
+    "henkan_text": "teitagasennkyuuhyakukyuujuuichinennnidaikaishuuwohodokoshi,fukugouko-na-gatasuuhaichisaregennzai",
+    "expect": [
+      "ていたが１９９１年に大改修を施し、複合コーナーが多数配置され現在",
+      "ていたが1991年に大改修を施し、複合コーナーが多数配置され現在",
+      "ていたが一九九一年に大改修を施し、複合コーナーが多数配置され現在",
+      "ていたが千九百九十一年に大改修を施し、複合コーナーが多数配置され現在"
+    ],
+    "result": "であったが、千九百九十一年代改修を施し、複号コーナーが多数配置され現在",
+    "cer": 0.20588235294117646,
+    "at1": 0,
+    "elapsed_sec": 2.680520334000903,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "反論で動揺すると「目が泳ぐ」nodesuguniwakaru",
+    "henkan_text": "nodesuguniwakaru",
+    "expect": [
+      "ので直ぐに分かる",
+      "のですぐに分かる",
+      "ので直ぐにわかる",
+      "のですぐにわかる",
+      "ので直ぐに解る",
+      "のですぐに解る",
+      "ので直ぐに分る",
+      "のですぐに分る",
+      "ので直ぐに解かる",
+      "のですぐに解かる",
+      "ので直ぐに分る",
+      "のですぐに分る",
+      "ので直ぐに理解る",
+      "のですぐに理解る"
+    ],
+    "result": "のですぐにわかる",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 0.849697625000772,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "誕生日というkotode,tategojuusennchime-toruyokogojuusennchime-torunoba-sude-ke-kitonagasagojuusennchime-toruno",
+    "henkan_text": "kotode,tategojuusennchime-toruyokogojuusennchime-torunoba-sude-ke-kitonagasagojuusennchime-toruno",
+    "expect": [
+      "事で、縦５０ｃｍ横５０ｃｍのバースデーケーキと長さ５０ｃｍの",
+      "事で、縦５０センチメートル横５０センチメートルのバースデーケーキと長さ５０センチメートルの",
+      "事で、縦50cm横50cmのバースデーケーキと長さ50cmの",
+      "事で、縦五十ｃｍ横五十ｃｍのバースデーケーキと長さ五十ｃｍの",
+      "事で、縦五十センチメートル横五十センチメートルのバースデーケーキと長さ五十センチメートルの",
+      "事で、縦五十㎝横五十cmのバースデーケーキと長さ五十cmの",
+      "ことで、縦５０ｃｍ横５０ｃｍのバースデーケーキと長さ５０ｃｍの",
+      "ことで、縦５０センチメートル横５０センチメートルのバースデーケーキと長さ５０センチメートルの",
+      "ことで、縦50cm横50cmのバースデーケーキと長さ50cmの",
+      "ことで、縦五十ｃｍ横五十ｃｍのバースデーケーキと長さ五十ｃｍの",
+      "ことで、縦五十センチメートル横五十センチメートルのバースデーケーキと長さ五十センチメートルの",
+      "ことで、縦五十㎝横五十cmのバースデーケーキと長さ五十cmの"
+    ],
+    "result": "ことで、縦10センチメートル横50センチメートルのバースデーケーキと長さ50センチメートルの",
+    "cer": 0.13043478260869565,
+    "at1": 0,
+    "elapsed_sec": 2.5731753339987335,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "テレビ朝日(seisakukyoku",
+    "henkan_text": "(seisakukyoku",
+    "expect": [
+      "（制作局"
+    ],
+    "result": "（制作局）",
+    "cer": 0.25,
+    "at1": 0,
+    "elapsed_sec": 0.9225384999990638,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "hazennshuumatsu)noshiaiwofurikaeruhoka,tanntouanaunnsa-gatyuukeisakinotennkou,rennshuunomoyou,sennshu・",
+    "henkan_text": "hazennshuumatsu)noshiaiwofurikaeruhoka,tanntouanaunnsa-gatyuukeisakinotennkou,rennshuunomoyou,sennshu・",
+    "expect": [
+      "は前週末）の試合を振り返るほか、担当アナウンサーが中継先の天候、練習の模様、選手・"
+    ],
+    "result": "前週末の仕合いを振り返るほか、担当アナウンサーが中継先への転校、練習の模様、先週・",
+    "cer": 0.21951219512195122,
+    "at1": 0,
+    "elapsed_sec": 2.995851958001367,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "連動式noburasuta-kyanonnwoniki,toxu・ke-burunohasshakanounaha-pu-nn・gann(moriuchihou)wo",
+    "henkan_text": "noburasuta-kyanonnwoniki,toxu・ke-burunohasshakanounaha-pu-nn・gann(moriuchihou)wo",
+    "expect": [
+      "のブラスターキャノンを２基、トゥ・ケーブルの発射可能なハープーン・ガン（銛撃ち砲）を",
+      "のブラスターキャノンを2基、トゥ・ケーブルの発射可能なハープーン・ガン（銛撃ち砲）を",
+      "のブラスターキャノンを二基、トゥ・ケーブルの発射可能なハープーン・ガン（銛撃ち砲）を"
+    ],
+    "result": "ノブラスターキャノンを抜き、トゥ・ケーブルの発射可能なハープーン・ガン（銛打ち砲）を",
+    "cer": 0.09523809523809523,
+    "at1": 0,
+    "elapsed_sec": 2.672439541998756,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "分岐器nokeijouhakatabirakibunnkidea",
+    "henkan_text": "nokeijouhakatabirakibunnkidea",
+    "expect": [
+      "の形状は片開き分岐であっ",
+      "の形状は片開分岐であっ"
+    ],
+    "result": "の形状は可変分岐器であっ",
+    "cer": 0.2727272727272727,
+    "at1": 0,
+    "elapsed_sec": 1.25183612499859,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "taitorurogowoisshinn",
+    "henkan_text": "taitorurogowoisshinn",
+    "expect": [
+      "タイトルロゴを一新"
+    ],
+    "result": "タイトルロゴを更新",
+    "cer": 0.1111111111111111,
+    "at1": 0,
+    "elapsed_sec": 0.9006348749990138,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "京都に設置saretaheigakkouga",
+    "henkan_text": "saretaheigakkouga",
+    "expect": [
+      "された兵学校が"
+    ],
+    "result": "された併合校が",
+    "cer": 0.2857142857142857,
+    "at1": 0,
+    "elapsed_sec": 0.9803542499994364,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "shigotodeshirarerurikku・ru-binnwopurodexyu-sa-nimukaetaarubamu[",
+    "henkan_text": "shigotodeshirarerurikku・ru-binnwopurodexyu-sa-nimukaetaarubamu[",
+    "expect": [
+      "仕事で知られるリック・ルービンをプロデューサーに迎えたアルバム「"
+    ],
+    "result": "仕事で知られるリック・ルービンをプロデューサーに迎えたアルバム「",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.954511416999594,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nenn),chichinoshiniyoriatowotsugu",
+    "henkan_text": "nenn),chichinoshiniyoriatowotsugu",
+    "expect": [
+      "年）、父の死により跡を継ぐ",
+      "年）、父の死により後を継ぐ"
+    ],
+    "result": "年）、父の死により跡を継ぐ",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.2917832499988435,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "の双方で活躍し、それぞれ数多くnojushouoyobinomine-toreki",
+    "henkan_text": "nojushouoyobinomine-toreki",
+    "expect": [
+      "の受賞およびノミネート歴",
+      "の受賞及びノミネート歴"
+    ],
+    "result": "受賞およびノミネート歴",
+    "cer": 0.08333333333333333,
+    "at1": 0,
+    "elapsed_sec": 1.0988188330011326,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "zennkokukoutougakkouyakyuusennshukennkanagawataikai(ripo-ta-",
+    "henkan_text": "zennkokukoutougakkouyakyuusennshukennkanagawataikai(ripo-ta-",
+    "expect": [
+      "全国高等学校野球選手権神奈川大会（リポーター"
+    ],
+    "result": "全国高等学校や救急選手権神奈川大会（リポーター",
+    "cer": 0.13636363636363635,
+    "at1": 0,
+    "elapsed_sec": 1.6352144579996093,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "しtakennpoukaiseiwotadachini",
+    "henkan_text": "takennpoukaiseiwotadachini",
+    "expect": [
+      "た憲法改正を直ちに"
+    ],
+    "result": "武建邦改姓を正しに",
+    "cer": 0.6666666666666666,
+    "at1": 0,
+    "elapsed_sec": 1.2264735829994606,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "は各shisetsunokaisetsuwosannshou",
+    "henkan_text": "shisetsunokaisetsuwosannshou",
+    "expect": [
+      "施設の解説を参照"
+    ],
+    "result": "施設の解説を参唱",
+    "cer": 0.125,
+    "at1": 0,
+    "elapsed_sec": 0.9728856670008099,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "に失敗作となってshimattaga,onajitominoyoshiyukikanntokusakuhinndearu[dennsetsukyojinnideonn][kidousennshize-taganndamu]nitsuranaru,doukanntokudokutokunosukuinonaida-kunamonogatarini",
+    "henkan_text": "shimattaga,onajitominoyoshiyukikanntokusakuhinndearu[dennsetsukyojinnideonn][kidousennshize-taganndamu]nitsuranaru,doukanntokudokutokunosukuinonaida-kunamonogatarini",
+    "expect": [
+      "しまったが、同じ富野由悠季監督作品である「伝説巨神イデオン」「機動戦士Ｚガンダム」に連なる、同監督独特の救いのないダークな物語に",
+      "しまったが、同じ富野由悠季監督作品である「伝説巨神イデオン」「機動戦士Zガンダム」に連なる、同監督独特の救いのないダークな物語に",
+      "しまったが、おなじ富野由悠季監督作品である「伝説巨神イデオン」「機動戦士Ｚガンダム」に連なる、同監督独特の救いのないダークな物語に",
+      "しまったが、おなじ富野由悠季監督作品である「伝説巨神イデオン」「機動戦士Zガンダム」に連なる、同監督独特の救いのないダークな物語に",
+      "しまったが、同じ富野由悠季監督作品である「伝説巨神イデオン」「機動戦士Ζガンダム」に連なる、同監督独特の救いのないダークな物語に",
+      "しまったが、おなじ富野由悠季監督作品である「伝説巨神イデオン」「機動戦士Ζガンダム」に連なる、同監督独特の救いのないダークな物語に"
+    ],
+    "result": "しまったが、同じ富野良之介と創作作品である「伝説巨人イデオン」「機動戦士ゼータガンダム」に比類する、どうか得口得口の功いのない暗い物語に",
+    "cer": 0.390625,
+    "at1": 0,
+    "elapsed_sec": 4.665985374998854,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "senngohadakaikkannkara",
+    "henkan_text": "senngohadakaikkannkara",
+    "expect": [
+      "戦後裸一貫から"
+    ],
+    "result": "戦後は退退一貫から",
+    "cer": 0.42857142857142855,
+    "at1": 0,
+    "elapsed_sec": 1.0710926249994372,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ookikufukasugi,hyoumennbannni",
+    "henkan_text": "ookikufukasugi,hyoumennbannni",
+    "expect": [
+      "大きく深すぎ、表面板に",
+      "大きく深過ぎ、表面板に"
+    ],
+    "result": "大きく、ふかすぎ、表面晩に",
+    "cer": 0.36363636363636365,
+    "at1": 0,
+    "elapsed_sec": 1.3833900409990747,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "現象があるが）「とゆう」が「ちゅう」nitennjitarisurukotoha",
+    "henkan_text": "nitennjitarisurukotoha",
+    "expect": [
+      "に転じたりすることは"
+    ],
+    "result": "提示することは",
+    "cer": 0.5,
+    "at1": 0,
+    "elapsed_sec": 0.8755723340000259,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "、「私は演技が下手だ」と発言しteori,[geirekimoasaku,sennmonngakkoudenobennkyouyaressunnwouketeinainodejibunnnochikaradegannbarushikanai.ima,",
+    "henkan_text": "teori,[geirekimoasaku,sennmonngakkoudenobennkyouyaressunnwouketeinainodejibunnnochikaradegannbarushikanai.ima,",
+    "expect": [
+      "ており、「芸歴も浅く、専門学校での勉強やレッスンを受けていないので自分の力で頑張るしかない。今、"
+    ],
+    "result": "テオリ、「芸は未熟、専門学校での勉強やレッスンを受けていないので自分の力で頑張るしかない。今、",
+    "cer": 0.14583333333333334,
+    "at1": 0,
+    "elapsed_sec": 2.9101813750003203,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "代表作nikonnseigasshou",
+    "henkan_text": "nikonnseigasshou",
+    "expect": [
+      "に混声合唱"
+    ],
+    "result": "二孔成型結合",
+    "cer": 1.2,
+    "at1": 0,
+    "elapsed_sec": 0.9784925419990032,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nonaibunoyounamitooshinokikanaikuukann",
+    "henkan_text": "nonaibunoyounamitooshinokikanaikuukann",
+    "expect": [
+      "の内部のような見通しの利かない空間",
+      "の内部のような見通しのきかない空間"
+    ],
+    "result": "内部のような密閉性の高い空間",
+    "cer": 0.4117647058823529,
+    "at1": 0,
+    "elapsed_sec": 1.1390379580006993,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "sugufukukyaputennnishuuninn",
+    "henkan_text": "sugufukukyaputennnishuuninn",
+    "expect": [
+      "すぐ副キャプテンに就任"
+    ],
+    "result": "即復キャプテンに就任",
+    "cer": 0.2727272727272727,
+    "at1": 0,
+    "elapsed_sec": 1.1635282909992384,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ピアノと管弦楽のための幻想曲（後nikaiteisare",
+    "henkan_text": "nikaiteisare",
+    "expect": [
+      "に改訂され"
+    ],
+    "result": "二回提示され",
+    "cer": 0.8,
+    "at1": 0,
+    "elapsed_sec": 0.9296536660003767,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nasukunasa]deatte,[toubunnnokajousesshu]haakumade",
+    "henkan_text": "nasukunasa]deatte,[toubunnnokajousesshu]haakumade",
+    "expect": [
+      "な少なさ」であって、「糖分の過剰摂取」はあくまで"
+    ],
+    "result": "「ナスクナサ」であって、「トウブンノカジョウセッシュ」はアクマデ",
+    "cer": 0.9583333333333334,
+    "at1": 0,
+    "elapsed_sec": 2.3600935419999587,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "声優さん（白鳥由里sannfannrekigakoukoujidaikara…)toseijikannkeinokiji(wakaijibunnnityoppirishinntousakigakenikakawattajidaiari)nimotoukousurutoomoimasu",
+    "henkan_text": "sannfannrekigakoukoujidaikara…)toseijikannkeinokiji(wakaijibunnnityoppirishinntousakigakenikakawattajidaiari)nimotoukousurutoomoimasu",
+    "expect": [
+      "さんファン歴が高校時代から…）と政治関係の記事（若い時分にちょっぴり新党さきがけに関った時代有り）にも投稿すると思います"
+    ],
+    "result": "さんファンレキガコウコウジダイカラ…）とセイジカンケイノキジ（ワカイジブンニチョッピリシントウサキガケニカカワッタジダイアリ）にモトウコウスルトオモイマス",
+    "cer": 1.1,
+    "at1": 0,
+    "elapsed_sec": 5.32867058300144,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "hagirishianiyabure",
+    "henkan_text": "hagirishianiyabure",
+    "expect": [
+      "はギリシアに敗れ"
+    ],
+    "result": "はぎりしあにやぶれ",
+    "cer": 0.75,
+    "at1": 0,
+    "elapsed_sec": 1.1745287500016275,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "『吸血姫美夕』notoujoujinnbutsu",
+    "henkan_text": "notoujoujinnbutsu",
+    "expect": [
+      "の登場人物"
+    ],
+    "result": "登場人物",
+    "cer": 0.2,
+    "at1": 0,
+    "elapsed_sec": 0.7755643749987939,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": ",ichinichinoshouginobennkyoujikanngajuujikannwokoerutokotaetakotoga",
+    "henkan_text": ",ichinichinoshouginobennkyoujikanngajuujikannwokoerutokotaetakotoga",
+    "expect": [
+      "、１日の将棋の勉強時間が１０時間を超えると答えたことが",
+      "、1日の将棋の勉強時間が10時間を超えると答えたことが",
+      "、一日の将棋の勉強時間が十時間を超えると答えたことが"
+    ],
+    "result": "、一日の将棋の研究時間が十時間を超えると答えたことが",
+    "cer": 0.07692307692307693,
+    "at1": 0,
+    "elapsed_sec": 1.8576056660003815,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ムッシュ・ルモンド(chikyuusannka)ha",
+    "henkan_text": "(chikyuusannka)ha",
+    "expect": [
+      "（地球讃歌）は"
+    ],
+    "result": "（地球さんか）は",
+    "cer": 0.42857142857142855,
+    "at1": 0,
+    "elapsed_sec": 1.0337803329985036,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "jishukaisannniyorutogisenndehasuginamikukarashutsubasurugarakusenn,shikashinagarahouteitokuhyousuuwouwamawariichibuno",
+    "henkan_text": "jishukaisannniyorutogisenndehasuginamikukarashutsubasurugarakusenn,shikashinagarahouteitokuhyousuuwouwamawariichibuno",
+    "expect": [
+      "自主解散による都議選では杉並区から出馬するが落選、しかしながら法定得票数を上回り一部の"
+    ],
+    "result": "地主買い増しによる土地転用で、過剰な波及から出発するが、しかしながら法的な特許数値を上回り、一部の",
+    "cer": 0.5581395348837209,
+    "at1": 0,
+    "elapsed_sec": 3.355409542000416,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kareragayaminoshiokijinndearutokenntouwotsuketa",
+    "henkan_text": "kareragayaminoshiokijinndearutokenntouwotsuketa",
+    "expect": [
+      "彼らが闇の仕置人であると見当をつけた"
+    ],
+    "result": "彼らが矢の仕置き人であると検討をつけた。",
+    "cer": 0.2777777777777778,
+    "at1": 0,
+    "elapsed_sec": 1.6953808339985699,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "１０月からも登場するが、バッキー守岡はnisenngonennkugatsunijuurokunichinohousouwomottesotsugyou",
+    "henkan_text": "nisenngonennkugatsunijuurokunichinohousouwomottesotsugyou",
+    "expect": [
+      "２００５年９月２６日の放送をもって卒業",
+      "2005年9月26日の放送をもって卒業",
+      "二〇〇五年九月二十六日の放送をもって卒業",
+      "二千五年九月二十六日の放送をもって卒業"
+    ],
+    "result": "2556年6月26日の放送をもって卒業",
+    "cer": 0.21052631578947367,
+    "at1": 0,
+    "elapsed_sec": 1.7516413330013165,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "以外notenntaikaranoekkususennwo",
+    "henkan_text": "notenntaikaranoekkususennwo",
+    "expect": [
+      "の天体からのＸ線を",
+      "の天体からのX線を",
+      "の天体からのx線を",
+      "の天体からのｘ線を",
+      "の天体からのエックス線を"
+    ],
+    "result": "の転台からのエックス線を",
+    "cer": 0.16666666666666666,
+    "at1": 0,
+    "elapsed_sec": 1.0826637499994831,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "失態集(onnseiganarunodetyuui)nosaitokara",
+    "henkan_text": "(onnseiganarunodetyuui)nosaitokara",
+    "expect": [
+      "（音声が鳴るので注意）のサイトから"
+    ],
+    "result": "（音声が鳴るので注意）のサイトから",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.4153418330006389,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "、水害により落橋してしまったため、に鋼鈑桁nodouro・kidouheiyoukyounikakenaosareta",
+    "henkan_text": "nodouro・kidouheiyoukyounikakenaosareta",
+    "expect": [
+      "の道路・軌道併用橋に架け直された"
+    ],
+    "result": "ノドウロ・キドウヘイヨウキョウニカケナオサレタ",
+    "cer": 1.375,
+    "at1": 0,
+    "elapsed_sec": 2.281823583000005,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "[shuruihannbaigyoumennkyo]niokerusoshikihennkouno",
+    "henkan_text": "[shuruihannbaigyoumennkyo]niokerusoshikihennkouno",
+    "expect": [
+      "「酒類販売業免許」における組織変更の"
+    ],
+    "result": "「書類販売業免許」における組織変更の",
+    "cer": 0.05555555555555555,
+    "at1": 0,
+    "elapsed_sec": 1.4885464580002008,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ninnmudehakarekaramusenndeshijiwoukete",
+    "henkan_text": "ninnmudehakarekaramusenndeshijiwoukete",
+    "expect": [
+      "任務では彼から無線で指示を受けて"
+    ],
+    "result": "任務では、かれから、センサーで指示を受けて",
+    "cer": 0.5,
+    "at1": 0,
+    "elapsed_sec": 1.3623656669988122,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "信欣三らとともに移動劇団・瑞穂劇団(taiseiyokusannkaisannkanonihonnidouenngekirennmeinikamei",
+    "henkan_text": "(taiseiyokusannkaisannkanonihonnidouenngekirennmeinikamei",
+    "expect": [
+      "（大政翼賛会傘下の日本移動演劇連盟に加盟"
+    ],
+    "result": "（大正積極参加の日本移動演劇連合に命名",
+    "cer": 0.45,
+    "at1": 0,
+    "elapsed_sec": 1.7351394170000276,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "saserushuhouwohajime,shashinnnouekarakoumyouniewokaki,ifukuwo",
+    "henkan_text": "saserushuhouwohajime,shashinnnouekarakoumyouniewokaki,ifukuwo",
+    "expect": [
+      "させる手法を始め、写真の上から巧妙に絵を描き、衣服を",
+      "させる手法をはじめ、写真の上から巧妙に絵を描き、衣服を",
+      "させる手法を始め、写真の上から巧妙に絵を書き、衣服を",
+      "させる手法をはじめ、写真の上から巧妙に絵を書き、衣服を"
+    ],
+    "result": "させる手法をはじめ、写真の上から光明に絵を書き、衣服を",
+    "cer": 0.07407407407407407,
+    "at1": 0,
+    "elapsed_sec": 1.9728866250006831,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "noshinnninnwoeta",
+    "henkan_text": "noshinnninnwoeta",
+    "expect": [
+      "の信任を得た",
+      "の信認を得た"
+    ],
+    "result": "の信認を得た",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 0.9456440419999126,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ものをirerarerunowofusegunotobouhannjounoriyuukara,kannshikameragasecchisa",
+    "henkan_text": "irerarerunowofusegunotobouhannjounoriyuukara,kannshikameragasecchisa",
+    "expect": [
+      "入れられるのを防ぐのと防犯上の理由から、監視カメラが設置さ"
+    ],
+    "result": "入れられるのを防ぐ盗犯防止の理由から、監視カメラが設置さ",
+    "cer": 0.13793103448275862,
+    "at1": 0,
+    "elapsed_sec": 2.078050500000245,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ijoudetoujou.saigononannkannnifusawashiku,fannta,geroppa",
+    "henkan_text": "ijoudetoujou.saigononannkannnifusawashiku,fannta,geroppa",
+    "expect": [
+      "以上で登場。最後の難関に相応しく、ファンタ、ゲロッパ",
+      "以上で登場。最後の難関にふさわしく、ファンタ、ゲロッパ"
+    ],
+    "result": "以上で登城。最後の難関にふさわしく、ファンタ、ゲロッパ",
+    "cer": 0.037037037037037035,
+    "at1": 0,
+    "elapsed_sec": 2.1270772500010935,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "たが、採取によって漁場が荒れるなどの漁業への影響gahasseishitakotonadokarajojonikiseigasusumi,setonaikaidehazennmennkiseimo",
+    "henkan_text": "gahasseishitakotonadokarajojonikiseigasusumi,setonaikaidehazennmennkiseimo",
+    "expect": [
+      "が発生したことなどから徐々に規制が進み、瀬戸内海では全面規制も"
+    ],
+    "result": "が発生したことなどから、情情に規制が進み、瀬戸内海では全面規制も",
+    "cer": 0.0967741935483871,
+    "at1": 0,
+    "elapsed_sec": 2.4882364999994024,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "raibarushadeattatoyotanovittsu,honndanofittogateinennpiseiwouchidashitebakuhatsutekininnkiwoeteitajikini,supo-tsuseiwo",
+    "henkan_text": "raibarushadeattatoyotanovittsu,honndanofittogateinennpiseiwouchidashitebakuhatsutekininnkiwoeteitajikini,supo-tsuseiwo",
+    "expect": [
+      "ライバル車であったトヨタのヴィッツ、ホンダのフィットが低燃費性を打ち出して爆発的人気を得ていた時期に、スポーツ性を"
+    ],
+    "result": "ライバルであったトヨタのヴィッツ、ホンダのフィットが、次々新しいモデルを打ち出して爆発的な人気を得ていた時期に、スポーツ性を",
+    "cer": 0.19298245614035087,
+    "at1": 0,
+    "elapsed_sec": 3.3059262499991746,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "アッバース朝５代目カリフnitsukaeta",
+    "henkan_text": "nitsukaeta",
+    "expect": [
+      "に仕えた"
+    ],
+    "result": "使えた",
+    "cer": 0.5,
+    "at1": 0,
+    "elapsed_sec": 0.7699658330002421,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kyuuzoushi,zennkokudemozerosennpuramoderuwohatsubaishiteirume-ka-noseisanngaoitsukazu,ichijitekininyuukamachijoutaininarunado",
+    "henkan_text": "kyuuzoushi,zennkokudemozerosennpuramoderuwohatsubaishiteirume-ka-noseisanngaoitsukazu,ichijitekininyuukamachijoutaininarunado",
+    "expect": [
+      "急増し、全国でも零戦プラモデルを発売しているメーカーの生産が追い付かず、一時的に入荷待ち状態になるなど",
+      "急増し、全国でもゼロ戦プラモデルを発売しているメーカーの生産が追い付かず、一時的に入荷待ち状態になるなど",
+      "急増し、全国でも零戦プラモデルを発売しているメーカーの生産が追いつかず、一時的に入荷待ち状態になるなど",
+      "急増し、全国でもゼロ戦プラモデルを発売しているメーカーの生産が追いつかず、一時的に入荷待ち状態になるなど"
+    ],
+    "result": "旧装置、全国でもゼロセンチプラモデルを販売しているメーカーの生産が遅れず、一時的に入荷待ち状態になるなど",
+    "cer": 0.21153846153846154,
+    "at1": 0,
+    "elapsed_sec": 2.9744707500012737,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "はブルジョワ国家のsaishuudannkaitosareruga,jissaihaburujoaji-nojoushoukinishutsugennshi,jinnminntouhyouyafutsuusennkyonadominnshushugiyouinnwofukumudokusaiseitoiutokuinakinndainokennryoku",
+    "henkan_text": "saishuudannkaitosareruga,jissaihaburujoaji-nojoushoukinishutsugennshi,jinnminntouhyouyafutsuusennkyonadominnshushugiyouinnwofukumudokusaiseitoiutokuinakinndainokennryoku",
+    "expect": [
+      "最終段階とされるが、実際はブルジョアジーの上昇期に出現し、人民投票や普通選挙など民主主義要因を含む独裁制という特異な近代の権力"
+    ],
+    "result": "最終段階とされるが、実際はブルジョアジーの情状危機に露出し、人民投票や普通選挙など民主主義要員を含むどくさい政意と富い近代の権力",
+    "cer": 0.25396825396825395,
+    "at1": 0,
+    "elapsed_sec": 4.326225833001445,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nojishaseisaku",
+    "henkan_text": "nojishaseisaku",
+    "expect": [
+      "の自社制作"
+    ],
+    "result": "能持社政策",
+    "cer": 0.8,
+    "at1": 0,
+    "elapsed_sec": 0.9508623329984403,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "三段変速機、大型で頑丈なスチールbasuketto,sekisaiseinisugurerunidaigasoutyaku",
+    "henkan_text": "basuketto,sekisaiseinisugurerunidaigasoutyaku",
+    "expect": [
+      "バスケット、積載性に優れる荷台が装着"
+    ],
+    "result": "バスケット、色サイエンスグレル二台装着",
+    "cer": 0.6111111111111112,
+    "at1": 0,
+    "elapsed_sec": 1.5494762920006906,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "daigakkoukoukyuukateidesennryakuwo",
+    "henkan_text": "daigakkoukoukyuukateidesennryakuwo",
+    "expect": [
+      "大学校高級課程で戦略を"
+    ],
+    "result": "大学校講求過程で戦略を",
+    "cer": 0.2727272727272727,
+    "at1": 0,
+    "elapsed_sec": 1.1997329169989825,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "hajieitainotokushusakusenngunnnosenntouyouinnnimohaibisareruyouni",
+    "henkan_text": "hajieitainotokushusakusenngunnnosenntouyouinnnimohaibisareruyouni",
+    "expect": [
+      "は自衛隊の特殊作戦群の戦闘要員にも配備されるように"
+    ],
+    "result": "第一部隊の特殊作戦群の戦闘要員にも配備されるように",
+    "cer": 0.12,
+    "at1": 0,
+    "elapsed_sec": 1.9879918749993521,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "daritsuyashourisuutoittapopyura-namonokara,heisatsudaritsuyahihonnruidaritsunadomaniakkunamonomadeshuurokusareteiru",
+    "henkan_text": "daritsuyashourisuutoittapopyura-namonokara,heisatsudaritsuyahihonnruidaritsunadomaniakkunamonomadeshuurokusareteiru",
+    "expect": [
+      "打率や勝利数といったポピュラーなものから、併殺打率や被本塁打率などマニアックなものまで収録されている"
+    ],
+    "result": "ダリツヤショウリスウトイッタポピュラーナモノカラ、ヘイサツダリツヤヒホンルイダリツナドマニアックナモノマデシュウロクサレテイル",
+    "cer": 1.04,
+    "at1": 0,
+    "elapsed_sec": 4.399356750000152,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kakeiwotasukerutame,ryoushunoienihoukoushi",
+    "henkan_text": "kakeiwotasukerutame,ryoushunoienihoukoushi",
+    "expect": [
+      "家計を助けるため、領主の家に奉公し",
+      "家計を助ける為、領主の家に奉公し"
+    ],
+    "result": "下界を助けるため、領主の家に向かうし。",
+    "cer": 0.35294117647058826,
+    "at1": 0,
+    "elapsed_sec": 1.7875140830001328,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "土佐料理店がzouteishitafunamorino",
+    "henkan_text": "zouteishitafunamorino",
+    "expect": [
+      "贈呈した舟盛りの",
+      "贈呈した船盛りの"
+    ],
+    "result": "想定した船盛りの",
+    "cer": 0.25,
+    "at1": 0,
+    "elapsed_sec": 0.9967027500006225,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "daishinnsaihisaichishiennjiaitoshiteo-punnsenn・kyojinntaihannshinngashikousare,kaijounibokinnbakogasecchisaretahoka,hannkikeiyou,mokutouga",
+    "henkan_text": "daishinnsaihisaichishiennjiaitoshiteo-punnsenn・kyojinntaihannshinngashikousare,kaijounibokinnbakogasecchisaretahoka,hannkikeiyou,mokutouga",
+    "expect": [
+      "大震災被災地支援試合としてオープン戦・巨人対阪神が施行され、会場に募金箱が設置されたほか、半旗掲揚、黙祷が"
+    ],
+    "result": "大震災後、財政一支援者としてオープン・キッチン・プロジェクトが施行され、会場に募金箱が設置されたほか、班形式用、木棟が",
+    "cer": 0.4528301886792453,
+    "at1": 0,
+    "elapsed_sec": 3.702763208999386,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "４年６月１８日、鹿児島空港に着陸しようとした全日空３５１便（エアバスＡ３２０−２００、ＪＡ８３９２）は、滑走路に機体尾部を接触sase,atsuryokukakuhekikabuwosonnshousurunadoshi",
+    "henkan_text": "sase,atsuryokukakuhekikabuwosonnshousurunadoshi",
+    "expect": [
+      "させ、圧力隔壁下部を損傷するなどし"
+    ],
+    "result": "させ、圧力隔壁部を損傷するなとし",
+    "cer": 0.11764705882352941,
+    "at1": 0,
+    "elapsed_sec": 1.7950892499993643,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "見世物小屋もsakannnikougyousare",
+    "henkan_text": "sakannnikougyousare",
+    "expect": [
+      "盛んに興行され"
+    ],
+    "result": "逆行向業され",
+    "cer": 0.7142857142857143,
+    "at1": 0,
+    "elapsed_sec": 1.0209624999988591,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "なお、化学的消臭法を用いた消臭剤nitsuiteha,shoushuuzaijitaino",
+    "henkan_text": "nitsuiteha,shoushuuzaijitaino",
+    "expect": [
+      "については、消臭剤自体の"
+    ],
+    "result": "については、消臭剤自体などの",
+    "cer": 0.16666666666666666,
+    "at1": 0,
+    "elapsed_sec": 1.275067709000723,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "[warainoyakyuu",
+    "henkan_text": "[warainoyakyuu",
+    "expect": [
+      "「笑いの野球"
+    ],
+    "result": "「笑いの救急」",
+    "cer": 0.5,
+    "at1": 0,
+    "elapsed_sec": 1.0042718750009954,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kawaisounaomoiwosaseta",
+    "henkan_text": "kawaisounaomoiwosaseta",
+    "expect": [
+      "可哀想な思いをさせた",
+      "かわいそうな思いをさせた",
+      "可哀想な想いをさせた",
+      "かわいそうな想いをさせた"
+    ],
+    "result": "かわいそうな思いをさせた",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.0551270409996505,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "saiakunojitaiwokaihisurutame",
+    "henkan_text": "saiakunojitaiwokaihisurutame",
+    "expect": [
+      "最悪の事態を回避するため",
+      "最悪の事態を回避する為"
+    ],
+    "result": "最悪の事態を回避するため",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.2036758750000445,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "武器と危険人物が集まっteirukotowokakuninnshitaemuaishikkusuharoshiagawanogouiniyorikaijoukarajunnkoumisairu",
+    "henkan_text": "teirukotowokakuninnshitaemuaishikkusuharoshiagawanogouiniyorikaijoukarajunnkoumisairu",
+    "expect": [
+      "ていることを確認したＭＩ６はロシア側の合意により海上から巡航ミサイル",
+      "ていることを確認したMI6はロシア側の合意により海上から巡航ミサイル",
+      "ていることを確認したｍｉ６はロシア側の合意により海上から巡航ミサイル",
+      "ていることを確認したmi6はロシア側の合意により海上から巡航ミサイル"
+    ],
+    "result": "ていることを確認した。MAI6は、ロシアの意向により、会場から順行ミサイル",
+    "cer": 0.3235294117647059,
+    "at1": 0,
+    "elapsed_sec": 2.592603541999779,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "shuukannshounennsannde-yashuukannshounennmagajinnyorikouhatsunoshuukannshounennjannpuwo,ichiyakuninnkishounennshinioshiageta",
+    "henkan_text": "shuukannshounennsannde-yashuukannshounennmagajinnyorikouhatsunoshuukannshounennjannpuwo,ichiyakuninnkishounennshinioshiageta",
+    "expect": [
+      "週刊少年サンデーや週刊少年マガジンより後発の週刊少年ジャンプを、一躍人気少年誌に押し上げた"
+    ],
+    "result": "週刊少年サンデーや週刊少年マガジンより高発の週刊少年ジャンプを、一躍人気少年誌に押し上げた。",
+    "cer": 0.044444444444444446,
+    "at1": 0,
+    "elapsed_sec": 3.179677374999301,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "seisakushatokonntenntsuhoruda-kanndeno",
+    "henkan_text": "seisakushatokonntenntsuhoruda-kanndeno",
+    "expect": [
+      "制作者とコンテンツホルダー間での",
+      "製作者とコンテンツホルダー間での"
+    ],
+    "result": "制作者とコンテンツホルダー間での",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.1063761669993255,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "joudokyounitsuyokuhikareru",
+    "henkan_text": "joudokyounitsuyokuhikareru",
+    "expect": [
+      "浄土教に強く惹かれる"
+    ],
+    "result": "城境に強く光れる",
+    "cer": 0.5,
+    "at1": 0,
+    "elapsed_sec": 1.0524145840008714,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "wakajinishitatame,atowotsuida",
+    "henkan_text": "wakajinishitatame,atowotsuida",
+    "expect": [
+      "若死にしたため、跡を継いだ",
+      "若死にしたため、後を継いだ",
+      "若死にしたため、あとを継いだ",
+      "若死にした為、跡を継いだ",
+      "若死にした為、後を継いだ",
+      "若死にした為、あとを継いだ"
+    ],
+    "result": "若者に仕たため、跡を追った。",
+    "cer": 0.46153846153846156,
+    "at1": 0,
+    "elapsed_sec": 1.389293041998826,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "shuushikateihokennkagaku",
+    "henkan_text": "shuushikateihokennkagaku",
+    "expect": [
+      "修士課程保健科学"
+    ],
+    "result": "終身保険科学",
+    "cer": 0.625,
+    "at1": 0,
+    "elapsed_sec": 0.9525473749999946,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "円弧を描くようnihanetekuru",
+    "henkan_text": "nihanetekuru",
+    "expect": [
+      "に跳ねてくる",
+      "に跳ねて来る",
+      "に撥ねてくる"
+    ],
+    "result": "に跳ねてくる",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 0.9471533750001981,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kaitennjikugafuremawaruyouniugokusaisaunndounokoto",
+    "henkan_text": "kaitennjikugafuremawaruyouniugokusaisaunndounokoto",
+    "expect": [
+      "回転軸が振れ回るように動く歳差運動のこと"
+    ],
+    "result": "回転軸が振れまわるように動くさいサウンドのこと",
+    "cer": 0.4,
+    "at1": 0,
+    "elapsed_sec": 1.6822757499994623,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "必ずと言ってよいほどこの城の見学行程が組み込まれteori,nipponnjinnmoigainiooi",
+    "henkan_text": "teori,nipponnjinnmoigainiooi",
+    "expect": [
+      "ており、日本人も意外に多い"
+    ],
+    "result": "ており、日本人も思わぬほど多い",
+    "cer": 0.38461538461538464,
+    "at1": 0,
+    "elapsed_sec": 1.4779184170001827,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "dennkitsuushinnjutsunogoukakushahadennkitsuushinnjutsuwoshikennnoyokugetsunohajime",
+    "henkan_text": "dennkitsuushinnjutsunogoukakushahadennkitsuushinnjutsuwoshikennnoyokugetsunohajime",
+    "expect": [
+      "電気通信術の合格者は電気通信術を試験の翌月の初め"
+    ],
+    "result": "電気通信術の合格者は電気通信術を試験の翌月の初め",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.9556866250004532,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kyuubakufugunnkannnokoubounobutaihanikkouniutsuru",
+    "henkan_text": "kyuubakufugunnkannnokoubounobutaihanikkouniutsuru",
+    "expect": [
+      "旧幕府軍間の攻防の舞台は日光に移る"
+    ],
+    "result": "旧白府郡管内の耕報の舞台は日光に映る。",
+    "cer": 0.47058823529411764,
+    "at1": 0,
+    "elapsed_sec": 1.9629257910000888,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "haichishi,sorewokakusannbannnitepanerujounikakusannshitetyokusetsushousha",
+    "henkan_text": "haichishi,sorewokakusannbannnitepanerujounikakusannshitetyokusetsushousha",
+    "expect": [
+      "配置し、それを拡散板にてパネル上に拡散して直接照射"
+    ],
+    "result": "配置し、それを拡散版にてパネル上に拡散して直接送者",
+    "cer": 0.12,
+    "at1": 0,
+    "elapsed_sec": 1.7886029589990358,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "この設定でもまだユリとは一緒になっていnairashii(taisetsunamononiyuriwoage",
+    "henkan_text": "nairashii(taisetsunamononiyuriwoage",
+    "expect": [
+      "ないらしい（大切なものにユリを挙げ",
+      "ないらしい（大切なモノにユリを挙げ",
+      "ないらしい（大切な物にユリを挙げ",
+      "ないらしい（大切なものにユリをあげ",
+      "ないらしい（大切なモノにユリをあげ",
+      "ないらしい（大切な物にユリをあげ"
+    ],
+    "result": "ないらしい（大切なものにユリをあげ",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.5255040419997385,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kennryokukouiwoseitoudukerukennihakokuminnnisonnsurutoiu",
+    "henkan_text": "kennryokukouiwoseitoudukerukennihakokuminnnisonnsurutoiu",
+    "expect": [
+      "権力行為を正当づける権威は国民に存するという",
+      "権力行為を正当付ける権威は国民に存するという"
+    ],
+    "result": "権利行使を正当づける権利は国民に尊重するという",
+    "cer": 0.22727272727272727,
+    "at1": 0,
+    "elapsed_sec": 1.7764774169991142,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "の系統関係がこの体系にどう反映してirunokawotsuikyuushi,mata,yuuseisedainoakirakaninatteinaifukannzennkinnnokeitoukannkeiwotannkyuushi,koreworaifuwa-ku",
+    "henkan_text": "irunokawotsuikyuushi,mata,yuuseisedainoakirakaninatteinaifukannzennkinnnokeitoukannkeiwotannkyuushi,koreworaifuwa-ku",
+    "expect": [
+      "いるのかを追究し、また、有性世代の明らかになっていない不完全菌の系統関係を探求し、これをライフワーク"
+    ],
+    "result": "いるのかを追求し、また、優生世代の明らかになっていない不完全近の系統関係を探究し、これをライフワーク",
+    "cer": 0.1,
+    "at1": 0,
+    "elapsed_sec": 3.119622624999465,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "人使いの上手い人物であることがukagaeru",
+    "henkan_text": "ukagaeru",
+    "expect": [
+      "窺える",
+      "うかがえる"
+    ],
+    "result": "伺える",
+    "cer": 0.3333333333333333,
+    "at1": 0,
+    "elapsed_sec": 0.7506232079995243,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "dainijisekaitaisenngojuunenn",
+    "henkan_text": "dainijisekaitaisenngojuunenn",
+    "expect": [
+      "第２次世界大戦後１０年",
+      "第２次世界大戦後10年",
+      "第２次世界大戦後十年",
+      "第2次世界大戦後10年",
+      "第2次世界大戦後十年",
+      "第2次世界大戦後１０年",
+      "第二次世界大戦後十年",
+      "第二次世界大戦後１０年",
+      "第二次世界大戦後10年"
+    ],
+    "result": "第二次世界大戦後十周年",
+    "cer": 0.1,
+    "at1": 0,
+    "elapsed_sec": 1.1328716250009165,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "beikokuhanndoutaikyoukai",
+    "henkan_text": "beikokuhanndoutaikyoukai",
+    "expect": [
+      "米国半導体協会"
+    ],
+    "result": "米国反動対抗協会",
+    "cer": 0.5714285714285714,
+    "at1": 0,
+    "elapsed_sec": 1.0136646660012048,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kannshasuruhidatokougennshi",
+    "henkan_text": "kannshasuruhidatokougennshi",
+    "expect": [
+      "感謝する日だと公言し"
+    ],
+    "result": "感謝する非日常現象",
+    "cer": 0.6,
+    "at1": 0,
+    "elapsed_sec": 1.0364618330004305,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "sakaini,kitaparada,minamiparadanogerenndeniwakareteiru",
+    "henkan_text": "sakaini,kitaparada,minamiparadanogerenndeniwakareteiru",
+    "expect": [
+      "境に、北パラダ、南パラダのゲレンデに分かれている"
+    ],
+    "result": "境に、北パラダ、南パラダのゲレンデに分かれている。",
+    "cer": 0.041666666666666664,
+    "at1": 0,
+    "elapsed_sec": 2.0371571659998153,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "作曲はnakunattatoshimade",
+    "henkan_text": "nakunattatoshimade",
+    "expect": [
+      "亡くなった年まで",
+      "亡くなった歳まで",
+      "亡くなった齢まで"
+    ],
+    "result": "亡くなった都市まで",
+    "cer": 0.25,
+    "at1": 0,
+    "elapsed_sec": 0.9308859579996351,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "その滝ha,gennzainohonndounourawonagareruogawaniattarashiku,gennzaihakishibenisecchisaretafennsuni[shoukannnonn",
+    "henkan_text": "ha,gennzainohonndounourawonagareruogawaniattarashiku,gennzaihakishibenisecchisaretafennsuni[shoukannnonn",
+    "expect": [
+      "は、現在の本堂の裏を流れる小川にあったらしく、現在は岸辺に設置されたフェンスに「聖観音"
+    ],
+    "result": "は、現在の本島の裏を流れる川に新しく、現在はキシベに設置されたフェンスに「召喚」",
+    "cer": 0.27906976744186046,
+    "at1": 0,
+    "elapsed_sec": 2.8840212909999536,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "れるが、大学進学率を照らし合わせてみても両校のkokkouritsudaigakuhaishutsushasuuhagojuppohyappo",
+    "henkan_text": "kokkouritsudaigakuhaishutsushasuuhagojuppohyappo",
+    "expect": [
+      "国公立大学輩出者数は五十歩百歩"
+    ],
+    "result": "校率大学輩出者数は五十五ッポ百ポ",
+    "cer": 0.4666666666666667,
+    "at1": 0,
+    "elapsed_sec": 1.7340907500001776,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "レッド・ツェッペリンのdaifanndeari,budoukannkouennde",
+    "henkan_text": "daifanndeari,budoukannkouennde",
+    "expect": [
+      "大ファンであり、武道館公演で"
+    ],
+    "result": "ダイフェンダー、ブドウ観光園で",
+    "cer": 0.8571428571428571,
+    "at1": 0,
+    "elapsed_sec": 1.2879206249999697,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "の若者が黒の皮ジャンに皮パンwohaitetannkitouennjinn",
+    "henkan_text": "wohaitetannkitouennjinn",
+    "expect": [
+      "を履いて単気筒エンジン"
+    ],
+    "result": "を履いてタンキトウエンジン",
+    "cer": 0.45454545454545453,
+    "at1": 0,
+    "elapsed_sec": 1.19958433300053,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ノンスクランブル放送」には、当初はwauwaugaseisakunikatannsurukotoha",
+    "henkan_text": "wauwaugaseisakunikatannsurukotoha",
+    "expect": [
+      "ＷＯＷＯＷが制作に加担することは",
+      "WOWOWが制作に加担することは"
+    ],
+    "result": "ワウワウが制作に干渉することは",
+    "cer": 0.4375,
+    "at1": 0,
+    "elapsed_sec": 1.4547872919993097,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nokekka,jakkannjuusannsainishi",
+    "henkan_text": "nokekka,jakkannjuusannsainishi",
+    "expect": [
+      "の結果、弱冠１３歳にし",
+      "の結果、弱冠13歳にし",
+      "の結果、弱冠十三歳にし"
+    ],
+    "result": "のけっか、じゃっかんじゅうさんさいにし",
+    "cer": 1.3636363636363635,
+    "at1": 0,
+    "elapsed_sec": 1.5966144590001932,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "近年知名度gaagattekiteori",
+    "henkan_text": "gaagattekiteori",
+    "expect": [
+      "が上がってきており"
+    ],
+    "result": "上がってきており",
+    "cer": 0.1111111111111111,
+    "at1": 0,
+    "elapsed_sec": 0.9295435420008289,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "内燃機関における冷却水は、前記の船舶などに用いられteirukaihougatanobaaiwonozoki,tojitareikyakukeikairowonagareteori,seijounikadoushiteirumahakannkyouhenoakueikyou",
+    "henkan_text": "teirukaihougatanobaaiwonozoki,tojitareikyakukeikairowonagareteori,seijounikadoushiteirumahakannkyouhenoakueikyou",
+    "expect": [
+      "ている開放型の場合を除き、閉じた冷却系回路を流れており、正常に稼働している間は環境への悪影響"
+    ],
+    "result": "開口型の場合を除き、閉じられた冷却回路を流れており、正常に稼働している環境への悪影響",
+    "cer": 0.1956521739130435,
+    "at1": 0,
+    "elapsed_sec": 2.939688542001022,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "増えたkotode,onnjouwotorimodoshi,",
+    "henkan_text": "kotode,onnjouwotorimodoshi,",
+    "expect": [
+      "ことで、温情を取り戻し、",
+      "事で、温情を取り戻し、"
+    ],
+    "result": "ことで、恩状を取り戻し、",
+    "cer": 0.16666666666666666,
+    "at1": 0,
+    "elapsed_sec": 1.1852390000003652,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "furi-nitennshinn",
+    "henkan_text": "furi-nitennshinn",
+    "expect": [
+      "フリーに転身"
+    ],
+    "result": "フリーニテンシン",
+    "cer": 0.8333333333333334,
+    "at1": 0,
+    "elapsed_sec": 1.0365524999997433,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "が単独提供していtaga,konobanngumiikouhatoushibawofukumufukusuushano",
+    "henkan_text": "taga,konobanngumiikouhatoushibawofukumufukusuushano",
+    "expect": [
+      "たが、この番組以降は東芝を含む複数社の"
+    ],
+    "result": "だが、このブランド機構は都市部を含む複数社の",
+    "cer": 0.5263157894736842,
+    "at1": 0,
+    "elapsed_sec": 1.5905232919994887,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "大柄なtaikeinohaiyuugaennjiru",
+    "henkan_text": "taikeinohaiyuugaennjiru",
+    "expect": [
+      "体型の俳優が演じる"
+    ],
+    "result": "大系の配偶エンジル",
+    "cer": 0.8888888888888888,
+    "at1": 0,
+    "elapsed_sec": 1.0554515829990123,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "家政科をhokennkanikaishou",
+    "henkan_text": "hokennkanikaishou",
+    "expect": [
+      "保健科に改称"
+    ],
+    "result": "保険に加入",
+    "cer": 0.6666666666666666,
+    "at1": 0,
+    "elapsed_sec": 0.8505777079990366,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "shironichikaiirodemoroku,ushinochichi",
+    "henkan_text": "shironichikaiirodemoroku,ushinochichi",
+    "expect": [
+      "白に近い色で脆く、牛の乳"
+    ],
+    "result": "白日介色でもろく、牛の乳",
+    "cer": 0.4166666666666667,
+    "at1": 0,
+    "elapsed_sec": 1.4130954169995675,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "bouryokubamennnoissouwookonatta",
+    "henkan_text": "bouryokubamennnoissouwookonatta",
+    "expect": [
+      "暴力場面の一掃を行った",
+      "暴力場面の一掃をおこなった",
+      "暴力場面の一掃を行なった"
+    ],
+    "result": "剥奪場面の移譲を行った。",
+    "cer": 0.45454545454545453,
+    "at1": 0,
+    "elapsed_sec": 1.2218290000000707,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "政治思想などに興味を持ち、yukuyukuhaseikaishinnshutsuwomokuronn",
+    "henkan_text": "yukuyukuhaseikaishinnshutsuwomokuronn",
+    "expect": [
+      "ゆくゆくは政界進出を目論ん",
+      "行く行くは政界進出を目論ん"
+    ],
+    "result": "ゆっくりは政治思想を模索。",
+    "cer": 0.6923076923076923,
+    "at1": 0,
+    "elapsed_sec": 1.2061957500009157,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "瀕死の明のshougenndehashinnpyouseinikakeruto",
+    "henkan_text": "shougenndehashinnpyouseinikakeruto",
+    "expect": [
+      "証言では信憑性に欠けると"
+    ],
+    "result": "証言では新兵証に賭ける。",
+    "cer": 0.4166666666666667,
+    "at1": 0,
+    "elapsed_sec": 1.3322202909985208,
+    "swap_before": [
+      0,
+      0
+    ],
+    "swap_after": [
+      0,
+      0
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  }
+]

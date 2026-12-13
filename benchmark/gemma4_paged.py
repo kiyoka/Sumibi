@@ -56,9 +56,9 @@ class PagedExperts:
                 setattr(projection, field, hot)
 
 
-def load_paged(root, profile, keep, emit):
+def load_paged(root, profile, keep, emit, *, uniform88_layout=False):
     """Load full layers when keep is None, otherwise page expert rows."""
-    checkpoint = Checkpoint(root)
+    checkpoint = Checkpoint(root, uniform88_layout=uniform88_layout)
     args = checkpoint.args
     model = Model(args)
     model.model.embed_tokens = checkpoint.embedding()

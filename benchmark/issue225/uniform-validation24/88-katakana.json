@@ -1,0 +1,265 @@
+{
+  "settings": {
+    "model": "Gemma-4-26B-88E-4bit-MLX",
+    "experts": 88,
+    "input_mode": "katakana",
+    "dataset": "v2-validation24",
+    "data_sha256": "69a0dde4c1f67b3d06268c761ee3a7b7d38680a4f1c81360cc2d4f0f120e731f",
+    "indices": [
+      "3318",
+      "447",
+      "4293",
+      "colloquial-speech-007",
+      "1098",
+      "zenzai-fb-036",
+      "2096",
+      "business-001",
+      "3626",
+      "business-022",
+      "tech-web-015",
+      "business-008",
+      "tech-web-018",
+      "803",
+      "2762",
+      "4302",
+      "3857",
+      "colloquial-speech-013",
+      "business-006",
+      "colloquial-chat-017",
+      "1795",
+      "3047",
+      "3825",
+      "business-003"
+    ],
+    "method": "greedy",
+    "batch_size": 4,
+    "max_tokens": 96,
+    "resident": 36,
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.2",
+    "blocked_slots": {}
+  },
+  "summary": {
+    "min_cer": 0.19809012362081416,
+    "exact": 3,
+    "truncated": 0
+  },
+  "cases": [
+    {
+      "index": "3318",
+      "input_text": "ココデハチュウクンアイコクノコウワガオコナワレタ。",
+      "output": "ここでは中空愛国ノ交は行われた。",
+      "generated_tokens": 11,
+      "truncated": false,
+      "min_cer": 0.35294117647058826,
+      "exact": 0
+    },
+    {
+      "index": "447",
+      "input_text": "シカモベイグンニハ，センスイカンニヨッテブンゴスイドウヲヌケルアタリデホソクサレテイタ。",
+      "output": "しかも米軍には、宣水機関によって文書移動を抜けるあたりで補送されていた。",
+      "generated_tokens": 20,
+      "truncated": false,
+      "min_cer": 0.2857142857142857,
+      "exact": 0
+    },
+    {
+      "index": "4293",
+      "input_text": "マエカラワカレヨウトオモッテイタカラチョウドイイ」",
+      "output": "前から別れようと思っていたからちょうどいい。",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.045454545454545456,
+      "exact": 0
+    },
+    {
+      "index": "colloquial-speech-007",
+      "input_text": "イチドモチカエッテケントウシテミマス。",
+      "output": "一度持ち帰って検討してみます。",
+      "generated_tokens": 8,
+      "truncated": false,
+      "min_cer": 0.0,
+      "exact": 1
+    },
+    {
+      "index": "1098",
+      "input_text": "ニセンロクジュウニネンノジクウコンランニヨリイチジテキニギジュツタイケイガホウカイシ、",
+      "output": "2062年における時空混乱により、一時的に技術体系が崩壊し、",
+      "generated_tokens": 20,
+      "truncated": false,
+      "min_cer": 0.34615384615384615,
+      "exact": 0
+    },
+    {
+      "index": "zenzai-fb-036",
+      "input_text": "コノチイキノスイドウスイハコウスイダトイワレテイル。",
+      "output": "この地域の下水道は高水だと言われている。",
+      "generated_tokens": 11,
+      "truncated": false,
+      "min_cer": 0.15,
+      "exact": 0
+    },
+    {
+      "index": "2096",
+      "input_text": "シンエツホウソウノソウダンヤクモツトメタ。",
+      "output": "新悦放送の相談役も務めた。",
+      "generated_tokens": 10,
+      "truncated": false,
+      "min_cer": 0.15384615384615385,
+      "exact": 0
+    },
+    {
+      "index": "business-001",
+      "input_text": "カイトウケッカヲシュウケイシテホウコクイタシマス。",
+      "output": "回答結果を集計して報告いたします。",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.0,
+      "exact": 1
+    },
+    {
+      "index": "3626",
+      "input_text": "チリニアルジュウハチキノボウエンキョウヲヨウスルテンモンダイデアル。",
+      "output": "チリにある18インチの望遠鏡を使用する天文台である。",
+      "generated_tokens": 16,
+      "truncated": false,
+      "min_cer": 0.21739130434782608,
+      "exact": 0
+    },
+    {
+      "index": "business-022",
+      "input_text": "カキノトオリケイジョウシテオリマスノデ、イサイハベッシヲゴランクダサイ。",
+      "output": "書きの通り、計上しておりますので、以上は別紙をご覧ください。",
+      "generated_tokens": 17,
+      "truncated": false,
+      "min_cer": 0.23333333333333334,
+      "exact": 0
+    },
+    {
+      "index": "tech-web-015",
+      "input_text": "スクリーンショットヲトッテサポートニオクッタ",
+      "output": "スクリーンショットを取ってサポートに送った。",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.09523809523809523,
+      "exact": 0
+    },
+    {
+      "index": "business-008",
+      "input_text": "オミツモリノナイヨウヲゴカクニンノウエ、ゴカイトウクダサイ。",
+      "output": "お申し出の内容をご確認の上、ご回答ください。",
+      "generated_tokens": 11,
+      "truncated": false,
+      "min_cer": 0.21739130434782608,
+      "exact": 0
+    },
+    {
+      "index": "tech-web-018",
+      "input_text": "カイセンノジッソクチヲハカルアプリヲ3ツクラベテミタ",
+      "output": "改善の実測値を測るアプリを3つ作ってみた",
+      "generated_tokens": 14,
+      "truncated": false,
+      "min_cer": 0.2,
+      "exact": 0
+    },
+    {
+      "index": "803",
+      "input_text": "ニセンヨネンクガツニサンギインソッキシャヨウセイショハヨウセイチュウシヲコウヒョウシタ。",
+      "output": "二千四年九月に参議院即決養成書は養成中止を公表した。",
+      "generated_tokens": 21,
+      "truncated": false,
+      "min_cer": 0.32142857142857145,
+      "exact": 0
+    },
+    {
+      "index": "2762",
+      "input_text": "チョットシタフチュウイヤキカイノフグアイデ、",
+      "output": "ちょっとした停電や機器の不具合で、",
+      "generated_tokens": 11,
+      "truncated": false,
+      "min_cer": 0.2222222222222222,
+      "exact": 0
+    },
+    {
+      "index": "4302",
+      "input_text": "デハミサカトウゲカラカワグチコニウツルサカサフジガエガカレテイル。",
+      "output": "では三坂峠から川口口に映る逆さ富士が描かれている。",
+      "generated_tokens": 18,
+      "truncated": false,
+      "min_cer": 0.12,
+      "exact": 0
+    },
+    {
+      "index": "3857",
+      "input_text": "イッキニマアイヲツメコンデセメルセッキンセンタイプ。",
+      "output": "一気に間合いを詰めて攻める、近接戦タイプ。",
+      "generated_tokens": 15,
+      "truncated": false,
+      "min_cer": 0.22727272727272727,
+      "exact": 0
+    },
+    {
+      "index": "colloquial-speech-013",
+      "input_text": "イシャニシボウヲヘラセッテイワレチャッタヨ。",
+      "output": "医者に脂肪を減らせて言われちゃったよ。",
+      "generated_tokens": 13,
+      "truncated": false,
+      "min_cer": 0.05,
+      "exact": 0
+    },
+    {
+      "index": "business-006",
+      "input_text": "ホショウキカンナイノコショウデスノデ、ムショウデシュウリイタシマス。",
+      "output": "保証期間内の故障ですので、無償で修理いたします。",
+      "generated_tokens": 12,
+      "truncated": false,
+      "min_cer": 0.0,
+      "exact": 1
+    },
+    {
+      "index": "colloquial-chat-017",
+      "input_text": "キノウカミキッタンダケドダレニモキヅカレナカッタw",
+      "output": "昨日神来たんだけど誰にも気づかれなかったw",
+      "generated_tokens": 10,
+      "truncated": false,
+      "min_cer": 0.13636363636363635,
+      "exact": 0
+    },
+    {
+      "index": "1795",
+      "input_text": "ニハジッシトシテイチナンニジョヲノセル。",
+      "output": "には、実とする一難二序を載せる。",
+      "generated_tokens": 12,
+      "truncated": false,
+      "min_cer": 0.5,
+      "exact": 0
+    },
+    {
+      "index": "3047",
+      "input_text": "セッショウマルイッコウニクワワル。",
+      "output": "殺意を一向に分かつ。",
+      "generated_tokens": 8,
+      "truncated": false,
+      "min_cer": 0.6,
+      "exact": 0
+    },
+    {
+      "index": "3825",
+      "input_text": "トウゴウスルコトジタイノゼヒニツイテハコベツニヤッテイタダクコトニナリマス。",
+      "output": "統合すること自体の是非については、個別にやっていただくことになります。",
+      "generated_tokens": 14,
+      "truncated": false,
+      "min_cer": 0.029411764705882353,
+      "exact": 0
+    },
+    {
+      "index": "business-003",
+      "input_text": "ケッサイヲエテカラハッチュウシテクダサイ。",
+      "output": "決済を得てからは中止してください。",
+      "generated_tokens": 8,
+      "truncated": false,
+      "min_cer": 0.25,
+      "exact": 0
+    }
+  ]
+}

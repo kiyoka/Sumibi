@@ -59,11 +59,11 @@ class RecordedBench(SumibiBench):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--lmstudio', action='store_true')
+    parser.add_argument('--lmstudio', type=int, choices=(88, 80, 64), nargs='?', const=88)
     parser.add_argument('--allow-swap', action='store_true',
                         help='Record swap activity without excluding or retrying conversions')
     args = parser.parse_args()
-    model, port = ('sumibi-gemma4-88e', 1234) if args.lmstudio else (MODEL, 12225)
+    model, port = (f'sumibi-gemma4-{args.lmstudio}e', 1234) if args.lmstudio else (MODEL, 12225)
     raw = DATASET.read_bytes()
     cases = json.loads(raw)
     if sha256(raw).hexdigest() != DATASET_HASH or len(cases) != 200:

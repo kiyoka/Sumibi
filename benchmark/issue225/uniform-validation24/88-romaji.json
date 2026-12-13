@@ -1,0 +1,265 @@
+{
+  "settings": {
+    "model": "Gemma-4-26B-88E-4bit-MLX",
+    "experts": 88,
+    "input_mode": "romaji",
+    "dataset": "v2-validation24",
+    "data_sha256": "69a0dde4c1f67b3d06268c761ee3a7b7d38680a4f1c81360cc2d4f0f120e731f",
+    "indices": [
+      "3318",
+      "447",
+      "4293",
+      "colloquial-speech-007",
+      "1098",
+      "zenzai-fb-036",
+      "2096",
+      "business-001",
+      "3626",
+      "business-022",
+      "tech-web-015",
+      "business-008",
+      "tech-web-018",
+      "803",
+      "2762",
+      "4302",
+      "3857",
+      "colloquial-speech-013",
+      "business-006",
+      "colloquial-chat-017",
+      "1795",
+      "3047",
+      "3825",
+      "business-003"
+    ],
+    "method": "greedy",
+    "batch_size": 4,
+    "max_tokens": 96,
+    "resident": 36,
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.2",
+    "blocked_slots": {}
+  },
+  "summary": {
+    "min_cer": 0.3293349642270678,
+    "exact": 4,
+    "truncated": 0
+  },
+  "cases": [
+    {
+      "index": "3318",
+      "input_text": "kokodehatyuukunnaikokunokouwagaokonawareta.",
+      "output": "ここでは、中立的な国家の構方が思われた。",
+      "generated_tokens": 13,
+      "truncated": false,
+      "min_cer": 0.5294117647058824,
+      "exact": 0
+    },
+    {
+      "index": "447",
+      "input_text": "shikamobeigunnniha，sennsuikannniyottebunngosuidouwonukeruataridehosokusareteita.",
+      "output": "鹿島米郡には、先水灌漑によって分合水道は抜けるあたりで掘り掘らされていた。",
+      "generated_tokens": 26,
+      "truncated": false,
+      "min_cer": 0.42857142857142855,
+      "exact": 0
+    },
+    {
+      "index": "4293",
+      "input_text": "maekarawakareyoutoomotteitakaratyoudoii]",
+      "output": "前は枯れようと思っていたからちょうどいい。",
+      "generated_tokens": 10,
+      "truncated": false,
+      "min_cer": 0.18181818181818182,
+      "exact": 0
+    },
+    {
+      "index": "colloquial-speech-007",
+      "input_text": "ichidomochikaettekenntoushitemimasu.",
+      "output": "一度持ち帰って検討してみます。",
+      "generated_tokens": 8,
+      "truncated": false,
+      "min_cer": 0.0,
+      "exact": 1
+    },
+    {
+      "index": "1098",
+      "input_text": "nisennrokujuuninennnojikuukonnrannniyoriichijitekinigijutsutaikeigahoukaishi,",
+      "output": "2061年における宇宙混乱により一時的に技術体系が放棄され、",
+      "generated_tokens": 17,
+      "truncated": false,
+      "min_cer": 0.5384615384615384,
+      "exact": 0
+    },
+    {
+      "index": "zenzai-fb-036",
+      "input_text": "konochiikinosuidousuihakousuidatoiwareteiru.",
+      "output": "この地域の水道は水素爆水素だと言われている。",
+      "generated_tokens": 11,
+      "truncated": false,
+      "min_cer": 0.2,
+      "exact": 0
+    },
+    {
+      "index": "2096",
+      "input_text": "shinnetsuhousounosoudannyakumotsutometa.",
+      "output": "新熱放線の送電薬を求めた。",
+      "generated_tokens": 11,
+      "truncated": false,
+      "min_cer": 0.6153846153846154,
+      "exact": 0
+    },
+    {
+      "index": "business-001",
+      "input_text": "kaitoukekkawoshuukeishitehoukokuitashimasu.",
+      "output": "回答結果を集計して報告いたします。",
+      "generated_tokens": 8,
+      "truncated": false,
+      "min_cer": 0.0,
+      "exact": 1
+    },
+    {
+      "index": "3626",
+      "input_text": "chiriniarujuuhachikinobouennkyouwoyousurutennmonndaidearu.",
+      "output": "これは、じりんにあじゅうはちきのぼうえんきょうをようするてんもんんだいである。",
+      "generated_tokens": 26,
+      "truncated": false,
+      "min_cer": 1.2608695652173914,
+      "exact": 0
+    },
+    {
+      "index": "business-022",
+      "input_text": "kakinotoorikeijoushiteorimasunode,isaihabesshiwogorannkudasai.",
+      "output": "下記のとおり形式上しておりますので、一切の別紙をごらんください。",
+      "generated_tokens": 16,
+      "truncated": false,
+      "min_cer": 0.23333333333333334,
+      "exact": 0
+    },
+    {
+      "index": "tech-web-015",
+      "input_text": "sukuri-nnshottowotottesapo-toniokutta",
+      "output": "スクリーンショットを撮ってサポートに送った",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.0,
+      "exact": 1
+    },
+    {
+      "index": "business-008",
+      "input_text": "omitsumorinonaiyouwogokakuninnnoue,gokaitoukudasai.",
+      "output": "漏れのない内容をご確認の上、ご回答ください。",
+      "generated_tokens": 11,
+      "truncated": false,
+      "min_cer": 0.30434782608695654,
+      "exact": 0
+    },
+    {
+      "index": "tech-web-018",
+      "input_text": "kaisennnojissokuchiwohakaruapuriwo3tsukurabetemita",
+      "output": "海岸の測地を測るアプリを3つ作ってみた",
+      "generated_tokens": 14,
+      "truncated": false,
+      "min_cer": 0.3,
+      "exact": 0
+    },
+    {
+      "index": "803",
+      "input_text": "nisennyonennkugatsunisanngiinnsokkishayouseishohayouseityuushiwokouhyoushita.",
+      "output": "2004年8月3日、議員速記、養成保証、養成中、は公開した。",
+      "generated_tokens": 24,
+      "truncated": false,
+      "min_cer": 0.42857142857142855,
+      "exact": 0
+    },
+    {
+      "index": "2762",
+      "input_text": "tyottoshitafutyuuiyakikainofuguaide,",
+      "output": "ちょっとした副作用で、",
+      "generated_tokens": 5,
+      "truncated": false,
+      "min_cer": 0.5555555555555556,
+      "exact": 0
+    },
+    {
+      "index": "4302",
+      "input_text": "dehamisakatougekarakawaguchikoniutsurusakasafujigaegakareteiru.",
+      "output": "では、坂峠から川口にうつる坂の風景が描かれている。",
+      "generated_tokens": 18,
+      "truncated": false,
+      "min_cer": 0.36,
+      "exact": 0
+    },
+    {
+      "index": "3857",
+      "input_text": "ikkinimaaiwotsumekonndesemerusekkinnsenntaipu.",
+      "output": "一気に間合いを詰めて攻める、接近戦タイプ。",
+      "generated_tokens": 14,
+      "truncated": false,
+      "min_cer": 0.18181818181818182,
+      "exact": 0
+    },
+    {
+      "index": "colloquial-speech-013",
+      "input_text": "ishanishibouwoherasetteiwaretyattayo.",
+      "output": "異常志望をへらして言われちゃったよ。",
+      "generated_tokens": 13,
+      "truncated": false,
+      "min_cer": 0.4,
+      "exact": 0
+    },
+    {
+      "index": "business-006",
+      "input_text": "hoshoukikannnainokoshoudesunode,mushoudeshuuriitashimasu.",
+      "output": "保証期間内の故障ですので、無償で修理いたします。",
+      "generated_tokens": 12,
+      "truncated": false,
+      "min_cer": 0.0,
+      "exact": 1
+    },
+    {
+      "index": "colloquial-chat-017",
+      "input_text": "kinoukamikittanndakedodarenimokidukarenakattaw",
+      "output": "昨日髪切ったんだけど誰にも気づかれなかったわ",
+      "generated_tokens": 11,
+      "truncated": false,
+      "min_cer": 0.045454545454545456,
+      "exact": 0
+    },
+    {
+      "index": "1795",
+      "input_text": "nihajisshitoshiteichinannnijowonoseru.",
+      "output": "二冊として一冊に載せる。",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.5625,
+      "exact": 0
+    },
+    {
+      "index": "3047",
+      "input_text": "sesshoumaruikkounikuwawaru.",
+      "output": "殺生丸一筋には変わる。",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.3,
+      "exact": 0
+    },
+    {
+      "index": "3825",
+      "input_text": "tougousurukotojitainozehinitsuitehakobetsuniyatteitadakukotoninarimasu.",
+      "output": "闘争すること自体への不一致について、搬送により行っていただくことになります。",
+      "generated_tokens": 17,
+      "truncated": false,
+      "min_cer": 0.35294117647058826,
+      "exact": 0
+    },
+    {
+      "index": "business-003",
+      "input_text": "kessaiwoetekarahattyuushitekudasai.",
+      "output": "決済を以てから発注してください。",
+      "generated_tokens": 9,
+      "truncated": false,
+      "min_cer": 0.125,
+      "exact": 0
+    }
+  ]
+}

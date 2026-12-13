@@ -27,10 +27,17 @@ from jwtd_v2 import DATA_HASH, REVISION, load_dataset
 
 class Checkpoint:
     """Read only the selected tensors. Preserve BF16 bits without a float32 copy."""
-    def __init__(self, root):
+    def __init__(self, root, *, uniform88_layout=False):
         config = json.loads((root / 'config.json').read_text())
         self.expert_ids = config.get('sumibi_expert_ids')
-        if self.expert_ids is not None:
+        if uniform88_layout:
+            from gemma4_prune import uniform88
+            if self.expert_ids is not None:
+                raise ValueError('Unexpected variable layout')
+            self.expert_ids = json.loads((root / 'retained_ids.json').read_text())
+            if self.expert_ids != uniform88():
+                raise ValueError('Invalid 88E expert mapping')
+        elif self.expert_ids is not None:
             from gemma4_prune import retained, FINAL_MASK_SHA
             if self.expert_ids != retained() or config.get('sumibi_mask_sha256') != FINAL_MASK_SHA:
                 raise ValueError('Invalid compact expert mapping')
@@ -39,7 +46,7 @@ class Checkpoint:
         if (a.num_hidden_layers, a.num_experts, a.top_k_experts, a.num_kv_shared_layers,
                 a.hidden_size_per_layer_input, a.tie_word_embeddings,
                 self.q['bits'], self.q['group_size'], self.q['mode']) != (
-                    30, 128, 8, 0, 0, True, 4, 64, 'affine'):
+                    30, 88 if uniform88_layout else 128, 8, 0, 0, True, 4, 64, 'affine'):
             raise ValueError('Expected the Gemma 4 26B-A4B MLX 4-bit layout')
         self.tensors = {}
         for shard in sorted(root.glob('model-*.safetensors')):

@@ -1,6 +1,6 @@
 # Gemma 4 26B-A4B：空白なしローマ字200件のExpert観測（#225）
 
-[LM Studioでの元モデルと88E版の比較（容量・精度・応答時間）](LM_STUDIO_88E.md)
+[実験のまとめ：元モデル・88E・80E・64Eの比較と32Eまでの探索](COMPARISON.md) ／ [元モデルと88E版の詳細](LM_STUDIO_88E.md)
 
 2026-12-12、MacBook Air M4（統合メモリ24 GiB）で[MLX 4bit版](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit/tree/0d77464eeb233a2da68ebf9d7dc4edaac7db956d)を1層ずつロードした。Routerの射影は8bit。Python 3.11.14、MLX 0.32.5、MLX-LM 0.32.2。この200件ではマスクや重みの変更は行っていない。
 
