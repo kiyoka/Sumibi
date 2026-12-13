@@ -49,23 +49,19 @@ def physical():
 def validation():
     levels = [128, 88, 80, 72, 64, 56, 48, 40, 32]
     fig, ax = plt.subplots(figsize=(10, 4.4), layout='constrained')
-    base = json.loads((DATA / 'validation24-hiragana.json').read_text())
-    rates = [base['results']['baseline']['min_cer'] * 100]
-    for n in levels[1:]:
-        data = json.loads((DATA / 'uniform-validation24' / f'{n}-hiragana.json').read_text())
-        if [r['index'] for r in data['cases']] != base['settings']['case_ids']:
-            raise ValueError(f'Validation mismatch: {n}E')
-        rates.append(data['summary']['min_cer'] * 100)
-    ax.plot(levels, rates, marker='o', color=COLORS[2], lw=2.3)
-    for n, rate in zip(levels, rates):
-        offset = -21 if n in (48, 32) else 9
-        ax.annotate(f'{rate:.2f}', (n, rate), xytext=(0, offset),
-                    textcoords='offset points', ha='center', fontsize=11,
-                    bbox=dict(facecolor='white', edgecolor='none', pad=0.5))
-    ax.set(xticks=levels, xlim=(132, 28), ylim=(0, 38), xlabel='Experts per layer',
+    for mode, marker, color in zip(('romaji', 'hiragana', 'katakana'), 'os^', COLORS[1:]):
+        base = json.loads((DATA / f'validation24-{mode}.json').read_text())
+        rates = [base['results']['baseline']['min_cer'] * 100]
+        for n in levels[1:]:
+            data = json.loads((DATA / 'uniform-validation24' / f'{n}-{mode}.json').read_text())
+            if [r['index'] for r in data['cases']] != base['settings']['case_ids']:
+                raise ValueError(f'Validation mismatch: {n}E {mode}')
+            rates.append(data['summary']['min_cer'] * 100)
+        ax.plot(levels, rates, marker=marker, color=color, lw=2.3, label=mode.title())
+    ax.set(xticks=levels, xlim=(132, 28), ylim=(0, 55), xlabel='Experts per layer',
            ylabel='Mean MinCER (%)')
-    ax.set_title('Hiragana input  |  JWTD_v2  ·  24 sentences', weight='bold', pad=12)
     ax.grid(axis='y')
+    ax.legend(loc='upper left', frameon=False)
     fig.savefig(DATA / 'validation-sweep.png', dpi=150)
     plt.close(fig)
 
