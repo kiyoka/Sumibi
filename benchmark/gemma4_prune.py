@@ -8,6 +8,13 @@ import shutil
 import struct
 
 from gemma4_validation import FINAL_MASK_SHA, JOINT, validation_masks
+from gemma4_joint_profile import MODES, load_counts, ranking
+
+
+def uniform88():
+    """Keep the 88 highest-ranked original IDs per layer, in source order."""
+    profiles = [load_counts(JOINT.parent / f'{m}200-experts.csv', m) for m in MODES]
+    return [sorted(ranking(layers)[-88:]) for layers in zip(*profiles, strict=True)]
 
 
 def retained():
@@ -67,13 +74,13 @@ def shard(src, dest, keep, mapping):
     return offset, changed
 
 
-def export(src, dest):
-    keep = retained()
+def export(src, dest, uniform=False):
+    keep = uniform88() if uniform else retained()
     index = json.loads((src / 'model.safetensors.index.json').read_text())
     config = json.loads((src / 'config.json').read_text())
     if config['text_config']['num_experts'] != 128 or 'sumibi_expert_ids' in config:
         raise ValueError('Expected original checkpoint')
-    dest.mkdir()
+    dest.mkdir(parents=True)
     mapping = {}
     size = changed = 0
     for path in sorted(src.glob('model-*.safetensors')):
@@ -88,8 +95,13 @@ def export(src, dest):
         shutil.copyfile(src / name, dest / name)
     print('Tensor bytes:', index['metadata']['total_size'], '->', size)
     index['metadata']['total_size'] = size
-    config['sumibi_expert_ids'] = keep
-    config['sumibi_mask_sha256'] = FINAL_MASK_SHA
+    if uniform:
+        config['text_config']['num_experts'] = 88
+        with (dest / 'retained_ids.json').open('x') as f:
+            json.dump(keep, f)
+    else:
+        config['sumibi_expert_ids'] = keep
+        config['sumibi_mask_sha256'] = FINAL_MASK_SHA
     for name, obj in [('model.safetensors.index.json', index), ('config.json', config)]:
         with (dest / name).open('x') as f:
             json.dump(obj, f, indent=2)
@@ -99,5 +111,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('src', type=Path)
     parser.add_argument('dest', type=Path)
+    parser.add_argument('--uniform88', action='store_true')
     args = parser.parse_args()
-    export(args.src, args.dest)
+    export(args.src, args.dest, args.uniform88)

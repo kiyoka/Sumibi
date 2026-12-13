@@ -1,10 +1,18 @@
 """Offline checks of the physical expert row layout."""
 import unittest
 
-from gemma4_prune import retained, slices
+from gemma4_prune import retained, slices, uniform88
 
 
 class PruneTest(unittest.TestCase):
+    def test_uniform_experts(self):
+        ids = uniform88()
+        self.assertEqual(len(ids), 30)
+        for layer in ids:
+            self.assertEqual(len(layer), 88)
+            self.assertEqual(layer, sorted(set(layer)))
+            self.assertTrue(set(layer) <= set(range(128)))
+
     def test_shared_and_compact_rows(self):
         ids = retained()
         self.assertEqual(sum(map(len, ids)), 2592)

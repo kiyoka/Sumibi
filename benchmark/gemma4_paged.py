@@ -57,6 +57,7 @@ class PagedExperts:
 
 
 def load_paged(root, profile, keep, emit):
+    """Load full layers when keep is None, otherwise page expert rows."""
     checkpoint = Checkpoint(root)
     args = checkpoint.args
     model = Model(args)
@@ -67,6 +68,12 @@ def load_paged(root, profile, keep, emit):
                            for r in csv.DictReader(stream)]).reshape(30, 128)
     for i in range(30):
         layer = checkpoint.layer(i)
+        if keep is None:
+            model.model.layers[i] = layer
+            release()
+            if (i + 1) % 5 == 0:
+                emit('loading', layers=i + 1, **memory())
+            continue
         freq = counts[i, checkpoint.expert_ids[i]] if checkpoint.expert_ids else counts[i]
         resident = np.argsort(-freq, kind='stable')[:keep].tolist()
         if i == 0:

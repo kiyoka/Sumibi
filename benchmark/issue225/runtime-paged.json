@@ -1,0 +1,143 @@
+{
+  "mode": "paged",
+  "device": "Apple M4",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "mask_sha256": "c4b8297d1584370060f3d4e5a3c733127fc5312d322e6b2224fef9114884ade0",
+  "resident": 36,
+  "load_s": 10.332,
+  "loaded": {
+    "active_mib": 4738.39,
+    "cache_mib": 0.01,
+    "peak_mib": 4925.53,
+    "max_rss_mib": 2321.77
+  },
+  "peak": {
+    "active_mib": 4742.9,
+    "cache_mib": 128.82,
+    "peak_mib": 5398.18,
+    "max_rss_mib": 5945.17
+  },
+  "warmup_id": "1098",
+  "swapout_growth_mib": 0.0,
+  "first_s": {
+    "mean": 5.2,
+    "median": 4.986,
+    "p95": 6.8689
+  },
+  "seconds": {
+    "mean": 8.925,
+    "median": 8.172,
+    "p95": 14.0041
+  },
+  "rows": [
+    {
+      "mode": "romaji",
+      "index": "3318",
+      "output": "ここでは、中立的な国家の構方が思われた。",
+      "prompt_tokens": 403,
+      "tokens": 14,
+      "first_s": 4.8391,
+      "seconds": 8.8139
+    },
+    {
+      "mode": "romaji",
+      "index": "447",
+      "output": "しかも、以前には、先水管によって、分合水道は抜けるあたりで掘り下げられていた。",
+      "prompt_tokens": 433,
+      "tokens": 25,
+      "first_s": 5.5993,
+      "seconds": 14.0041
+    },
+    {
+      "mode": "romaji",
+      "index": "4293",
+      "output": "前は枯れようと思っていたから、ちょうどいい。",
+      "prompt_tokens": 399,
+      "tokens": 12,
+      "first_s": 6.8689,
+      "seconds": 10.9946
+    },
+    {
+      "mode": "romaji",
+      "index": "colloquial-speech-007",
+      "output": "一度持ち帰って検討してみます。",
+      "prompt_tokens": 400,
+      "tokens": 9,
+      "first_s": 4.797,
+      "seconds": 6.96
+    },
+    {
+      "mode": "hiragana",
+      "index": "3318",
+      "output": "ここでは中勲愛国講和が行われた。",
+      "prompt_tokens": 399,
+      "tokens": 11,
+      "first_s": 4.7628,
+      "seconds": 7.6
+    },
+    {
+      "mode": "hiragana",
+      "index": "447",
+      "output": "しかも背後には，潜水管によって分合水道を抜けるあたりで細くされていた。",
+      "prompt_tokens": 425,
+      "tokens": 22,
+      "first_s": 5.1881,
+      "seconds": 11.7464
+    },
+    {
+      "mode": "hiragana",
+      "index": "4293",
+      "output": "前から別れようと思っていたからちょうどいい。",
+      "prompt_tokens": 396,
+      "tokens": 10,
+      "first_s": 4.7888,
+      "seconds": 6.9832
+    },
+    {
+      "mode": "hiragana",
+      "index": "colloquial-speech-007",
+      "output": "一度持ち帰って検討してみます。",
+      "prompt_tokens": 398,
+      "tokens": 9,
+      "first_s": 4.5591,
+      "seconds": 6.3353
+    },
+    {
+      "mode": "katakana",
+      "index": "3318",
+      "output": "ここでは中空愛国ノ交わが行われた。",
+      "prompt_tokens": 412,
+      "tokens": 12,
+      "first_s": 4.8085,
+      "seconds": 7.3746
+    },
+    {
+      "mode": "katakana",
+      "index": "447",
+      "output": "しかも米軍には、戦時中に番号移動を抜けるあたりで補給されていた。",
+      "prompt_tokens": 436,
+      "tokens": 20,
+      "first_s": 5.1958,
+      "seconds": 10.7275
+    },
+    {
+      "mode": "katakana",
+      "index": "4293",
+      "output": "前から別れようと思っていたからちょうどいい。",
+      "prompt_tokens": 409,
+      "tokens": 10,
+      "first_s": 5.8551,
+      "seconds": 8.7447
+    },
+    {
+      "mode": "katakana",
+      "index": "colloquial-speech-007",
+      "output": "一度持ち帰って検討してみます。",
+      "prompt_tokens": 404,
+      "tokens": 9,
+      "first_s": 5.1338,
+      "seconds": 6.8164
+    }
+  ]
+}
