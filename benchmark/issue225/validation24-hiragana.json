@@ -1,0 +1,1703 @@
+{
+  "settings": {
+    "event": "start",
+    "seconds": 1.754,
+    "method": "greedy",
+    "model": "model",
+    "device": "Apple M4",
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.2",
+    "dataset": "v2-validation24",
+    "revision": "c0783bba1ec6b9a9e06d07fa52ce3e23d0a7dfe1",
+    "data_sha256": "69a0dde4c1f67b3d06268c761ee3a7b7d38680a4f1c81360cc2d4f0f120e731f",
+    "profile_sha256": "1b0ccaec60283c1eb38006c14c6b357ac3cc7e5aa67688c984ee5f51e0a2913e",
+    "limit": 24,
+    "batch_size": 4,
+    "max_tokens": 96,
+    "resident": 36,
+    "input_mode": "hiragana",
+    "joint_sha256": "c4b8297d1584370060f3d4e5a3c733127fc5312d322e6b2224fef9114884ade0",
+    "case_ids": [
+      "3318",
+      "447",
+      "4293",
+      "colloquial-speech-007",
+      "1098",
+      "zenzai-fb-036",
+      "2096",
+      "business-001",
+      "3626",
+      "business-022",
+      "tech-web-015",
+      "business-008",
+      "tech-web-018",
+      "803",
+      "2762",
+      "4302",
+      "3857",
+      "colloquial-speech-013",
+      "business-006",
+      "colloquial-chat-017",
+      "1795",
+      "3047",
+      "3825",
+      "business-003"
+    ]
+  },
+  "elapsed_seconds": 555.449,
+  "inputs": {
+    "3318": {
+      "hiragana": "ここではちゅうくんあいこくのこうわがおこなわれた。",
+      "context": "",
+      "references": [
+        "ここでは忠君愛国の講話が行われた。"
+      ]
+    },
+    "447": {
+      "hiragana": "しかもべいぐんには，せんすいかんによってぶんごすいどうをぬけるあたりでほそくされていた。",
+      "context": "",
+      "references": [
+        "しかも米軍には，潜水艦によって豊後水道を抜けるあたりで捕捉されていた。"
+      ]
+    },
+    "4293": {
+      "hiragana": "まえからわかれようとおもっていたからちょうどいい」",
+      "context": "",
+      "references": [
+        "前から別れようと思っていたからちょうどいい」"
+      ]
+    },
+    "colloquial-speech-007": {
+      "hiragana": "いちどもちかえってけんとうしてみます。",
+      "context": "その件はですね、",
+      "references": [
+        "一度持ち帰って検討してみます。"
+      ]
+    },
+    "1098": {
+      "hiragana": "にせんろくじゅうにねんのじくうこんらんによりいちじてきにぎじゅつたいけいがほうかいし、",
+      "context": "",
+      "references": [
+        "２０６２年の時空混乱により一時的に技術体系が崩壊し、"
+      ]
+    },
+    "zenzai-fb-036": {
+      "hiragana": "このちいきのすいどうすいはこうすいだといわれている。",
+      "context": "",
+      "references": [
+        "この地域の水道水は硬水だと言われている。"
+      ]
+    },
+    "2096": {
+      "hiragana": "しんえつほうそうのそうだんやくもつとめた。",
+      "context": "",
+      "references": [
+        "信越放送の相談役も務めた。"
+      ]
+    },
+    "business-001": {
+      "hiragana": "かいとうけっかをしゅうけいしてほうこくいたします。",
+      "context": "アンケートの",
+      "references": [
+        "回答結果を集計して報告いたします。"
+      ]
+    },
+    "3626": {
+      "hiragana": "ちりにあるじゅうはちきのぼうえんきょうをようするてんもんだいである。",
+      "context": "ラ・シヤ天文台は、",
+      "references": [
+        "チリにある１８基の望遠鏡を擁する天文台である。",
+        "チリにある18基の望遠鏡を擁する天文台である。"
+      ]
+    },
+    "business-022": {
+      "hiragana": "かきのとおりけいじょうしておりますので、いさいはべっしをごらんください。",
+      "context": "来期の予算は",
+      "references": [
+        "下記のとおり計上しておりますので、委細は別紙をご覧ください。"
+      ]
+    },
+    "tech-web-015": {
+      "hiragana": "すくりーんしょっとをとってさぽーとにおくった",
+      "context": "エラー画面の",
+      "references": [
+        "スクリーンショットを撮ってサポートに送った"
+      ]
+    },
+    "business-008": {
+      "hiragana": "おみつもりのないようをごかくにんのうえ、ごかいとうください。",
+      "context": "",
+      "references": [
+        "お見積りの内容をご確認のうえ、ご回答ください。",
+        "お見積もりの内容をご確認のうえ、ご回答ください。"
+      ]
+    },
+    "tech-web-018": {
+      "hiragana": "かいせんのじっそくちをはかるあぷりを3つくらべてみた",
+      "context": "",
+      "references": [
+        "回線の実測値を測るアプリを3つ比べてみた"
+      ]
+    },
+    "803": {
+      "hiragana": "にせんよねんくがつにさんぎいんそっきしゃようせいしょはようせいちゅうしをこうひょうした。",
+      "context": "",
+      "references": [
+        "２００４年９月に参議院速記者養成所は養成中止を公表した。",
+        "2004年9月に参議院速記者養成所は養成中止を公表した。"
+      ]
+    },
+    "2762": {
+      "hiragana": "ちょっとしたふちゅういやきかいのふぐあいで、",
+      "context": "",
+      "references": [
+        "ちょっとした不注意や機械の不具合で、"
+      ]
+    },
+    "4302": {
+      "hiragana": "ではみさかとうげからかわぐちこにうつるさかさふじがえがかれている。",
+      "context": "作品が六作あるが、そのうちのひとつ「甲州三坂水面」",
+      "references": [
+        "では御坂峠から河口湖に映る逆さ富士が描かれている。"
+      ]
+    },
+    "3857": {
+      "hiragana": "いっきにまあいをつめこんでせめるせっきんせんたいぷ。",
+      "context": "能力的にはリーチが短い反面、移動能力が高く、",
+      "references": [
+        "一気に間合いを詰め込んで攻める接近戦タイプ。"
+      ]
+    },
+    "colloquial-speech-013": {
+      "hiragana": "いしゃにしぼうをへらせっていわれちゃったよ。",
+      "context": "でね、健康診断の結果なんだけど、",
+      "references": [
+        "医者に脂肪を減らせって言われちゃったよ。"
+      ]
+    },
+    "business-006": {
+      "hiragana": "ほしょうきかんないのこしょうですので、むしょうでしゅうりいたします。",
+      "context": "",
+      "references": [
+        "保証期間内の故障ですので、無償で修理いたします。"
+      ]
+    },
+    "colloquial-chat-017": {
+      "hiragana": "きのうかみきったんだけどだれにもきづかれなかったw",
+      "context": "",
+      "references": [
+        "昨日髪切ったんだけど誰にも気づかれなかったw",
+        "昨日髪切ったんだけど誰にも気付かれなかったw"
+      ]
+    },
+    "1795": {
+      "hiragana": "にはじっしとしていちなんにじょをのせる。",
+      "context": "『平成新修旧華族家系大成』",
+      "references": [
+        "には実子として１男２女を載せる。"
+      ]
+    },
+    "3047": {
+      "hiragana": "せっしょうまるいっこうにくわわる。",
+      "context": "取り戻し、桔梗と行動を共にしていたが、桔梗の死後、",
+      "references": [
+        "殺生丸一行に加わる。"
+      ]
+    },
+    "3825": {
+      "hiragana": "とうごうすることじたいのぜひについてはこべつにやっていただくことになります。",
+      "context": "ただし、",
+      "references": [
+        "統合すること自体の是非については個別にやっていただくことになります。"
+      ]
+    },
+    "business-003": {
+      "hiragana": "けっさいをえてからはっちゅうしてください。",
+      "context": "本件は部長の",
+      "references": [
+        "決裁を得てから発注してください。"
+      ]
+    }
+  },
+  "peak_mib": 5995.02,
+  "swapout_growth_mib": 0.0,
+  "results": {
+    "baseline": {
+      "removed": 0,
+      "n": 24,
+      "min_cer": 0.0995314752028307,
+      "exact": 9,
+      "empty": 0,
+      "truncated": 0,
+      "outputs": [
+        {
+          "index": "3318",
+          "output": "ここでは中勲愛国の講話が行われた。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.11764705882352941,
+          "exact": 0
+        },
+        {
+          "index": "447",
+          "output": "しかも米軍には，潜水艦によって仏語水路を抜けるあたりで捕獲されていた。",
+          "generated_tokens": 22,
+          "truncated": false,
+          "min_cer": 0.11428571428571428,
+          "exact": 0
+        },
+        {
+          "index": "4293",
+          "output": "前から別れようと思っていたからちょうどいい。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.045454545454545456,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-007",
+          "output": "一度持ち帰って検討してみます。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1098",
+          "output": "2622年の時空混乱により一時的に技術体系が崩壊し、",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "zenzai-fb-036",
+          "output": "この地域の水道水は硬水だといわれている。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "2096",
+          "output": "新悦放送の相談役も務めた。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "business-001",
+          "output": "回答結果を集計して報告いたします。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "3626",
+          "output": "地理にある18インチの望遠鏡を要する天文台である。",
+          "generated_tokens": 16,
+          "truncated": false,
+          "min_cer": 0.2608695652173913,
+          "exact": 0
+        },
+        {
+          "index": "business-022",
+          "output": "以下の通り記載しておりますので、詳細は別紙をご覧ください。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.23333333333333334,
+          "exact": 0
+        },
+        {
+          "index": "tech-web-015",
+          "output": "スクリーンショットを撮ってサポートに送った",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "business-008",
+          "output": "お見積もりの内容をご確認のうえ、ご回答ください。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "tech-web-018",
+          "output": "海線の実測値を測るアプリを3つ比べてみた",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "803",
+          "output": "2024年9月に参議院即時解散による法律案の廃止を公表した。",
+          "generated_tokens": 25,
+          "truncated": false,
+          "min_cer": 0.4642857142857143,
+          "exact": 0
+        },
+        {
+          "index": "2762",
+          "output": "ちょっとした不注意や機械の不具合で、",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "4302",
+          "output": "では御坂峠から河口湖に映る逆さ富士が描かれている。",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "3857",
+          "output": "一気に枚を詰め込んで攻める接近戦タイプ。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.13636363636363635,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-013",
+          "output": "医者に脂肪を減らせって言われちゃったよ。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "business-006",
+          "output": "保証期間内の故障ですので、無償で修理いたします。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "colloquial-chat-017",
+          "output": "昨日髪切ったんだけど誰にも気づかれなかったw",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1795",
+          "output": "には実始として一男二女を載せる。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.1875,
+          "exact": 0
+        },
+        {
+          "index": "3047",
+          "output": "摂政丸一向に加わる。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.3,
+          "exact": 0
+        },
+        {
+          "index": "3825",
+          "output": "統合すること自体の是非については、別途やっていただくことになります。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.058823529411764705,
+          "exact": 0
+        },
+        {
+          "index": "business-003",
+          "output": "決済を得てから発注してください。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0625,
+          "exact": 0
+        }
+      ]
+    },
+    "low_100": {
+      "removed": 1044,
+      "n": 24,
+      "min_cer": 0.09990845932981483,
+      "exact": 7,
+      "empty": 0,
+      "truncated": 0,
+      "outputs": [
+        {
+          "index": "3318",
+          "output": "ここでは中勲愛国の講話が行われた。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.11764705882352941,
+          "exact": 0
+        },
+        {
+          "index": "447",
+          "output": "しかも米軍には，潜水艦によって仏語水路を抜けるあたりで補給されていた。",
+          "generated_tokens": 22,
+          "truncated": false,
+          "min_cer": 0.14285714285714285,
+          "exact": 0
+        },
+        {
+          "index": "4293",
+          "output": "前から別れようと思っていたからちょうどいい。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.045454545454545456,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-007",
+          "output": "一度持ち帰って検討してみます。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1098",
+          "output": "2622年の時空混乱により一時的に技術体系が崩壊し、",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "zenzai-fb-036",
+          "output": "この地域の水道水は硬水だといわれている。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "2096",
+          "output": "新悦放送の相談役も務めた。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "business-001",
+          "output": "回答結果を集計して報告いたします。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "3626",
+          "output": "地理にある18インチの望遠鏡を要する天文台である。",
+          "generated_tokens": 16,
+          "truncated": false,
+          "min_cer": 0.2608695652173913,
+          "exact": 0
+        },
+        {
+          "index": "business-022",
+          "output": "以下の通り記載しておりますので、詳細は別紙をご覧ください。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.23333333333333334,
+          "exact": 0
+        },
+        {
+          "index": "tech-web-015",
+          "output": "スクリーンショットを撮ってサポートに送った。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.047619047619047616,
+          "exact": 0
+        },
+        {
+          "index": "business-008",
+          "output": "お見積もりの内容をご確認のうえ、ご回答ください。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "tech-web-018",
+          "output": "海線の実測値を測るアプリを3つ比べてみた",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "803",
+          "output": "2024年9月に参議院議員資格要請書発行中止を公表した。",
+          "generated_tokens": 22,
+          "truncated": false,
+          "min_cer": 0.35714285714285715,
+          "exact": 0
+        },
+        {
+          "index": "2762",
+          "output": "ちょっとした不注意や機械の不具合で、",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "4302",
+          "output": "では三坂峠から河口湖に映る逆さ富士が描かれている。",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.04,
+          "exact": 0
+        },
+        {
+          "index": "3857",
+          "output": "一気に枚を詰め込んで攻める接近戦タイプ。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.13636363636363635,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-013",
+          "output": "医者に脂肪を減らせって言われちゃったよ。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "business-006",
+          "output": "保証期間内の故障ですので、無償で修理いたします。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "colloquial-chat-017",
+          "output": "昨日髪切ったんだけど誰にも気づかれなかったw",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1795",
+          "output": "には実始として一男二女を載せる。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.1875,
+          "exact": 0
+        },
+        {
+          "index": "3047",
+          "output": "執政丸一向に加わる。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.3,
+          "exact": 0
+        },
+        {
+          "index": "3825",
+          "output": "統合すること自体の是非については、別途やっていただくことになります。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.058823529411764705,
+          "exact": 0
+        },
+        {
+          "index": "business-003",
+          "output": "決済を得てから発注してください。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0625,
+          "exact": 0
+        }
+      ],
+      "vs_baseline": {
+        "improved": 1,
+        "worsened": 3,
+        "tied": 20,
+        "lost_exact": 2,
+        "gained_exact": 0
+      }
+    },
+    "joint_1044": {
+      "removed": 1044,
+      "n": 24,
+      "min_cer": 0.09990845932981483,
+      "exact": 7,
+      "empty": 0,
+      "truncated": 0,
+      "outputs": [
+        {
+          "index": "3318",
+          "output": "ここでは中勲愛国の講話が行われた。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.11764705882352941,
+          "exact": 0
+        },
+        {
+          "index": "447",
+          "output": "しかも米軍には，潜水艦によって仏語水路を抜けるあたりで補給されていた。",
+          "generated_tokens": 22,
+          "truncated": false,
+          "min_cer": 0.14285714285714285,
+          "exact": 0
+        },
+        {
+          "index": "4293",
+          "output": "前から別れようと思っていたからちょうどいい。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.045454545454545456,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-007",
+          "output": "一度持ち帰って検討してみます。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1098",
+          "output": "2062年の時空混乱により一時的に技術体系が崩壊し、",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "zenzai-fb-036",
+          "output": "この地域の水道水は硬水だといわれている。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "2096",
+          "output": "新悦放送の相談役も務めた。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "business-001",
+          "output": "回答結果を集計して報告いたします。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "3626",
+          "output": "地理にある18インチの望遠鏡を要する天文台である。",
+          "generated_tokens": 16,
+          "truncated": false,
+          "min_cer": 0.2608695652173913,
+          "exact": 0
+        },
+        {
+          "index": "business-022",
+          "output": "以下の通り記載しておりますので、詳細は別紙をご覧ください。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.23333333333333334,
+          "exact": 0
+        },
+        {
+          "index": "tech-web-015",
+          "output": "スクリーンショットを撮ってサポートに送った。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.047619047619047616,
+          "exact": 0
+        },
+        {
+          "index": "business-008",
+          "output": "お見積もりの内容をご確認のうえ、ご回答ください。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "tech-web-018",
+          "output": "海線の実測値を測るアプリを3つ比べてみた",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "803",
+          "output": "2024年9月に参議院議員資格要請書発行中止を公表した。",
+          "generated_tokens": 22,
+          "truncated": false,
+          "min_cer": 0.35714285714285715,
+          "exact": 0
+        },
+        {
+          "index": "2762",
+          "output": "ちょっとした不注意や機械の不具合で、",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "4302",
+          "output": "では三坂峠から河口湖に映る逆さ富士が描かれている。",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.04,
+          "exact": 0
+        },
+        {
+          "index": "3857",
+          "output": "一気に枚を詰め込んで攻める接近戦タイプ。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.13636363636363635,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-013",
+          "output": "医者に脂肪を減らせって言われちゃったよ。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "business-006",
+          "output": "保証期間内の故障ですので、無償で修理いたします。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "colloquial-chat-017",
+          "output": "昨日髪切ったんだけど誰にも気づかれなかったw",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1795",
+          "output": "には実始として一男二女を載せる。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.1875,
+          "exact": 0
+        },
+        {
+          "index": "3047",
+          "output": "摂政丸一向に加わる。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.3,
+          "exact": 0
+        },
+        {
+          "index": "3825",
+          "output": "統合すること自体の是非については、別途やっていただくことになります。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.058823529411764705,
+          "exact": 0
+        },
+        {
+          "index": "business-003",
+          "output": "決済を得てから発注してください。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0625,
+          "exact": 0
+        }
+      ],
+      "vs_baseline": {
+        "improved": 1,
+        "worsened": 3,
+        "tied": 20,
+        "lost_exact": 2,
+        "gained_exact": 0
+      },
+      "vs_romaji_mask": {
+        "improved": 0,
+        "worsened": 0,
+        "tied": 24,
+        "lost_exact": 0,
+        "gained_exact": 0
+      }
+    },
+    "low_200": {
+      "removed": 1248,
+      "n": 24,
+      "min_cer": 0.10865358781599191,
+      "exact": 7,
+      "empty": 0,
+      "truncated": 0,
+      "outputs": [
+        {
+          "index": "3318",
+          "output": "ここでは中勲愛国講和が行われた。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.23529411764705882,
+          "exact": 0
+        },
+        {
+          "index": "447",
+          "output": "しかも米軍には，潜水艦によって仏語水路を抜けるあたりで布置されていた。",
+          "generated_tokens": 21,
+          "truncated": false,
+          "min_cer": 0.14285714285714285,
+          "exact": 0
+        },
+        {
+          "index": "4293",
+          "output": "前から別れようと思っていたからちょうどいい。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.045454545454545456,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-007",
+          "output": "一度持ち帰って検討してみます。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1098",
+          "output": "2062年の時空混乱により一時的に技術体系が崩壊し、",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "zenzai-fb-036",
+          "output": "この地域の水道水は硬水だといわれている。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "2096",
+          "output": "新悦放送の相談役も務めた。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "business-001",
+          "output": "回答結果を集計して報告いたします。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "3626",
+          "output": "地理にある18世紀の望遠鏡を要する天文台である。",
+          "generated_tokens": 16,
+          "truncated": false,
+          "min_cer": 0.21739130434782608,
+          "exact": 0
+        },
+        {
+          "index": "business-022",
+          "output": "以下の通り記載しておりますので、詳細は別紙をご覧ください。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.23333333333333334,
+          "exact": 0
+        },
+        {
+          "index": "tech-web-015",
+          "output": "スクリーンショットを撮ってサポートに送った。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.047619047619047616,
+          "exact": 0
+        },
+        {
+          "index": "business-008",
+          "output": "お見積もりの内容をご確認のうえ、ご回答ください。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "tech-web-018",
+          "output": "海線の実測値を測るアプリを3つ比べてみた",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "803",
+          "output": "2024年9月に参議院議員資格要件廃止を公表した。",
+          "generated_tokens": 21,
+          "truncated": false,
+          "min_cer": 0.39285714285714285,
+          "exact": 0
+        },
+        {
+          "index": "2762",
+          "output": "ちょっとした不注意や機械の不具合で、",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "4302",
+          "output": "では三坂峠から河口湖に映る逆さ富士が描かれている。",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.04,
+          "exact": 0
+        },
+        {
+          "index": "3857",
+          "output": "一気に枚を詰め込んで攻める接近戦タイプ。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.13636363636363635,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-013",
+          "output": "医者に脂肪を減らせって言われちゃったよ。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "business-006",
+          "output": "保証期間内の故障ですので、無償で修理いたします。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "colloquial-chat-017",
+          "output": "昨日髪切ったんだけど誰にも気づかれなかったw",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1795",
+          "output": "には実始として一男二女を載せる。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.1875,
+          "exact": 0
+        },
+        {
+          "index": "3047",
+          "output": "執政丸の一向に加わる。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.4,
+          "exact": 0
+        },
+        {
+          "index": "3825",
+          "output": "統合すること自体の是非については、別途やっていただくことになります。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.058823529411764705,
+          "exact": 0
+        },
+        {
+          "index": "business-003",
+          "output": "決済を得てから発注してください。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0625,
+          "exact": 0
+        }
+      ],
+      "vs_baseline": {
+        "improved": 2,
+        "worsened": 5,
+        "tied": 17,
+        "lost_exact": 2,
+        "gained_exact": 0
+      }
+    },
+    "joint_1248": {
+      "removed": 1248,
+      "n": 24,
+      "min_cer": 0.10102890750908654,
+      "exact": 7,
+      "empty": 0,
+      "truncated": 0,
+      "outputs": [
+        {
+          "index": "3318",
+          "output": "ここでは中君愛国の講話が行われた。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.058823529411764705,
+          "exact": 0
+        },
+        {
+          "index": "447",
+          "output": "しかも背後には，潜水管によって分合水路を抜けるあたりで細くされていた。",
+          "generated_tokens": 22,
+          "truncated": false,
+          "min_cer": 0.22857142857142856,
+          "exact": 0
+        },
+        {
+          "index": "4293",
+          "output": "前から別れようと思っていたからちょうどいい。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.045454545454545456,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-007",
+          "output": "一度持ち帰って検討してみます。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1098",
+          "output": "2062年の時空混乱により一時的に技術体系が崩壊し、",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "zenzai-fb-036",
+          "output": "この地域の水道水は硬水だといわれている。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "2096",
+          "output": "新悦放送の相談役も務めた。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "business-001",
+          "output": "回答結果を集計して報告いたします。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "3626",
+          "output": "地理にある18インチの望遠鏡を要する天文台である。",
+          "generated_tokens": 16,
+          "truncated": false,
+          "min_cer": 0.2608695652173913,
+          "exact": 0
+        },
+        {
+          "index": "business-022",
+          "output": "以下の通り記載しておりますので、詳細は別紙をご覧ください。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.23333333333333334,
+          "exact": 0
+        },
+        {
+          "index": "tech-web-015",
+          "output": "スクリーンショットを撮ってサポートに送った。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.047619047619047616,
+          "exact": 0
+        },
+        {
+          "index": "business-008",
+          "output": "お見積もりの内容をご確認のうえ、ご回答ください。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "tech-web-018",
+          "output": "海線の実測値を測るアプリを3つ比べてみた",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "803",
+          "output": "2024年9月に参議院議員資格要請書発行中止を公表した。",
+          "generated_tokens": 22,
+          "truncated": false,
+          "min_cer": 0.35714285714285715,
+          "exact": 0
+        },
+        {
+          "index": "2762",
+          "output": "ちょっとした不注意や機械の不具合で、",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "4302",
+          "output": "では三坂峠から河口湖に映る逆さ富士が描かれている。",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.04,
+          "exact": 0
+        },
+        {
+          "index": "3857",
+          "output": "一気に枚を詰め込んで攻める接近戦タイプ。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.13636363636363635,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-013",
+          "output": "医者に脂肪を減らせって言われちゃったよ。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "business-006",
+          "output": "保証期間内の故障ですので、無償で修理いたします。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "colloquial-chat-017",
+          "output": "昨日髪切ったんだけど誰にも気づかれなかったw",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1795",
+          "output": "には実始として一男二女を載せる。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.1875,
+          "exact": 0
+        },
+        {
+          "index": "3047",
+          "output": "摂政丸一向に加わる。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.3,
+          "exact": 0
+        },
+        {
+          "index": "3825",
+          "output": "統合すること自体の是非については、別途やっていただくことになります。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.058823529411764705,
+          "exact": 0
+        },
+        {
+          "index": "business-003",
+          "output": "決済を得てから発注してください。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0625,
+          "exact": 0
+        }
+      ],
+      "vs_baseline": {
+        "improved": 2,
+        "worsened": 3,
+        "tied": 19,
+        "lost_exact": 2,
+        "gained_exact": 0
+      },
+      "vs_romaji_mask": {
+        "improved": 3,
+        "worsened": 2,
+        "tied": 19,
+        "lost_exact": 0,
+        "gained_exact": 0
+      }
+    },
+    "low_400": {
+      "removed": 1612,
+      "n": 24,
+      "min_cer": 0.126761957139195,
+      "exact": 7,
+      "empty": 0,
+      "truncated": 0,
+      "outputs": [
+        {
+          "index": "3318",
+          "output": "ここでは中勲アイコクの講和が行われた。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.4117647058823529,
+          "exact": 0
+        },
+        {
+          "index": "447",
+          "output": "しかも米軍には，潜水艦によって分骨水路を抜けるあたりで補足されていた。",
+          "generated_tokens": 22,
+          "truncated": false,
+          "min_cer": 0.14285714285714285,
+          "exact": 0
+        },
+        {
+          "index": "4293",
+          "output": "前から別れようと思っていたからちょうどいい。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.045454545454545456,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-007",
+          "output": "一度持ち帰って検討してみます。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1098",
+          "output": "二千六十六年の時空混乱により一時的に技術体系が崩壊し、",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.19230769230769232,
+          "exact": 0
+        },
+        {
+          "index": "zenzai-fb-036",
+          "output": "この地域の水道水は高水準だといわれている。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.15,
+          "exact": 0
+        },
+        {
+          "index": "2096",
+          "output": "新悦放送の相談役も務めた。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "business-001",
+          "output": "回答結果を集計して報告いたします。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "3626",
+          "output": "地理にある重八機の望遠鏡を用する天文台である。",
+          "generated_tokens": 15,
+          "truncated": false,
+          "min_cer": 0.2608695652173913,
+          "exact": 0
+        },
+        {
+          "index": "business-022",
+          "output": "下記の通り記載しておりますので、詳細は別紙をご覧ください。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.16666666666666666,
+          "exact": 0
+        },
+        {
+          "index": "tech-web-015",
+          "output": "スクリーンショットを撮ってサポートに送った。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.047619047619047616,
+          "exact": 0
+        },
+        {
+          "index": "business-008",
+          "output": "お見積もりの内容をご確認のうえ、ご回答ください。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "tech-web-018",
+          "output": "海線の実測値を測るアプリを3つ比べてみた",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "803",
+          "output": "20年9月に参議院即時解散要請書を表明した。",
+          "generated_tokens": 19,
+          "truncated": false,
+          "min_cer": 0.5357142857142857,
+          "exact": 0
+        },
+        {
+          "index": "2762",
+          "output": "ちょっとした不注意や機械の不具合で、",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "4302",
+          "output": "では三坂峠から河口湖に映る逆さ富士が描かれている。",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.04,
+          "exact": 0
+        },
+        {
+          "index": "3857",
+          "output": "一気に枚を詰め込んで攻める接近戦タイプ。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.13636363636363635,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-013",
+          "output": "医者に脂肪を減らせって言われちゃったよ。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "business-006",
+          "output": "保証期間内の故障ですので、無償で修理いたします。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "colloquial-chat-017",
+          "output": "昨日髪切ったんだけど誰にも気づかれなかったw",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1795",
+          "output": "には実質として一男二女を載せる。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.1875,
+          "exact": 0
+        },
+        {
+          "index": "3047",
+          "output": "摂政丸の一党に加わる。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.4,
+          "exact": 0
+        },
+        {
+          "index": "3825",
+          "output": "統合すること自体の是非については、別途やっていただくことになります。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.058823529411764705,
+          "exact": 0
+        },
+        {
+          "index": "business-003",
+          "output": "決済を得てから発注してください。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0625,
+          "exact": 0
+        }
+      ],
+      "vs_baseline": {
+        "improved": 1,
+        "worsened": 8,
+        "tied": 15,
+        "lost_exact": 2,
+        "gained_exact": 0
+      }
+    },
+    "joint_1612": {
+      "removed": 1612,
+      "n": 24,
+      "min_cer": 0.13281354444078228,
+      "exact": 6,
+      "empty": 0,
+      "truncated": 0,
+      "outputs": [
+        {
+          "index": "3318",
+          "output": "ここでは中勲アイコクの講和が行われた。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.4117647058823529,
+          "exact": 0
+        },
+        {
+          "index": "447",
+          "output": "しかも米軍には，潜水艦によって分骨水道を抜けるあたりで捕獲されていた。",
+          "generated_tokens": 21,
+          "truncated": false,
+          "min_cer": 0.08571428571428572,
+          "exact": 0
+        },
+        {
+          "index": "4293",
+          "output": "前から別れようと思っていたからちょうどいい。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.045454545454545456,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-007",
+          "output": "一度もちかえって検討してみます。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.2,
+          "exact": 0
+        },
+        {
+          "index": "1098",
+          "output": "二千六十六年の時空混乱により一時的に技術体系が崩壊し、",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.19230769230769232,
+          "exact": 0
+        },
+        {
+          "index": "zenzai-fb-036",
+          "output": "この地域の水道水は高水準だといわれている。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.15,
+          "exact": 0
+        },
+        {
+          "index": "2096",
+          "output": "新悦放送の相談役も務めた。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.15384615384615385,
+          "exact": 0
+        },
+        {
+          "index": "business-001",
+          "output": "回答結果を集計して報告いたします。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "3626",
+          "output": "地理にある重八機の望遠鏡を用する天文台である。",
+          "generated_tokens": 15,
+          "truncated": false,
+          "min_cer": 0.2608695652173913,
+          "exact": 0
+        },
+        {
+          "index": "business-022",
+          "output": "以下の通り記載しておりますので、詳細は別紙をご覧ください。",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.23333333333333334,
+          "exact": 0
+        },
+        {
+          "index": "tech-web-015",
+          "output": "スクリーンショットを撮ってサポートに送った。",
+          "generated_tokens": 10,
+          "truncated": false,
+          "min_cer": 0.047619047619047616,
+          "exact": 0
+        },
+        {
+          "index": "business-008",
+          "output": "お見積もりの内容をご確認のうえ、ご回答ください。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "tech-web-018",
+          "output": "海線の実測値を測るアプリを3つ比べてみた",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.05,
+          "exact": 0
+        },
+        {
+          "index": "803",
+          "output": "二千四年九月に参議院即時辞職要請書はようせい中止を公表した。",
+          "generated_tokens": 23,
+          "truncated": false,
+          "min_cer": 0.5714285714285714,
+          "exact": 0
+        },
+        {
+          "index": "2762",
+          "output": "ちょっとした不注意や機械の不具合で、",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "4302",
+          "output": "では三坂峠から河口湖に映る逆さ富士が描かれている。",
+          "generated_tokens": 18,
+          "truncated": false,
+          "min_cer": 0.04,
+          "exact": 0
+        },
+        {
+          "index": "3857",
+          "output": "一気に枚を詰め込んで攻める接近戦タイプ。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.13636363636363635,
+          "exact": 0
+        },
+        {
+          "index": "colloquial-speech-013",
+          "output": "医者に脂肪を減らせって言われちゃったよ。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "business-006",
+          "output": "保証期間内の故障ですので、無償で修理いたします。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "colloquial-chat-017",
+          "output": "昨日髪切ったんだけど誰にも気づかれなかったw",
+          "generated_tokens": 11,
+          "truncated": false,
+          "min_cer": 0.0,
+          "exact": 1
+        },
+        {
+          "index": "1795",
+          "output": "には実質として一男二女を載せる。",
+          "generated_tokens": 12,
+          "truncated": false,
+          "min_cer": 0.1875,
+          "exact": 0
+        },
+        {
+          "index": "3047",
+          "output": "執政丸一党に加わる。",
+          "generated_tokens": 9,
+          "truncated": false,
+          "min_cer": 0.3,
+          "exact": 0
+        },
+        {
+          "index": "3825",
+          "output": "統合すること自体の是非については、別途やっていただくことになります。",
+          "generated_tokens": 13,
+          "truncated": false,
+          "min_cer": 0.058823529411764705,
+          "exact": 0
+        },
+        {
+          "index": "business-003",
+          "output": "決済を得てから発注してください。",
+          "generated_tokens": 8,
+          "truncated": false,
+          "min_cer": 0.0625,
+          "exact": 0
+        }
+      ],
+      "vs_baseline": {
+        "improved": 1,
+        "worsened": 7,
+        "tied": 16,
+        "lost_exact": 3,
+        "gained_exact": 0
+      },
+      "vs_romaji_mask": {
+        "improved": 2,
+        "worsened": 3,
+        "tied": 19,
+        "lost_exact": 1,
+        "gained_exact": 0
+      }
+    }
+  }
+}

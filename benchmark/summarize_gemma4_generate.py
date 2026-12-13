@@ -7,6 +7,7 @@ from statistics import mean
 
 from gemma4_generate import CONDITIONS, CONVERTERS, MAX_TOKENS, PROFILE
 from gemma4_mask_sweep import sweep_masks, sweep_set
+from gemma4_validation import FINAL, VALIDATION, evaluation
 from jwtd_v2 import DATA_HASH, REVISION, load_dataset
 
 
@@ -25,8 +26,22 @@ def paired(baseline, variant):
 def summarize(events):
     if not events or events[-1]['event'] != 'complete':
         raise ValueError('Incomplete run')
-    settings = dict(event='start', method='greedy', dataset='legacy-v1', revision=REVISION,
-                    data_sha256=DATA_HASH, limit=200, max_tokens=MAX_TOKENS,
+    entries, utils = load_dataset()
+    dataset = events[0].get('dataset')
+    if dataset in (VALIDATION, FINAL):
+        cases, masks, extra = evaluation(entries, dataset)
+        if 'input_mode' not in events[0]:
+            raise ValueError('Missing input mode')
+    elif dataset == 'legacy-v1':
+        cases = sweep_set('legacy-v1', entries)
+        original = sweep_masks(PROFILE)
+        masks = {k: original[k] for k in CONDITIONS}
+        extra = {}
+    else:
+        raise ValueError('Unexpected dataset')
+    settings = dict(event='start', method='greedy', dataset=dataset,
+                    revision=REVISION, data_sha256=DATA_HASH, limit=len(cases), max_tokens=MAX_TOKENS,
+                    **extra,
                     profile_sha256=hashlib.sha256(PROFILE.read_bytes()).hexdigest())
     if any(events[0].get(k) != v for k, v in settings.items()):
         raise ValueError('Unexpected measurement settings')
@@ -34,18 +49,15 @@ def summarize(events):
     mode = events[0].get('input_mode', 'romaji')
     if mode not in CONVERTERS:
         raise ValueError('Unexpected input mode')
-    masks = sweep_masks(PROFILE)
-    entries, utils = load_dataset()
-    cases = sweep_set('legacy-v1', entries)
     inputs = {str(e['index']): {mode: CONVERTERS[mode](e['input']),
                                 'context': e.get('context_text', ''),
                                 'references': e['expected_output']} for e in cases}
     records = [e for e in events if e['event'] in ('condition', 'case')]
     results = {}
     expected = len(cases) + 1
-    if len(records) != expected * len(CONDITIONS):
+    if len(records) != expected * len(masks):
         raise ValueError('Unexpected number of cases')
-    for i, name in enumerate(CONDITIONS):
+    for i, name in enumerate(masks):
         start, *rows = records[i*expected:(i+1)*expected]
         removed = sum(map(len, masks[name].values()))
         if start['event'] != 'condition' or start['name'] != name or start['removed'] != removed:
@@ -71,6 +83,9 @@ def summarize(events):
                              truncated=sum(r['truncated'] for r in rows), outputs=outputs)
         if name != 'baseline':
             results[name]['vs_baseline'] = paired(results['baseline']['outputs'], outputs)
+        if dataset == VALIDATION and name.startswith('joint_'):
+            old, = (r for k, r in results.items() if k.startswith('low_') and r['removed'] == removed)
+            results[name]['vs_romaji_mask'] = paired(old['outputs'], outputs)
     return dict(settings=events[0], elapsed_seconds=events[-1]['seconds'], inputs=inputs,
                 peak_mib=events[-1]['peak_mib'],
                 swapout_growth_mib=max(e['swapout_growth_mib'] for e in events if e['event'] == 'sample'),

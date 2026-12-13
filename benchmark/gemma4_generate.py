@@ -11,10 +11,10 @@ import time
 
 from gemma4_inputs import CONVERTERS, prompt_tokens
 from gemma4_mask_sweep import sweep_masks, sweep_set
+from gemma4_validation import FINAL, PROFILE, VALIDATION, evaluation
 from jwtd_v2 import DATA_HASH, REVISION, load_dataset
 
 
-PROFILE = Path(__file__).parent / 'issue225/romaji200-experts.csv'
 CONDITIONS = ('baseline', 'low_100', 'low_200', 'low_400')
 MAX_TOKENS = 96
 
@@ -106,13 +106,18 @@ def run(args, emit):
     if version('mlx-lm') != '0.32.2':
         raise RuntimeError('Recheck MLX-LM router and batch APIs')
     entries, utils = load_dataset()
-    selected = sweep_set('legacy-v1', entries)[:args.limit]
-    masks = sweep_masks(PROFILE)
+    if args.dataset in (VALIDATION, FINAL):
+        selected, masks, metadata = evaluation(entries, args.dataset)
+    else:
+        selected = sweep_set('legacy-v1', entries)[:args.limit]
+        original = sweep_masks(PROFILE)
+        masks = {name: original[name] for name in CONDITIONS}
+        metadata = {}
     emit('start', method='greedy', model=args.model_dir.name, device=mx.device_info()['device_name'],
-         mlx=version('mlx'), mlx_lm=version('mlx-lm'), dataset='legacy-v1', revision=REVISION,
+         mlx=version('mlx'), mlx_lm=version('mlx-lm'), dataset=args.dataset, revision=REVISION,
          data_sha256=DATA_HASH, profile_sha256=hashlib.sha256(PROFILE.read_bytes()).hexdigest(),
-         limit=args.limit, batch_size=args.batch_size, max_tokens=MAX_TOKENS,
-         resident=args.resident, input_mode=args.input_mode)
+         limit=len(selected), batch_size=args.batch_size, max_tokens=MAX_TOKENS,
+         resident=args.resident, input_mode=args.input_mode, **metadata)
     mx.set_cache_limit(128 * 2**20)
     with guard(emit):
         model, tokenizer = load_paged(args.model_dir, PROFILE, args.resident, emit)
@@ -120,8 +125,7 @@ def run(args, emit):
         inputs = [CONVERTERS[args.input_mode](e['input']) for e in selected]
         prompts = [prompt_tokens(tokenizer, e.get('context_text', ''), text)
                    for e, text in zip(selected, inputs, strict=True)]
-        for name in CONDITIONS:
-            plan = masks[name]
+        for name, plan in masks.items():
             emit('condition', name=name, removed=sum(map(len, plan.values())))
             with masked(model, plan):
                 outputs = generate(model, tokenizer, prompts, args.batch_size)
@@ -143,10 +147,15 @@ def main():
     parser.add_argument('model_dir', type=Path)
     parser.add_argument('log', type=Path)
     parser.add_argument('--input-mode', choices=CONVERTERS, default='romaji')
-    parser.add_argument('--limit', type=int, default=200)
+    parser.add_argument('--dataset', choices=('legacy-v1', VALIDATION, FINAL), default='legacy-v1')
+    parser.add_argument('--limit', type=int)
     parser.add_argument('--batch-size', type=int, default=4)
     parser.add_argument('--resident', type=int, default=36, choices=range(4, 49))
     args = parser.parse_args()
+    if args.dataset != 'legacy-v1' and args.limit is not None:
+        parser.error('Validation uses a fixed split; omit --limit')
+    if args.limit is None:
+        args.limit = 200
     if not 1 <= args.limit <= 200 or not 1 <= args.batch_size <= 8:
         parser.error('Invalid limit or batch size')
     lock = threading.Lock()
