@@ -43,8 +43,30 @@ MinCERは各文の正解候補との文字誤り率の最小値。100%で打ち�
 
 ひらがなでは48Eから40Eで平均MinCERが16.28%から32.62%に上がった。ローマ字では64Eから56E、カタカナでは40Eから32Eで大きく上がった。ただし、56Eのローマ字では数字の繰り返しで出力上限に達した1文の影響が大きく、24文の探索結果だけでは削減の限界は確定できない。
 
+## Qwenとの比較｜旧AJIMEE-Bench ひらがな200文
+
+Gemma 4と同じ200文を、Qwen3.6 35B・Qwen3-Next 80B（未削減MLX 4bit版、MacBook Air M4でExpertページング）およびQwen4-35B-A3B（未削減GGUF Q4_K_M、EC2 `g5.2xlarge` NVIDIA A10G、`llama-server b13520`）でも測った。グラフ左は従来の集計方式（各文のMinCERを100%で上限処理）、右は上限なし。青はMac通常ロード、橙はMac Expertページング、緑はEC2 GGUF（Q4_K_M）。**応答時間は実行環境・方式が異なるため、グラフには混ぜていない。**
+
+![ひらがな200文の変換誤り率。上限ありでQwen3-Next 80Bは25.22%、Qwen4 35Bは27.67%、Qwen3.6 35Bは30.07%](hiragana200-model-comparison.png)
+
+| モデル | 実行方式 | 平均MinCER 上限あり | 平均MinCER 上限なし | 完全一致 / 200 | 平均応答（秒） |
+|---|---|---:|---:|---:|---:|
+| Gemma 4 26B（元モデル） | Mac 通常ロード（MLX 4bit） | 18.28% | 18.68% | 55 | 2.34 |
+| Gemma 4 88E | Mac 通常ロード（MLX 4bit） | 19.72% | 20.30% | 49 | 1.86 |
+| Gemma 4 80E | Mac 通常ロード（MLX 4bit） | 20.75% | 21.04% | 47 | 1.76 |
+| Gemma 4 64E | Mac 通常ロード（MLX 4bit） | 23.30% | 23.68% | 36 | 1.70 |
+| Qwen3-Next 80B | Mac Expertページング（MLX 4bit） | 25.22% | 68.72% | 32 | 152.94 |
+| Qwen4 35B（Q4_K_M） | EC2 A10G（GGUF Q4_K_M） | 27.67% | 28.01% | 32 | 0.34 |
+| Qwen3.6 35B | Mac Expertページング（MLX 4bit） | 30.07% | 30.73% | 28 | 27.76 |
+
+80Bでは127件目で、変換結果の後に英語の説明が続いて出力上限（256トークン）に達した。空出力は0件、打ち切りはこの1件のみ。Qwen4 35B（Q4_K_M、Thinkingオフ）は空出力・打ち切り・思考漏れともに0件で、Qwen3.6 35Bを2.40ポイント上回ったものの、元のGemma 4 26Bより9.39ポイント、物理削減済みのGemma 4 64E（8.91 GB）よりも4.37ポイント高く、中国語漢字の混入（`愛因斯坦`・簡体字`缲`等）やひらがな未変換が残った。
+
+いずれのQwenもExpertは削減していない。80Bは24 GiBのMacBook Air M4で欠番なく完走し、MLXピークは2.11 GiB、プロセスの最大常駐メモリは13.55 GiBだった。Qwen4 35BはEC2上のA10G（24 GiB VRAM）でPLEをCPU RAMへ退避して計測しており、応答時間（0.34秒）はMacの通常ロードとは直接比較できない。その他のMoE候補（`GLM-4.7-Flash`、`Nemotron-3.5-Lightning-30B-A3B`、`llm-jp-4.1-32b-a3b-thinking`、`Qwen3-30B-A3B-Instruct-2507`、`Qwen3-Swallow-30B-A3B-RL-v0.2`）の先頭5文スクリーニング結果は[ベースモデル選定レポート](BASE_MODEL_SELECTION.md)を参照。
+
+[80Bの200件ログ](qwen3-next-80b-a3b-4bit-hiragana200-paged.jsonl) · [Qwen4 35Bの200件ログ](phase2-ec2/qwen4-35b-a3b-q4km-hiragana200.jsonl) · [35Bの200件ログ](qwen36-35b-a3b-4bit-hiragana200-paged.jsonl)
+
 ## データと再集計
 
 [元モデルと88Eの詳細](LM_STUDIO_88E.md) · [88E集計](ajimee-88e-reboot/summary.json) · [80E集計](ajimee-80e/summary.json) · [64E集計](ajimee-64e/summary.json) · [24文の全段階](uniform-validation24/REPORT.md)
 
-リポジトリ直下で `python3 benchmark/plot_gemma4_comparison.py` を実行すると、保存済みJSONから両図を再生成できる（Matplotlibが必要）。[描画スクリプト](../plot_gemma4_comparison.py)は200文の読み・周辺文脈・正解候補の順序と、24文のIDを照合する。
+リポジトリ直下で `python3 benchmark/plot_gemma4_comparison.py` を実行するとGemmaの2図を、`python3 benchmark/plot_issue225_hiragana.py` を実行するとQwenを含む比較図を再生成できる（Matplotlibが必要）。[Qwenを含む比較の描画スクリプト](../plot_issue225_hiragana.py)は元データのSHA-256、200文の読み・周辺文脈・正解候補と、Qwenログの欠番がないことを検証する。
