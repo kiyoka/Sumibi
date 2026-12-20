@@ -16,10 +16,13 @@ OUT = ROOT / 'issue225'
 SOURCE = 'AJIMEE-Bench/JWTD_v2/v1/evaluation_items.json'
 DATASET_HASH = 'e9eb668fd6aa14b1e26436f429b5550108af0a1dfd443b8cea0bcb3ab3028fca'
 MODELS = (
-    ('Gemma 4 26B', 'standard load', 'result_ver2.4.0/gemma-4-26b-a4b-it-mlx_hiragana.json'),
-    ('Gemma 4 88E', 'standard load', 'issue225/ajimee-88e-reboot/hiragana_input.json'),
-    ('Gemma 4 80E', 'standard load', 'issue225/ajimee-80e/hiragana_input.json'),
-    ('Gemma 4 64E', 'standard load', 'issue225/ajimee-64e/hiragana_input.json'),
+    ('Gemma 4 6-bit 80E', 'standard load 6bit', 'issue225/ajimee-6bit-80e/hiragana_input.json'),
+    ('Gemma 4 8-bit 64E', 'standard load 8bit', 'issue225/ajimee-8bit-64e/hiragana_input.json'),
+    ('Gemma 4 6-bit 64E', 'standard load 6bit', 'issue225/ajimee-6bit-64e/hiragana_input.json'),
+    ('Gemma 4 26B (4-bit)', 'standard load', 'result_ver2.4.0/gemma-4-26b-a4b-it-mlx_hiragana.json'),
+    ('Gemma 4 4-bit 88E', 'standard load', 'issue225/ajimee-88e-reboot/hiragana_input.json'),
+    ('Gemma 4 4-bit 80E', 'standard load', 'issue225/ajimee-80e/hiragana_input.json'),
+    ('Gemma 4 4-bit 64E', 'standard load', 'issue225/ajimee-64e/hiragana_input.json'),
     ('Qwen3-Next 80B', 'expert paging', 'issue225/qwen3-next-80b-a3b-4bit-hiragana200-paged.jsonl'),
     ('Qwen4 35B (Q4_K_M)', 'ec2 gguf', 'issue225/phase2-ec2/qwen4-35b-a3b-q4km-hiragana200.jsonl'),
     ('Qwen3.6 35B', 'expert paging', 'issue225/qwen36-35b-a3b-4bit-hiragana200-paged.jsonl'),
@@ -72,9 +75,15 @@ def collect():
 
 
 def plot(results):
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.55), sharey=True, layout='constrained')
+    fig, axes = plt.subplots(1, 2, figsize=(10.8, 5.5), sharey=True, layout='constrained')
     fig.suptitle('AJIMEE-Bench  |  Hiragana input, 200 sentences', weight='bold')
-    palette = {'standard load': '#176699', 'expert paging': '#B65121', 'ec2 gguf': '#2E7D5B'}
+    palette = {
+        'standard load 6bit': '#08786F',
+        'standard load 8bit': '#7C3AED',
+        'standard load': '#176699',
+        'expert paging': '#B65121',
+        'ec2 gguf': '#2E7D5B',
+    }
     colors = [palette[r['runtime']] for r in results]
     labels = [r['model'] for r in results]
     positions = range(len(results))

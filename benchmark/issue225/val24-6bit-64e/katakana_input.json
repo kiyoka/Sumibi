@@ -1,0 +1,510 @@
+[
+  {
+    "surrounding_text": "kokodehatyuukunnaikokunokouwagaokonawareta.",
+    "henkan_text": "kokodehatyuukunnaikokunokouwagaokonawareta.",
+    "expect": [
+      "ここでは忠君愛国の講話が行われた。"
+    ],
+    "result": "ここでは中旬愛国の抗議が行われた。",
+    "cer": 0.23529411764705882,
+    "at1": 0,
+    "elapsed_sec": 0.9680173330000059,
+    "swap_before": [
+      1326008,
+      1737431
+    ],
+    "swap_after": [
+      1326008,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "shikamobeigunnniha，sennsuikannniyottebunngosuidouwonukeruataridehosokusareteita.",
+    "henkan_text": "shikamobeigunnniha，sennsuikannniyottebunngosuidouwonukeruataridehosokusareteita.",
+    "expect": [
+      "しかも米軍には，潜水艦によって豊後水道を抜けるあたりで捕捉されていた。"
+    ],
+    "result": "鹿も米軍には、潜水艦によって船舶移動を抜けるあたりで捕らされていた。",
+    "cer": 0.22857142857142856,
+    "at1": 0,
+    "elapsed_sec": 2.470941417000006,
+    "swap_before": [
+      1326008,
+      1737431
+    ],
+    "swap_after": [
+      1326008,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "maekarawakareyoutoomotteitakaratyoudoii]",
+    "henkan_text": "maekarawakareyoutoomotteitakaratyoudoii]",
+    "expect": [
+      "前から別れようと思っていたからちょうどいい」"
+    ],
+    "result": "前から別れようと思っていたからちょうどいい。",
+    "cer": 0.045454545454545456,
+    "at1": 0,
+    "elapsed_sec": 1.4680885840000002,
+    "swap_before": [
+      1326008,
+      1737431
+    ],
+    "swap_after": [
+      1326008,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "その件はですね、ichidomochikaettekenntoushitemimasu.",
+    "henkan_text": "ichidomochikaettekenntoushitemimasu.",
+    "expect": [
+      "一度持ち帰って検討してみます。"
+    ],
+    "result": "一度持ち帰って検討してみます。",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.3114804589999949,
+    "swap_before": [
+      1326008,
+      1737431
+    ],
+    "swap_after": [
+      1326008,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nisennrokujuuninennnojikuukonnrannniyoriichijitekinigijutsutaikeigahoukaishi,",
+    "henkan_text": "nisennrokujuuninennnojikuukonnrannniyoriichijitekinigijutsutaikeigahoukaishi,",
+    "expect": [
+      "２０６２年の時空混乱により一時的に技術体系が崩壊し、"
+    ],
+    "result": "二千六十二年時の時空混乱により一時的に技術体系が崩壊し、",
+    "cer": 0.23076923076923078,
+    "at1": 0,
+    "elapsed_sec": 2.3496992500000005,
+    "swap_before": [
+      1326008,
+      1737431
+    ],
+    "swap_after": [
+      1326008,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "konochiikinosuidousuihakousuidatoiwareteiru.",
+    "henkan_text": "konochiikinosuidousuihakousuidatoiwareteiru.",
+    "expect": [
+      "この地域の水道水は硬水だと言われている。"
+    ],
+    "result": "この地域の吸い出し水は高水だと曰われている。",
+    "cer": 0.3,
+    "at1": 0,
+    "elapsed_sec": 1.7803499169999952,
+    "swap_before": [
+      1326008,
+      1737431
+    ],
+    "swap_after": [
+      1326008,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "shinnetsuhousounosoudannyakumotsutometa.",
+    "henkan_text": "shinnetsuhousounosoudannyakumotsutometa.",
+    "expect": [
+      "信越放送の相談役も務めた。"
+    ],
+    "result": "親切奉仕の相談役も務めた。",
+    "cer": 0.3076923076923077,
+    "at1": 0,
+    "elapsed_sec": 1.5682335420000015,
+    "swap_before": [
+      1326008,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "アンケートのkaitoukekkawoshuukeishitehoukokuitashimasu.",
+    "henkan_text": "kaitoukekkawoshuukeishitehoukokuitashimasu.",
+    "expect": [
+      "回答結果を集計して報告いたします。"
+    ],
+    "result": "回答結果を集計して報告いたします。",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.400229207999999,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ラ・シヤ天文台は、chiriniarujuuhachikinobouennkyouwoyousurutennmonndaidearu.",
+    "henkan_text": "chiriniarujuuhachikinobouennkyouwoyousurutennmonndaidearu.",
+    "expect": [
+      "チリにある１８基の望遠鏡を擁する天文台である。",
+      "チリにある18基の望遠鏡を擁する天文台である。"
+    ],
+    "result": "チリにある重八 telescopes を用する天文台である。",
+    "cer": 0.6521739130434783,
+    "at1": 0,
+    "elapsed_sec": 1.8580142500000107,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "来期の予算はkakinotoorikeijoushiteorimasunode,isaihabesshiwogorannkudasai.",
+    "henkan_text": "kakinotoorikeijoushiteorimasunode,isaihabesshiwogorannkudasai.",
+    "expect": [
+      "下記のとおり計上しておりますので、委細は別紙をご覧ください。"
+    ],
+    "result": "下記のとおり計上しておりますので、以外は別紙をご覧ください。",
+    "cer": 0.06666666666666667,
+    "at1": 0,
+    "elapsed_sec": 2.0716771660000006,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "エラー画面のsukuri-nnshottowotottesapo-toniokutta",
+    "henkan_text": "sukuri-nnshottowotottesapo-toniokutta",
+    "expect": [
+      "スクリーンショットを撮ってサポートに送った"
+    ],
+    "result": "スクリーンショットを撮ってサポートに送った。",
+    "cer": 0.047619047619047616,
+    "at1": 0,
+    "elapsed_sec": 1.423051791000006,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "omitsumorinonaiyouwogokakuninnnoue,gokaitoukudasai.",
+    "henkan_text": "omitsumorinonaiyouwogokakuninnnoue,gokaitoukudasai.",
+    "expect": [
+      "お見積りの内容をご確認のうえ、ご回答ください。",
+      "お見積もりの内容をご確認のうえ、ご回答ください。"
+    ],
+    "result": "お見積りの内容をご確認の上、ご回答ください。",
+    "cer": 0.08695652173913043,
+    "at1": 0,
+    "elapsed_sec": 1.671913791999998,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kaisennnojissokuchiwohakaruapuriwo3tsukurabetemita",
+    "henkan_text": "kaisennnojissokuchiwohakaruapuriwo3tsukurabetemita",
+    "expect": [
+      "回線の実測値を測るアプリを3つ比べてみた"
+    ],
+    "result": "海鮮の窒息度を測るアプリを3つ作ってみた",
+    "cer": 0.35,
+    "at1": 0,
+    "elapsed_sec": 2.010528916999988,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "nisennyonennkugatsunisanngiinnsokkishayouseishohayouseityuushiwokouhyoushita.",
+    "henkan_text": "nisennyonennkugatsunisanngiinnsokkishayouseishohayouseityuushiwokouhyoushita.",
+    "expect": [
+      "２００４年９月に参議院速記者養成所は養成中止を公表した。",
+      "2004年9月に参議院速記者養成所は養成中止を公表した。"
+    ],
+    "result": "二千四年九月に参議院即決採用書は採用中止を公表した。",
+    "cer": 0.4642857142857143,
+    "at1": 0,
+    "elapsed_sec": 2.482268375000004,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "tyottoshitafutyuuiyakikainofuguaide,",
+    "henkan_text": "tyottoshitafutyuuiyakikainofuguaide,",
+    "expect": [
+      "ちょっとした不注意や機械の不具合で、"
+    ],
+    "result": "ちょっとした停電焼き機の不具合で、",
+    "cer": 0.2777777777777778,
+    "at1": 0,
+    "elapsed_sec": 1.4539792919999996,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "作品が六作あるが、そのうちのひとつ「甲州三坂水面」dehamisakatougekarakawaguchikoniutsurusakasafujigaegakareteiru.",
+    "henkan_text": "dehamisakatougekarakawaguchikoniutsurusakasafujigaegakareteiru.",
+    "expect": [
+      "では御坂峠から河口湖に映る逆さ富士が描かれている。"
+    ],
+    "result": "では坂峠から河口に映る逆さ富士が描かれている。",
+    "cer": 0.08,
+    "at1": 0,
+    "elapsed_sec": 2.2058923330000084,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "能力的にはリーチが短い反面、移動能力が高く、ikkinimaaiwotsumekonndesemerusekkinnsenntaipu.",
+    "henkan_text": "ikkinimaaiwotsumekonndesemerusekkinnsenntaipu.",
+    "expect": [
+      "一気に間合いを詰め込んで攻める接近戦タイプ。"
+    ],
+    "result": "一気に間合いを詰めて攻める接近戦タイプ。",
+    "cer": 0.13636363636363635,
+    "at1": 0,
+    "elapsed_sec": 1.8160527499999972,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "でね、健康診断の結果なんだけど、ishanishibouwoherasetteiwaretyattayo.",
+    "henkan_text": "ishanishibouwoherasetteiwaretyattayo.",
+    "expect": [
+      "医者に脂肪を減らせって言われちゃったよ。"
+    ],
+    "result": "医者に脂肪を減らせて言われちゃったよ。",
+    "cer": 0.05,
+    "at1": 0,
+    "elapsed_sec": 1.7838189579999977,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "hoshoukikannnainokoshoudesunode,mushoudeshuuriitashimasu.",
+    "henkan_text": "hoshoukikannnainokoshoudesunode,mushoudeshuuriitashimasu.",
+    "expect": [
+      "保証期間内の故障ですので、無償で修理いたします。"
+    ],
+    "result": "保証期間内の故障ですので、無償で修理いたします。",
+    "cer": 0.0,
+    "at1": 1,
+    "elapsed_sec": 1.7536975000000012,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "kinoukamikittanndakedodarenimokidukarenakattaw",
+    "henkan_text": "kinoukamikittanndakedodarenimokidukarenakattaw",
+    "expect": [
+      "昨日髪切ったんだけど誰にも気づかれなかったw",
+      "昨日髪切ったんだけど誰にも気付かれなかったw"
+    ],
+    "result": "昨日神来たんだけど誰にも気づかれなかったw",
+    "cer": 0.13636363636363635,
+    "at1": 0,
+    "elapsed_sec": 1.5760101250000105,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "『平成新修旧華族家系大成』nihajisshitoshiteichinannnijowonoseru.",
+    "henkan_text": "nihajisshitoshiteichinannnijowonoseru.",
+    "expect": [
+      "には実子として１男２女を載せる。"
+    ],
+    "result": "には実施として一難二条を載せる。",
+    "cer": 0.3125,
+    "at1": 0,
+    "elapsed_sec": 1.6447460830000011,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "取り戻し、桔梗と行動を共にしていたが、桔梗の死後、sesshoumaruikkounikuwawaru.",
+    "henkan_text": "sesshoumaruikkounikuwawaru.",
+    "expect": [
+      "殺生丸一行に加わる。"
+    ],
+    "result": "征夷マル一向に加わる。",
+    "cer": 0.5,
+    "at1": 0,
+    "elapsed_sec": 1.5132854169999916,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "ただし、tougousurukotojitainozehinitsuitehakobetsuniyatteitadakukotoninarimasu.",
+    "henkan_text": "tougousurukotojitainozehinitsuitehakobetsuniyatteitadakukotoninarimasu.",
+    "expect": [
+      "統合すること自体の是非については個別にやっていただくことになります。"
+    ],
+    "result": "統合すること自体の是非については別途やっていただくことになります。",
+    "cer": 0.058823529411764705,
+    "at1": 0,
+    "elapsed_sec": 1.7906530420000024,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  },
+  {
+    "surrounding_text": "本件は部長のkessaiwoetekarahattyuushitekudasai.",
+    "henkan_text": "kessaiwoetekarahattyuushitekudasai.",
+    "expect": [
+      "決裁を得てから発注してください。"
+    ],
+    "result": "決済を得てからは中止してください。",
+    "cer": 0.25,
+    "at1": 0,
+    "elapsed_sec": 1.3950061660000017,
+    "swap_before": [
+      1326020,
+      1737431
+    ],
+    "swap_after": [
+      1326020,
+      1737431
+    ],
+    "retries": 0,
+    "finish_reason": "stop"
+  }
+]

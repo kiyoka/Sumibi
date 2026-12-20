@@ -90,16 +90,19 @@ def compact_rows(base, target):
     return rows
 
 
-def export(src, dest, uniform=False, *, from88=None):
+def export(src, dest, uniform=False, *, from88=None, uniform_count=None):
     width = 88 if from88 else 128
     if from88:
-        if from88 not in (80, 64) or uniform:
+        if from88 not in (80, 64) or uniform or uniform_count is not None:
             raise ValueError('Invalid target layout')
         base = json.loads((src / 'retained_ids.json').read_text())
         if base != uniform88():
             raise ValueError('Unexpected source expert ordering')
         original_ids = uniform_ids(from88)
         keep = compact_rows(base, original_ids)
+    elif uniform_count is not None:
+        keep = uniform_ids(uniform_count)
+        original_ids = keep
     else:
         keep = uniform88() if uniform else retained()
         original_ids = keep
@@ -122,8 +125,8 @@ def export(src, dest, uniform=False, *, from88=None):
         shutil.copyfile(src / name, dest / name)
     print('Tensor bytes:', index['metadata']['total_size'], '->', size)
     index['metadata']['total_size'] = size
-    if uniform or from88:
-        config['text_config']['num_experts'] = from88 or 88
+    if uniform or from88 or uniform_count is not None:
+        config['text_config']['num_experts'] = from88 or uniform_count or 88
         with (dest / 'retained_ids.json').open('x') as f:
             json.dump(original_ids, f)
     else:
@@ -140,6 +143,7 @@ if __name__ == '__main__':
     parser.add_argument('dest', type=Path)
     layout = parser.add_mutually_exclusive_group()
     layout.add_argument('--uniform88', action='store_true')
+    layout.add_argument('--uniform', type=int, metavar='8..128')
     layout.add_argument('--from88', type=int, choices=(80, 64))
     args = parser.parse_args()
-    export(args.src, args.dest, args.uniform88, from88=args.from88)
+    export(args.src, args.dest, args.uniform88, from88=args.from88, uniform_count=args.uniform)

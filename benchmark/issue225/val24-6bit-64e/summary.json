@@ -1,0 +1,86 @@
+{
+  "model": "sumibi-gemma4-6bit-64e",
+  "dataset": "v2-validation24",
+  "dataset_sha256": "69a0dde4c1f67b3d06268c761ee3a7b7d38680a4f1c81360cc2d4f0f120e731f",
+  "allow_swap": true,
+  "results": {
+    "romaji_direct_input": {
+      "n": 24,
+      "swap_start": [
+        1325088,
+        1737431
+      ],
+      "swap_end": [
+        1325136,
+        1737431
+      ],
+      "excluded": 0,
+      "swap_affected": 8,
+      "min_cer": 0.25327114296024145,
+      "exact": 3,
+      "mean_s": 1.73484328825,
+      "truncated": 0
+    },
+    "hiragana_input": {
+      "n": 24,
+      "swap_start": [
+        1325136,
+        1737431
+      ],
+      "swap_end": [
+        1325764,
+        1737431
+      ],
+      "excluded": 0,
+      "swap_affected": 10,
+      "min_cer": 0.12278925530044456,
+      "exact": 7,
+      "mean_s": 1.667529022416666,
+      "truncated": 0
+    },
+    "katakana_input": {
+      "n": 24,
+      "swap_start": [
+        1326008,
+        1737431
+      ],
+      "swap_end": [
+        1326020,
+        1737431
+      ],
+      "excluded": 0,
+      "swap_affected": 1,
+      "min_cer": 0.20072133639189266,
+      "exact": 3,
+      "mean_s": 1.7403181527916676,
+      "truncated": 0
+    }
+  },
+  "temperature": 0.0,
+  "case_ids": [
+    "3318",
+    "447",
+    "4293",
+    "colloquial-speech-007",
+    "1098",
+    "zenzai-fb-036",
+    "2096",
+    "business-001",
+    "3626",
+    "business-022",
+    "tech-web-015",
+    "business-008",
+    "tech-web-018",
+    "803",
+    "2762",
+    "4302",
+    "3857",
+    "colloquial-speech-013",
+    "business-006",
+    "colloquial-chat-017",
+    "1795",
+    "3047",
+    "3825",
+    "business-003"
+  ]
+}

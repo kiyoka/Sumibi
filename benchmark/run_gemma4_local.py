@@ -56,18 +56,44 @@ class RecordedBench(SumibiBench):
             print(json.dumps(row, ensure_ascii=False), file=self.log, flush=True)
 
 
+def load_cases(dataset):
+    if dataset == 'legacy-200':
+        raw = DATASET.read_bytes()
+        cases = json.loads(raw)
+        if sha256(raw).hexdigest() != DATASET_HASH or len(cases) != 200:
+            raise ValueError('Expected legacy AJIMEE-Bench data')
+        return cases, DATASET_HASH, None
+    from gemma4_validation import validation_set
+    from jwtd_v2 import DATA_HASH, load_dataset
+    entries, _ = load_dataset()
+    if dataset == 'v2-all628':
+        return entries, DATA_HASH, [str(e['index']) for e in entries]
+    cases = validation_set(entries, final=(dataset == 'v2-final'))
+    return cases, DATA_HASH, [str(e['index']) for e in cases]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--lmstudio', type=int, choices=(88, 80, 64), nargs='?', const=88)
+    parser.add_argument('--model', help='Explicit LM Studio model ID on port 1234')
+    parser.add_argument('--dataset', choices=('legacy-200', 'v2-validation24', 'v2-final', 'v2-all628'),
+                        default='legacy-200')
+    parser.add_argument('--modes', nargs='+',
+                        choices=('romaji_direct_input', 'hiragana_input', 'katakana_input'),
+                        default=['romaji_direct_input', 'hiragana_input', 'katakana_input'])
+    parser.add_argument('--temperature', type=float, default=None,
+                        help='Explicit sampling temperature (e.g. 0 for greedy)')
+    parser.add_argument('--resume', action='store_true',
+                        help='Allow adding missing modes into an existing output directory')
     parser.add_argument('--allow-swap', action='store_true',
                         help='Record swap activity without excluding or retrying conversions')
     args = parser.parse_args()
-    model, port = (f'sumibi-gemma4-{args.lmstudio}e', 1234) if args.lmstudio else (MODEL, 12225)
-    raw = DATASET.read_bytes()
-    cases = json.loads(raw)
-    if sha256(raw).hexdigest() != DATASET_HASH or len(cases) != 200:
-        raise ValueError('Expected legacy AJIMEE-Bench data')
+    if args.model:
+        model, port = args.model, 1234
+    else:
+        model, port = (f'sumibi-gemma4-{args.lmstudio}e', 1234) if args.lmstudio else (MODEL, 12225)
+    cases, dataset_hash, case_ids = load_cases(args.dataset)
     api = HTTPConnection('127.0.0.1', port, timeout=10)
     api.request('GET', '/v1/models')
     if model not in [m['id'] for m in json.load(api.getresponse())['data']]:
@@ -76,11 +102,26 @@ def main():
     os.environ.update(SUMIBI_AI_MODEL=model, SUMIBI_AI_API_KEY='local-only',
                       SUMIBI_AI_BASEURL=f'http://127.0.0.1:{port}/v1',
                       NO_PROXY='127.0.0.1', no_proxy='127.0.0.1')
-    args.output.mkdir()
-    summary = {}
-    for mode in ('romaji_direct_input', 'hiragana_input', 'katakana_input'):
+    summary_path = args.output / 'summary.json'
+    if args.resume:
+        args.output.mkdir(parents=True, exist_ok=True)
+        if summary_path.exists():
+            prev = json.loads(summary_path.read_text(encoding='utf-8'))
+            if prev.get('model') != model or prev.get('dataset_sha256') != dataset_hash:
+                raise ValueError('Incompatible existing summary.json')
+            summary = dict(prev.get('results', {}))
+        else:
+            summary = {}
+    else:
+        args.output.mkdir()
+        summary = {}
+    for mode in args.modes:
+        if args.resume and (args.output / (mode + '.json')).exists() and mode in summary:
+            continue
         bench = RecordedBench(mode=mode)
         bench.allow_swap = args.allow_swap
+        if args.temperature is not None:
+            bench.client.temperature = args.temperature
         with (args.output / (mode+'.jsonl')).open('x', encoding='utf-8') as bench.log, \
                 (args.output / (mode+'-excluded.jsonl')).open('x') as bench.audit:
             bench.benchmark(cases)
@@ -95,9 +136,15 @@ def main():
                              exact=sum(r['at1'] for r in rows),
                              mean_s=mean(r['elapsed_sec'] for r in rows),
                              truncated=sum(r['finish_reason']=='length' for r in rows))
-    with (args.output / 'summary.json').open('x') as f:
-        json.dump(dict(model=model, dataset_sha256=DATASET_HASH, allow_swap=args.allow_swap,
-                       results=summary), f, indent=2)
+    payload = dict(model=model, dataset=args.dataset, dataset_sha256=dataset_hash,
+                   allow_swap=args.allow_swap, results=summary)
+    if args.temperature is not None:
+        payload['temperature'] = args.temperature
+    if case_ids is not None:
+        payload['case_ids'] = case_ids
+    tmp = summary_path.with_suffix('.json.tmp')
+    tmp.write_text(json.dumps(payload, indent=2) + '\n', encoding='utf-8')
+    tmp.rename(summary_path)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,25 @@
+{
+  "model": "sumibi-gemma4-8bit-64e",
+  "dataset": "legacy-200",
+  "dataset_sha256": "e9eb668fd6aa14b1e26436f429b5550108af0a1dfd443b8cea0bcb3ab3028fca",
+  "allow_swap": true,
+  "results": {
+    "hiragana_input": {
+      "n": 200,
+      "swap_start": [
+        1590082,
+        1992811
+      ],
+      "swap_end": [
+        1604082,
+        1992811
+      ],
+      "excluded": 0,
+      "swap_affected": 111,
+      "min_cer": 0.17121563141103063,
+      "exact": 55,
+      "mean_s": 2.0159669699949996,
+      "truncated": 0
+    }
+  }
+}

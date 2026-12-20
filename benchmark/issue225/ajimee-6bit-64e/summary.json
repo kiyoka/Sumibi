@@ -1,0 +1,59 @@
+{
+  "model": "sumibi-gemma4-6bit-64e",
+  "dataset": "legacy-200",
+  "dataset_sha256": "e9eb668fd6aa14b1e26436f429b5550108af0a1dfd443b8cea0bcb3ab3028fca",
+  "allow_swap": true,
+  "results": {
+    "hiragana_input": {
+      "n": 200,
+      "swap_start": [
+        1212959,
+        1580283
+      ],
+      "swap_end": [
+        1219272,
+        1580283
+      ],
+      "excluded": 0,
+      "swap_affected": 101,
+      "min_cer": 0.1750751572451457,
+      "exact": 48,
+      "mean_s": 1.8305219144150002,
+      "truncated": 0
+    },
+    "romaji_direct_input": {
+      "n": 200,
+      "swap_start": [
+        1321109,
+        1737431
+      ],
+      "swap_end": [
+        1322625,
+        1737431
+      ],
+      "excluded": 0,
+      "swap_affected": 47,
+      "min_cer": 0.42820252974064,
+      "exact": 17,
+      "mean_s": 1.9025603881100002,
+      "truncated": 0
+    },
+    "katakana_input": {
+      "n": 200,
+      "swap_start": [
+        1322629,
+        1737431
+      ],
+      "swap_end": [
+        1324956,
+        1737431
+      ],
+      "excluded": 0,
+      "swap_affected": 42,
+      "min_cer": 0.28662512776892896,
+      "exact": 30,
+      "mean_s": 1.8968571221000026,
+      "truncated": 0
+    }
+  }
+}
