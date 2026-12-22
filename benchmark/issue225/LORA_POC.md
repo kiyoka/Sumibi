@@ -104,20 +104,52 @@ Phase 3 で特定した実用最優秀モデル **`sumibi-gemma4-6bit-64e`**（�
 
 ---
 
-## 4. 再実行コマンドとデータ
+## 4. 剪定率別（`64E → 48E → 32E`）の LoRA 回復限界検証（16 GiB Mac 展開）
+
+無学習の折れ目（`64E → 56E`）を越えて削減した **`6-bit 48E`（62.5% 削減 / 10.04 GB）** および **`6-bit 32E`（75% 削減 / 7.72 GB）** に対し、同一の学習データ・学習条件（[train_gemma4_lora.py](../train_gemma4_lora.py)・`iters=150`, `batch=4`, `grad_accum=2`, `lr=1e-4`, `scale=2.0`）で LoRA 回復学習を実施し、`v2-validation24` で最良チェックポイントとスケールを選定した上で混合精度 `bf16` fuse・未見 364 文（`v2-final`）で評価した。
+
+![剪定率別（64E→48E→32E）の Base vs LoRA 回復カーブ。左はロード RAM vs 未見 364 文 MinCER、右は完全一致数。48E+LoRA（10.14 GiB）は 15.86%→13.71%・完全一致 85→118/364 へ回復し、無学習 6-bit 64E（102/364）や 8-bit 64E（109/364）を完全一致で上回る](lora-healing-curve.png)
+
+### 剪定率別の回復結果一覧（完全未知 364 文 `v2-final` / `hiragana_input` / `temp=0`）
+
+| エキスパート数 | 状態 | 重み（ロード RAM） | MinCER<br>(uncapped / capped) | 完全一致 / 364 | LoRA 改善幅 | 平均 / 中央 / p95 | 最大 CER（>100% / swapout） |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **64E**（50% 残存） | Base（無学習） | 12.36 GB（11.54 GiB） | 12.87% / 12.87% | 102（28.0%） | — | 1.77 / 1.68 / 2.82 秒 | 0.69（0 / 0） |
+| **64E**（50% 残存） | **+ LoRA (`s120, sc2, bf16`)** | **13.18 GB（12.30 GiB）** | **11.75% / 11.75%** | **125（34.3%）** | **−1.12 pt（+23 一致）** | 2.64 / 2.44 / 4.33 秒 | 0.77（0 / 488） |
+| **56E**（44% 残存） | Base（無学習） | 11.20 GB（10.46 GiB） | 15.62% / 15.55% | 92（25.3%） | — | 1.77 / 1.65 / 2.80 秒 | 1.29（1 / 0） |
+| **48E**（37.5% 残存） | Base（無学習） | 10.04 GB（9.38 GiB） | 15.86% / 15.86% | 85（23.4%） | — | 1.74 / 1.63 / 2.81 秒 | 0.77（0 / 0） |
+| **48E**（37.5% 残存） | **+ LoRA (`s120, sc1, bf16`)** | **10.85 GB（10.14 GiB）** | **13.71% / 13.71%** | **118（32.4%）** | **−2.15 pt（+33 一致）** | 2.55 / 2.37 / 4.09 秒 | 0.89（0 / **0**） |
+| **32E**（25% 残存） | Base（無学習） | 7.72 GB（7.22 GiB） | 21.62% / 21.62% | 62（17.0%） | — | 1.73 / 1.61 / 2.84 秒 | 0.85（0 / 0） |
+| **32E**（25% 残存） | **+ LoRA (`s150, sc2, bf16`)** | **8.53 GB（7.98 GiB）** | **20.14% / 20.11%** | **71（19.5%）** | **−1.48 pt（+9 一致）** | 2.41 / 2.24 / 4.00 秒 | 1.08（1 / **0**） |
+
+### 検証で確定した回復限界と棲み分け
+1. **`6-bit 48E + LoRA`（10.14 GiB）が 16 GiB Mac 向け実用解として成立**
+   - 学習：`peak_mlx = 13.02 GiB`・124.0 分・`swapouts = 0`、`val_loss` は `1.409 → 0.645`（step 120）。`v2-validation24` では `scale=2.0` で一部暴走が出たため `scale=1.0` で統合した。
+   - 未見 364 文で `48E Base`（15.86%）を **−2.15 pt・132 勝 60 敗（完全一致 +33 文）**、`56E Base`（15.62% / 10.46 GiB）をも **−1.91 pt・129 勝 72 敗・省メモリ** で上回り、無学習 `6-bit 64E`（12.87% / 11.54 GiB）と文単位直接対決で **103 勝 107 敗 154 分の互角・完全一致では +16 文（118 vs 102）上回った**。`8-bit 64E`（14.76 GiB / 109 一致）よりも 4.62 GiB 省メモリで完全一致 +9 文。
+   - Markdown・英日翻訳・ローマ字の 6 項目保持チェックも **6 / 6 合格**。
+2. **`6-bit 32E + LoRA`（7.98 GiB）で密層 LoRA の回復限界（底）を確定**
+   - 学習：`peak_mlx = 10.86 GiB`・125.3 分・`swapouts = 0`、`val_loss` は `2.012 → 0.827`（step 150）。`v2-validation24` では `Base` の暴走 2 件（uncapped 41.53% / capped 21.56%）を LoRA で暴走 0 件（17.19%）へ抑え込んだ。
+   - 未見 364 文でも `32E Base`（21.62%）から **20.14%（−1.48 pt・148 勝 107 敗・`swapouts=0`・保持 6/6 合格）** へ改善したものの、75% 削減による +5.76 pt の急崖（`48E Base 15.86% → 32E Base 21.62%`）は密層 LoRA（1,200 件）では埋め切れなかった。
+3. **実用 2 モデル構成の確定**
+   - **24 GiB Mac 向け最上位**：`6-bit 64E + LoRA`（**12.30 GiB**、未知 364 文 **11.75%** / 125 一致、全 628 文 **12.67% capped** / 207 一致）
+   - **16 GiB Mac 向け省メモリ版**：`6-bit 48E + LoRA`（**10.14 GiB**、未知 364 文 **13.71%** / 118 一致）
+
+---
+
+## 5. 再実行コマンドとデータ
 
 ```bash
 # 1. ゼロリーク学習データ生成（要 Wikimedia jawiki parquet + sudachipy + pyarrow）
 python3 benchmark/build_ime_lora_data.py --parquet /path/to/wiki_ja.parquet --out-dir /path/to/lora_data
 
-# 2. MacBook Air M4 で LoRA 学習（150 steps ≒ 約 2 時間・peak 15.18 GiB・swapouts=0）
+# 2. MacBook Air M4 で LoRA 学習（150 steps ≒ 約 2 時間・peak 13.0〜15.2 GiB・swapouts=0）
 caffeinate -i python3 benchmark/train_gemma4_lora.py \
   --model /path/to/sumibi-gemma4-6bit-64e \
   --data-dir /path/to/lora_data \
   --adapter-dir /path/to/lora_poc2 \
   --iters 150 --batch-size 4 --grad-accum 2 --lr 1e-4 --rank 16 --scale 2.0
 
-# 3. 混合精度 bf16 fuse（MoE 64E は 6-bit 維持、LoRA 205 モジュールのみ bf16 統合）
+# 3. 混合精度 bf16 fuse（MoE エキスパートは 6-bit 維持、LoRA 205 モジュールのみ bf16 統合）
 python3 benchmark/fuse_gemma4_mixed.py \
   --model /path/to/sumibi-gemma4-6bit-64e \
   --adapter-path /path/to/lora_poc2_s120 \
@@ -125,5 +157,6 @@ python3 benchmark/fuse_gemma4_mixed.py \
   --fuse-bits 16
 ```
 
-- 未知 364 文ログ：[PoC1 s32](final364-6bit-64e-lora-poc1/summary.json) · [PoC1 s4 6-bit](final364-6bit-64e-lora-poc1-s4/summary.json) · [PoC1 s4 bf16](final364-6bit-64e-lora-poc1-s4-bf16/summary.json) · [PoC2 s120 bf16](final364-6bit-64e-lora-poc2-s120-bf16/summary.json)
-- `JWTD_v2` 全 628 文ログ：[PoC2 s120 bf16 全 628 文](all628-6bit-64e-lora-poc2-s120-bf16/summary.json)
+- 未知 364 文ログ（`64E`）：[PoC1 s32](final364-6bit-64e-lora-poc1/summary.json) · [PoC1 s4 6-bit](final364-6bit-64e-lora-poc1-s4/summary.json) · [PoC1 s4 bf16](final364-6bit-64e-lora-poc1-s4-bf16/summary.json) · [PoC2 s120 bf16](final364-6bit-64e-lora-poc2-s120-bf16/summary.json)
+- 未知 364 文ログ（`48E` / `32E`）：[48E + LoRA bf16](final364-6bit-48e-lora-s120-sc1-bf16/summary.json) · [32E Base](final364-6bit-32e/summary.json) · [32E + LoRA bf16](final364-6bit-32e-lora-s150-bf16/summary.json)
+- `JWTD_v2` 全 628 文ログ：[64E + LoRA PoC2 bf16 全 628 文](all628-6bit-64e-lora-poc2-s120-bf16/summary.json)

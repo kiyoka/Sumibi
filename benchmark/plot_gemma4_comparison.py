@@ -255,6 +255,78 @@ def lora_poc():
     plt.close(fig)
 
 
+def lora_healing():
+    """Plot 64E -> 48E -> 32E pruning vs LoRA (bf16 mixed) healing curve on unseen 364."""
+    def load_364(folder):
+        rows = json.loads((DATA / folder / 'hiragana_input.json').read_text())
+        if len(rows) != 364:
+            raise ValueError(f'Expected 364 rows: {folder}')
+        return 100 * mean(r['cer'] for r in rows), sum(r['at1'] for r in rows)
+
+    base_pts = [
+        (64, 11.54, *load_364('final364-6bit-64e')),
+        (56, 10.46, *load_364('final364-6bit-56e')),
+        (48, 9.38, *load_364('final364-6bit-48e')),
+        (32, 7.22, *load_364('final364-6bit-32e')),
+    ]
+    lora_pts = [
+        (64, 12.30, *load_364('final364-6bit-64e-lora-poc2-s120-bf16')),
+        (48, 10.14, *load_364('final364-6bit-48e-lora-s120-sc1-bf16')),
+        (32, 7.98, *load_364('final364-6bit-32e-lora-s150-bf16')),
+    ]
+    _, ex_8b64 = load_364('final364-8bit-64e')
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.0), layout='constrained')
+    fig.suptitle('Phase 4: Pruning vs Post-Pruning LoRA Healing Curve (Unseen v2-final 364, Hiragana)',
+                 weight='bold', fontsize=13)
+
+    # Left: Loaded RAM (GiB) vs Uncapped MinCER (%)
+    ax1.plot([p[1] for p in base_pts], [p[2] for p in base_pts],
+             marker='o', lw=2.3, color='#08786F', label='6-bit Base (no LoRA)')
+    ax1.plot([p[1] for p in lora_pts], [p[2] for p in lora_pts],
+             marker='s', lw=2.6, color='#DC2626', label='6-bit + LoRA (bf16 mixed)')
+
+    base_offsets = {64: (26, 8), 56: (8, 12), 48: (-34, -22), 32: (8, 12)}
+    for e, ram, cer, _ in base_pts:
+        ax1.annotate(f'{e}E Base\n{cer:.2f}%', (ram, cer), xytext=base_offsets[e],
+                     textcoords='offset points', fontsize=9.2, color='#065F58', ha='center')
+    lora_offsets = {64: (-4, -28), 48: (-6, -28), 32: (40, 4)}
+    for e, ram, cer, _ in lora_pts:
+        ax1.annotate(f'{e}E+LoRA\n{cer:.2f}%', (ram, cer), xytext=lora_offsets[e],
+                     textcoords='offset points', fontsize=9.4, color='#B91C1C', weight='bold', ha='center')
+
+    ax1.axvline(11.0, color='#64748B', ls=':', lw=1.4, alpha=0.8)
+    ax1.text(10.85, 19.6, '16 GiB Mac\ncomfort zone', color='#475569', fontsize=8.8, ha='right', va='top')
+    ax1.set(xlim=(6.5, 13.4), ylim=(9.2, 23.8),
+            xlabel='LM Studio Loaded RAM (GiB)  [smaller is better]',
+            ylabel='Uncapped Mean MinCER (%)  [lower is better]')
+    ax1.set_title('Memory vs MinCER (Pareto Shift)', loc='left', weight='bold', fontsize=11.5, pad=8)
+    ax1.grid(True, alpha=0.4)
+    ax1.legend(loc='upper right', frameon=False, fontsize=9.8)
+
+    # Right: Exact Match (/ 364) grouped bars for 64E / 48E / 32E
+    experts = ['64E\n(11.54 -> 12.30 GiB)', '48E\n(9.38 -> 10.14 GiB)', '32E\n(7.22 -> 7.98 GiB)']
+    base_ex = [base_pts[0][3], base_pts[2][3], base_pts[3][3]]
+    lora_ex = [lora_pts[0][3], lora_pts[1][3], lora_pts[2][3]]
+    x = [0, 1, 2]
+    w = 0.34
+    bars_b = ax2.bar([i - w / 2 for i in x], base_ex, width=w, color='#08786F', label='6-bit Base')
+    bars_l = ax2.bar([i + w / 2 for i in x], lora_ex, width=w, color='#DC2626', label='6-bit + LoRA (bf16)')
+    ax2.bar_label(bars_b, labels=[f'{v}\n({100*v/364:.1f}%)' for v in base_ex], padding=4, fontsize=9.2)
+    ax2.bar_label(bars_l, labels=[f'{v}\n({100*v/364:.1f}%)' for v in lora_ex], padding=4, fontsize=9.4, weight='bold', color='#991B1B')
+    ax2.axhline(ex_8b64, color='#7C3AED', ls='--', lw=1.6, alpha=0.85)
+    ax2.text(2.40, ex_8b64 + 3.0, f'8-bit 64E Base: {ex_8b64}\n({100*ex_8b64/364:.1f}%, 14.76 GiB)',
+             color='#6D28D9', fontsize=8.8, ha='right', va='bottom')
+    ax2.set(ylim=(0, 148), xticks=x, xticklabels=experts,
+            ylabel='Exact Match Sentences / 364  [higher is better]')
+    ax2.set_title('Exact Match Recovery (48E+LoRA beats 8-bit 64E Base)', loc='left', weight='bold', fontsize=11.5, pad=8)
+    ax2.grid(axis='y', alpha=0.4)
+    ax2.legend(loc='upper right', frameon=False, fontsize=9.8)
+
+    fig.savefig(DATA / 'lora-healing-curve.png', dpi=160)
+    plt.close(fig)
+
+
 if __name__ == '__main__':
     plt.rcParams.update({'axes.spines.top': False, 'axes.spines.right': False,
                          'axes.spines.left': False, 'axes.axisbelow': True,
@@ -263,3 +335,4 @@ if __name__ == '__main__':
     validation()
     sixbit()
     lora_poc()
+    lora_healing()
