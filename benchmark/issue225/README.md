@@ -2,7 +2,7 @@
 
 ローカル環境（MacBook Air M4・統合メモリ 24 GiB 等）で Sumibi の日本語かな漢字変換を高精度・省メモリ・低遅延に動かすため、**どの MoE（Mixture of Experts）モデルを土台にするかの選定から始め、有望なモデルに対して Expert Pruning（物理削減）を検証する**。
 
-[Phase 1：ベースモデル候補の調査・選定](BASE_MODEL_SELECTION.md) ／ [比較レポート：Gemma 4 削減版と Qwen 35B・80B のひらがな200文比較](COMPARISON.md) ／ [Gemma 4 元モデルと88E版の詳細](LM_STUDIO_88E.md) ／ [要件ドラフト](../../aidlc/spaces/default/intents/261212-moe-ime-pruning/inception/requirements-analysis/requirements.md)
+[Phase 1：ベースモデル候補の調査・選定](BASE_MODEL_SELECTION.md) ／ [比較レポート：Gemma 4 削減版と Qwen 35B・80B](COMPARISON.md) ／ [Phase 4：剪定後 LoRA 追加学習 PoC](LORA_POC.md) ／ [Gemma 4 元モデルと88E版の詳細](LM_STUDIO_88E.md) ／ [要件ドラフト](../../aidlc/spaces/default/intents/261212-moe-ime-pruning/inception/requirements-analysis/requirements.md)
 
 ---
 
@@ -60,7 +60,11 @@ Expert Pruning の土台として成立しやすいオープンウェイト MoE 
 **Phase 2〜3 結論（無学習：剪定 × 量子化）**：
 - 2026-12-20 時点で検証した 30B〜80B 級の別系統オープンウェイト MoE は、いずれも未削減のまま Gemma 4 26B-A4B（18.28%）に届かなかった（詳細：[BASE_MODEL_SELECTION.md](BASE_MODEL_SELECTION.md)）。
 - Gemma 4 26B-A4B に対して **6-bit（80E / 64E / 56E / 48E）および 8-bit（64E / 56E）の物理削減**を検証した結果、**64E（50% 削減）がビット幅によらない構造上の折れ目**であり、**6-bit で 8-bit 精度のほぼ 100% に到達する**ことが判明した。
-- **`JWTD_v2` 全 628 文（ひらがな）** での 3 強比較（すべて空出力 0・打ち切り 0・`swapouts=0`）は、8-bit 64E **14.62%**（14.76 GiB・中央値 1.79 秒）・6-bit 80E **14.67%**（13.71 GiB・177/628・中央値 1.71 秒）・**6-bit 64E 14.67%**（**11.54 GiB**・中央値 **1.67 秒**、対 8-bit 64E 75 勝 76 敗 477 分）。24 GiB MacBook Air の実用最優秀は **6-bit 64E**（完全一致重視なら **6-bit 80E**）とする（詳細：[COMPARISON.md](COMPARISON.md)）。
+- **`JWTD_v2` 全 628 文（ひらがな）** での 3 強比較（すべて空出力 0・打ち切り 0・`swapouts=0`）は、8-bit 64E **14.62%**（14.76 GiB・中央値 1.79 秒）・6-bit 80E **14.67%**（13.71 GiB・177/628・中央値 1.71 秒）・**6-bit 64E 14.67%**（**11.54 GiB**・中央値 **1.67 秒**、対 8-bit 64E 75 勝 76 敗 477 分）。無学習では 24 GiB MacBook Air の実用最優秀を **6-bit 64E**（完全一致重視なら **6-bit 80E**）とする（詳細：[COMPARISON.md](COMPARISON.md)）。
+
+**Phase 4 結論（剪定後 LoRA 追加学習 PoC・2026-12-22）**：
+- `6-bit 64E` に対し MacBook Air M4（\$0・`mlx-lm`・ゼロリーク Wikipedia 日本語＋保持タスク 8,240 件）で LoRA PoC2 を実施し、64E は 6-bit のまま LoRA 層のみ `bf16` で統合する **混合精度 fuse**（重み 13.18 GB / ロード 12.30 GiB）を確立した。
+- **`JWTD_v2` 全 628 文（ひらがな・`swapouts=0`）** で **12.67%（capped）/ 12.80%（uncapped）・完全一致 207/628（33.0%）** を達成し、無学習 `6-bit 64E`（14.67% / 167 一致）を **229 勝 134 敗（−2.00 pt）**、`8-bit 64E`（14.62% / 14.76 GiB）をも **227 勝 144 敗（RAM −2.46 GiB）** で明確に上回った。未知 364 文でも 12.87% → **11.75%**（完全一致 102 → 125/364）、Markdown/英日翻訳保持 6/6 合格（詳細：[LORA_POC.md](LORA_POC.md)）。
 
 ---
 

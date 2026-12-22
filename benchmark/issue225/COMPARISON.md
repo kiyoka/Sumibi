@@ -34,18 +34,20 @@ Sumibi 全体のクラウド勢（[JWTD_v2/REPORT.md](../JWTD_v2/REPORT.md)）�
 
 #### ひらがな入力（全 628 文）
 
-| モデル | 重み（ロード RAM） | 全 628 文 MinCER（上限なし＝上限あり） | 完全一致 / 628（率） | 内訳：`v1` 200 / `v2-add` 428 | 平均 / 中央値 / p95 応答 | 最大 CER（>100% / 打ち切り / swapout） |
+| モデル | 重み（ロード RAM） | 全 628 文 MinCER（上限なし / 上限あり） | 完全一致 / 628（率） | 内訳：`v1` 200 / `v2-add` 428 | 平均 / 中央値 / p95 応答 | 最大 CER（>100% / 打ち切り / swapout） |
 |---|---:|---:|---:|---:|---:|---:|
-| **8-bit 64E** | 15.81 GB（14.76 GiB） | **14.62%** | 176（28.03%） | 17.32% / **13.36%** | 1.93 / 1.79 / 3.44 秒 | **0.86**（0 / 0 / 0） |
-| **6-bit 80E** | 14.68 GB（13.71 GiB） | **14.67%** | **177（28.18%）** | **16.87%** / 13.64% | 1.84 / 1.71 / 3.24 秒 | 1.00（0 / 0 / 0） |
-| **6-bit 64E** | **12.36 GB（11.54 GiB）** | **14.67%** | 167（26.59%） | 17.42% / **13.38%** | **1.80 / 1.67 / 3.21 秒** | 1.00（0 / 0 / 0） |
-| （参考）Gemini 3.5 Flash-Lite | クラウド（\$0.28） | 8.93% | 336（53.50%） | — | 0.83 秒 | — |
-| （参考）Gemini 4 Argon | クラウド（\$1.90） | 2.17% | 514（81.85%） | — | 3.40 秒 | — |
+| **6-bit 64E + LoRA PoC2 (`bf16` 混合)** | **13.18 GB（12.30 GiB）** | **12.80% / 12.67%** | **207（32.96%）** | **14.31% / 12.09%** | 2.56 / 2.37 / 4.42 秒 | 1.80（1 / 0 / **0**） |
+| **8-bit 64E** | 15.81 GB（14.76 GiB） | **14.62% / 14.62%** | 176（28.03%） | 17.32% / **13.36%** | 1.93 / 1.79 / 3.44 秒 | **0.86**（0 / 0 / 0） |
+| **6-bit 80E** | 14.68 GB（13.71 GiB） | **14.67% / 14.67%** | **177（28.18%）** | **16.87%** / 13.64% | 1.84 / 1.71 / 3.24 秒 | 1.00（0 / 0 / 0） |
+| **6-bit 64E** | **12.36 GB（11.54 GiB）** | **14.67% / 14.67%** | 167（26.59%） | 17.42% / **13.38%** | **1.80 / 1.67 / 3.21 秒** | 1.00（0 / 0 / 0） |
+| （参考）Gemini 3.5 Flash-Lite | クラウド（\$0.28） | — / 8.93% | 336（53.50%） | — | 0.83 秒 | — |
+| （参考）Gemini 4 Argon | クラウド（\$1.90） | — / 2.17% | 514（81.85%） | — | 3.40 秒 | — |
 
-- 文単位の直接対決（全 628 文）：`8-bit 64E` vs `6-bit 64E` は **76 勝 / 75 敗 / 477 分**、`8-bit 64E` vs `6-bit 80E` は **132 勝 / 135 敗 / 361 分**。
-- **24 GiB MacBook Air での最終推奨**：
-  - **実用第 1 位 → `6-bit 64E`**（12.36 GB / ロード 11.54 GiB・中央値 1.67 秒）：8-bit 64E と全 628 文で MinCER 0.05 ポイント差の完全互角ながら **3.45 GB（−21.8%）軽量・最速**。
-  - **完全一致重視 → `6-bit 80E`**（14.68 GB / ロード 13.71 GiB・中央値 1.71 秒）：全 628 文の完全一致トップ（177/628・28.18%）、8-bit 64E より 1.13 GB 小さく速い。
+- 文単位の直接対決（全 628 文）：無学習 3 強は `8-bit 64E` vs `6-bit 64E` が **76 勝 / 75 敗 / 477 分**、`8-bit 64E` vs `6-bit 80E` が **132 勝 / 135 敗 / 361 分**。さらに `6-bit 64E` へ MacBook Air M4 上で日本語 IME 向け LoRA（PoC2・混合精度 `bf16` fuse、詳細：[LORA_POC.md](LORA_POC.md)）を適用すると、**12.67% capped（12.80% uncapped）・完全一致 207/628（33.0%）** へ到達し、`6-bit 64E` に **229 勝 134 敗**、`8-bit 64E` にも **227 勝 144 敗（RAM −2.46 GiB）** で明確に上回った。
+- **24 GiB MacBook Air での推奨**：
+  - **精度最優先（LoRA あり）→ `6-bit 64E + LoRA PoC2 (bf16 混合)`**（13.18 GB / ロード 12.30 GiB・中央値 2.37 秒・全 628 文 12.67% capped / 207 一致、[詳細](LORA_POC.md)）。
+  - **無学習・最速実用 → `6-bit 64E`**（12.36 GB / ロード 11.54 GiB・中央値 1.67 秒）：8-bit 64E と全 628 文で MinCER 0.05 ポイント差の完全互角ながら **3.45 GB（−21.8%）軽量・最速**。
+  - **無学習・完全一致重視 → `6-bit 80E`**（14.68 GB / ロード 13.71 GiB・中央値 1.71 秒）：無学習で完全一致トップ（177/628・28.18%）。
 
 #### 参考：8-bit 64E の 3 入力方式（`JWTD_v2` 全 628 文）
 
@@ -138,7 +140,8 @@ Gemma 4と同じ200文を、Qwen3.6 35B・Qwen3-Next 80B（未削減MLX 4bit版�
 - 6-bit 削減版（旧 200 文）：[6-bit 80E](ajimee-6bit-80e/summary.json) · [6-bit 64E](ajimee-6bit-64e/summary.json) · [6-bit 56E](ajimee-6bit-56e/summary.json) · [6-bit 48E](ajimee-6bit-48e/summary.json)
 - 8-bit 削減版（旧 200 文）：[8-bit 64E](ajimee-8bit-64e/summary.json) · [8-bit 56E](ajimee-8bit-56e/summary.json)
 - 未知データ（24 文・364 文）：[未知 24 文 6b-80E](val24-6bit-80e/summary.json) · [未知 24 文 6b-64E](val24-6bit-64e/summary.json) · [未知 364 文 8b-64E](final364-8bit-64e/summary.json) · [未知 364 文 8b-56E](final364-8bit-56e/summary.json) · [未知 364 文 6b-80E](final364-6bit-80e/summary.json) · [未知 364 文 6b-64E](final364-6bit-64e/summary.json) · [未知 364 文 6b-56E](final364-6bit-56e/summary.json) · [未知 364 文 6b-48E](final364-6bit-48e/summary.json)
-- `JWTD_v2` 全 628 文：[8-bit 64E（3 方式）](jwtd-v2-628-8bit-64e/summary.json) · [6-bit 80E（ひらがな）](jwtd-v2-628-6bit-80e/summary.json) · [6-bit 64E（ひらがな）](jwtd-v2-628-6bit-64e/summary.json)
+- `JWTD_v2` 全 628 文：[6-bit 64E + LoRA PoC2 (bf16)](all628-6bit-64e-lora-poc2-s120-bf16/summary.json) · [8-bit 64E（3 方式）](jwtd-v2-628-8bit-64e/summary.json) · [6-bit 80E（ひらがな）](jwtd-v2-628-6bit-80e/summary.json) · [6-bit 64E（ひらがな）](jwtd-v2-628-6bit-64e/summary.json)
+- Phase 4 LoRA PoC：[詳細レポート（LORA_POC.md）](LORA_POC.md) · [未知 364 文 PoC2](final364-6bit-64e-lora-poc2-s120-bf16/summary.json) · [未知 364 文 PoC1 bf16](final364-6bit-64e-lora-poc1-s4-bf16/summary.json)
 - 4-bit 削減版・その他：[元モデルと88Eの詳細](LM_STUDIO_88E.md) · [88E集計](ajimee-88e-reboot/summary.json) · [80E集計](ajimee-80e/summary.json) · [64E集計](ajimee-64e/summary.json) · [24文の全段階](uniform-validation24/REPORT.md)
 
 リポジトリ直下で `python3 benchmark/plot_gemma4_comparison.py` を実行するとGemmaの3図を、`python3 benchmark/plot_issue225_hiragana.py` を実行するとQwenを含む比較図を再生成できる（Matplotlibが必要）。[Qwenを含む比較の描画スクリプト](../plot_issue225_hiragana.py)は元データのSHA-256、200文の読み・周辺文脈・正解候補と、Qwenログの欠番がないことを検証する。
