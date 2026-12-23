@@ -209,6 +209,7 @@ def lora_poc():
         ('6-bit 64E (Base)\n11.54 GiB', 'jwtd-v2-628-6bit-64e', '#08786F'),
         ('6-bit 80E (Base)\n13.71 GiB', 'jwtd-v2-628-6bit-80e', '#0D9488'),
         ('8-bit 64E (Base)\n14.76 GiB', 'jwtd-v2-628-8bit-64e', '#7C3AED'),
+        ('6b-48E + LoRA\n(bf16 mixed, 10.14 GiB)', 'all628-6bit-48e-lora-s120-sc1-bf16', '#D97706'),
         ('6b-64E + LoRA PoC2\n(bf16 mixed, 12.30 GiB)', 'all628-6bit-64e-lora-poc2-s120-bf16', '#DC2626'),
     ]
     labels_628, vals_628, texts_628, cols_628 = [], [], [], []
@@ -241,12 +242,12 @@ def lora_poc():
     ax1.grid(axis='x', alpha=0.4)
 
     y2 = range(len(labels_628))
-    b2 = ax2.barh(y2, vals_628, height=0.50, color=cols_628)
-    ax2.bar_label(b2, labels=texts_628, padding=5, fontsize=9.6)
+    b2 = ax2.barh(y2, vals_628, height=0.52, color=cols_628)
+    ax2.bar_label(b2, labels=texts_628, padding=5, fontsize=9.4)
     ax2.axvline(8.93, color='#2563EB', ls='--', lw=1.8, alpha=0.85)
-    ax2.text(9.25, 3.60, 'Cloud ref: Gemini 3.5 Flash-Lite (8.93%, 336/628)',
+    ax2.text(9.25, 4.62, 'Cloud ref: Gemini 3.5 Flash-Lite (8.93%, 336/628)',
              color='#1D4ED8', fontsize=9.0, va='center')
-    ax2.set(xlim=(0, 29.0), ylim=(3.95, -0.55), yticks=y2, yticklabels=labels_628,
+    ax2.set(xlim=(0, 30.0), ylim=(5.0, -0.55), yticks=y2, yticklabels=labels_628,
             xlabel='Capped Mean MinCER (%)  [lower is better]')
     ax2.set_title('Full JWTD_v2 (628 sentences, all swapouts=0)', loc='left', weight='bold', fontsize=11.5, pad=8)
     ax2.grid(axis='x', alpha=0.4)

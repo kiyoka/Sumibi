@@ -37,6 +37,7 @@ Sumibi 全体のクラウド勢（[JWTD_v2/REPORT.md](../JWTD_v2/REPORT.md)）�
 | モデル | 重み（ロード RAM） | 全 628 文 MinCER（上限なし / 上限あり） | 完全一致 / 628（率） | 内訳：`v1` 200 / `v2-add` 428 | 平均 / 中央値 / p95 応答 | 最大 CER（>100% / 打ち切り / swapout） |
 |---|---:|---:|---:|---:|---:|---:|
 | **6-bit 64E + LoRA PoC2 (`bf16` 混合)** | **13.18 GB（12.30 GiB）** | **12.80% / 12.67%** | **207（32.96%）** | **14.31% / 12.09%** | 2.56 / 2.37 / 4.42 秒 | 1.80（1 / 0 / **0**） |
+| **6-bit 48E + LoRA (`bf16` 混合)** | **10.85 GB（10.14 GiB）** | **15.45% / 15.45%** | **187（29.78%）** | **17.79% / 14.35%** | 2.46 / 2.26 / 4.36 秒 | **1.00**（0 / 0 / **0**） |
 | **8-bit 64E** | 15.81 GB（14.76 GiB） | **14.62% / 14.62%** | 176（28.03%） | 17.32% / **13.36%** | 1.93 / 1.79 / 3.44 秒 | **0.86**（0 / 0 / 0） |
 | **6-bit 80E** | 14.68 GB（13.71 GiB） | **14.67% / 14.67%** | **177（28.18%）** | **16.87%** / 13.64% | 1.84 / 1.71 / 3.24 秒 | 1.00（0 / 0 / 0） |
 | **6-bit 64E** | **12.36 GB（11.54 GiB）** | **14.67% / 14.67%** | 167（26.59%） | 17.42% / **13.38%** | **1.80 / 1.67 / 3.21 秒** | 1.00（0 / 0 / 0） |
@@ -140,7 +141,7 @@ Gemma 4と同じ200文を、Qwen3.6 35B・Qwen3-Next 80B（未削減MLX 4bit版�
 - 6-bit 削減版（旧 200 文）：[6-bit 80E](ajimee-6bit-80e/summary.json) · [6-bit 64E](ajimee-6bit-64e/summary.json) · [6-bit 56E](ajimee-6bit-56e/summary.json) · [6-bit 48E](ajimee-6bit-48e/summary.json)
 - 8-bit 削減版（旧 200 文）：[8-bit 64E](ajimee-8bit-64e/summary.json) · [8-bit 56E](ajimee-8bit-56e/summary.json)
 - 未知データ（24 文・364 文）：[未知 24 文 6b-80E](val24-6bit-80e/summary.json) · [未知 24 文 6b-64E](val24-6bit-64e/summary.json) · [未知 364 文 8b-64E](final364-8bit-64e/summary.json) · [未知 364 文 8b-56E](final364-8bit-56e/summary.json) · [未知 364 文 6b-80E](final364-6bit-80e/summary.json) · [未知 364 文 6b-64E](final364-6bit-64e/summary.json) · [未知 364 文 6b-56E](final364-6bit-56e/summary.json) · [未知 364 文 6b-48E](final364-6bit-48e/summary.json)
-- `JWTD_v2` 全 628 文：[6-bit 64E + LoRA PoC2 (bf16)](all628-6bit-64e-lora-poc2-s120-bf16/summary.json) · [8-bit 64E（3 方式）](jwtd-v2-628-8bit-64e/summary.json) · [6-bit 80E（ひらがな）](jwtd-v2-628-6bit-80e/summary.json) · [6-bit 64E（ひらがな）](jwtd-v2-628-6bit-64e/summary.json)
+- `JWTD_v2` 全 628 文：[6-bit 64E + LoRA PoC2 (bf16)](all628-6bit-64e-lora-poc2-s120-bf16/summary.json) · [6-bit 48E + LoRA (bf16)](all628-6bit-48e-lora-s120-sc1-bf16/summary.json) · [8-bit 64E（3 方式）](jwtd-v2-628-8bit-64e/summary.json) · [6-bit 80E（ひらがな）](jwtd-v2-628-6bit-80e/summary.json) · [6-bit 64E（ひらがな）](jwtd-v2-628-6bit-64e/summary.json)
 - Phase 4 LoRA PoC：[詳細レポート（LORA_POC.md）](LORA_POC.md) · [未知 364 文 64E PoC2](final364-6bit-64e-lora-poc2-s120-bf16/summary.json) · [未知 364 文 48E LoRA](final364-6bit-48e-lora-s120-sc1-bf16/summary.json) · [未知 364 文 32E Base](final364-6bit-32e/summary.json) · [未知 364 文 32E LoRA](final364-6bit-32e-lora-s150-bf16/summary.json)
 - 4-bit 削減版・その他：[元モデルと88Eの詳細](LM_STUDIO_88E.md) · [88E集計](ajimee-88e-reboot/summary.json) · [80E集計](ajimee-80e/summary.json) · [64E集計](ajimee-64e/summary.json) · [24文の全段階](uniform-validation24/REPORT.md)
 
