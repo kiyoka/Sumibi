@@ -30,7 +30,14 @@ def main():
         type=int,
         choices=(16, 8),
         default=16,
-        help="Precision for LoRA-adapted layers: 16 (exact bf16, default) or 8 (8-bit group 64)",
+        help="Precision for LoRA-adapted layers: 16 (exact bf16, default) or 8 (8-bit affine)",
+    )
+    parser.add_argument(
+        "--group-size",
+        type=int,
+        choices=(32, 64),
+        default=64,
+        help="Quantization group size when --fuse-bits 8 (default: 64; 32 gives higher LoRA delta fidelity)",
     )
     args = parser.parse_args()
 
@@ -50,7 +57,7 @@ def main():
             lin_bf16 = mod.fuse(dequantize=True)
             if args.fuse_bits == 8:
                 fused_mod = nn.QuantizedLinear.from_linear(
-                    lin_bf16, group_size=64, bits=8, mode="affine"
+                    lin_bf16, group_size=args.group_size, bits=8, mode="affine"
                 )
             else:
                 fused_mod = lin_bf16
@@ -59,7 +66,8 @@ def main():
 
     print(
         f"Fused {len(fused_linears)} LoRA modules at {args.fuse_bits}-bit "
-        f"(scale_override={args.scale_override}); MoE experts untouched at base quantization.",
+        f"(group_size={args.group_size if args.fuse_bits == 8 else 'none'}, "
+        f"scale_override={args.scale_override}); MoE experts untouched at base quantization.",
         flush=True,
     )
     if fused_linears:
@@ -71,7 +79,7 @@ def main():
             continue
         for name in fused_names:
             if args.fuse_bits == 8:
-                qcfg[name] = {"group_size": 64, "bits": 8}
+                qcfg[name] = {"group_size": args.group_size, "bits": 8}
             else:
                 qcfg.pop(name, None)
 

@@ -198,9 +198,9 @@ def lora_poc():
         ('6-bit 64E (Base)\n11.54 GiB', 'final364-6bit-64e', '#08786F'),
         ('8-bit 64E (Base)\n14.76 GiB', 'final364-8bit-64e', '#7C3AED'),
         ('6b-64E + PoC1 (6-bit fuse)\n10.48 GiB', 'final364-6bit-64e-lora-poc1-s4', '#94A3B8'),
-        ('6b-64E + PoC1 (bf16 mixed)\n12.31 GiB', 'final364-6bit-64e-lora-poc1-s4-bf16', '#D97706'),
         ('6b-64E + PoC2 (bf16 mixed)\n12.30 GiB', 'final364-6bit-64e-lora-poc2-s120-bf16', '#EA580C'),
-        ('6b-64E + PoC3 (v2, r32, bf16)\n12.30 GiB', 'all628-6bit-64e-lora-poc3-s300-bf16', '#B91C1C'),
+        ('6b-64E + PoC3 (8-bit g32)\n10.96 GiB, med 1.92s', 'all628-6bit-64e-lora-poc3-s300-8bit-g32', '#059669'),
+        ('6b-64E + PoC3 (bf16 mixed)\n12.30 GiB, med 2.33s', 'all628-6bit-64e-lora-poc3-s300-bf16', '#B91C1C'),
     ]
     labels_364, vals_364, texts_364, cols_364 = [], [], [], []
     for label, folder, color in specs_364:
@@ -217,12 +217,12 @@ def lora_poc():
             texts_364.append(f'{u:.2f}%  (exact {ex}/364)')
 
     specs_628 = [
-        ('6-bit 64E (Base)\n11.54 GiB', 'jwtd-v2-628-6bit-64e', '#08786F'),
-        ('6-bit 80E (Base)\n13.71 GiB', 'jwtd-v2-628-6bit-80e', '#0D9488'),
-        ('8-bit 64E (Base)\n14.76 GiB', 'jwtd-v2-628-8bit-64e', '#7C3AED'),
-        ('6b-48E + LoRA\n(bf16 mixed, 10.14 GiB)', 'all628-6bit-48e-lora-s120-sc1-bf16', '#D97706'),
-        ('6b-64E + LoRA PoC2\n(bf16 mixed, 12.30 GiB)', 'all628-6bit-64e-lora-poc2-s120-bf16', '#EA580C'),
-        ('6b-64E + LoRA PoC3\n(v2, r32, bf16, 12.30 GiB)', 'all628-6bit-64e-lora-poc3-s300-bf16', '#B91C1C'),
+        ('6-bit 64E (Base)\n11.54 GiB, med 1.67s', 'jwtd-v2-628-6bit-64e', '#08786F'),
+        ('8-bit 64E (Base)\n14.76 GiB, med 1.78s', 'jwtd-v2-628-8bit-64e', '#7C3AED'),
+        ('6b-48E + LoRA (bf16)\n10.14 GiB, med 2.26s', 'all628-6bit-48e-lora-s120-sc1-bf16', '#D97706'),
+        ('6b-64E + PoC2 (bf16)\n12.30 GiB, med 2.37s', 'all628-6bit-64e-lora-poc2-s120-bf16', '#EA580C'),
+        ('6b-64E + PoC3 (8-bit g32)\n10.96 GiB, med 1.92s', 'all628-6bit-64e-lora-poc3-s300-8bit-g32', '#059669'),
+        ('6b-64E + PoC3 (bf16)\n12.30 GiB, med 2.33s', 'all628-6bit-64e-lora-poc3-s300-bf16', '#B91C1C'),
     ]
     labels_628, vals_628, texts_628, cols_628 = [], [], [], []
     for label, folder, color in specs_628:
