@@ -181,13 +181,26 @@ def lora_poc():
     u4_cap = 100 * mean(min(1.0, o['min_cer']) for o in fin4_outs)
     u4_ex = sum(o['exact'] for o in fin4_outs)
 
+    final364_ids = set(json.loads((DATA / 'final364-6bit-64e' / 'summary.json').read_text())['case_ids'])
+
+    def load_unseen_364(folder):
+        rows = json.loads((DATA / folder / 'hiragana_input.json').read_text())
+        if len(rows) == 364:
+            return rows
+        cids = json.loads((DATA / folder / 'summary.json').read_text())['case_ids']
+        sub = [r for cid, r in zip(cids, rows) if cid in final364_ids]
+        if len(sub) != 364:
+            raise ValueError(f'Expected 364 unseen rows in {folder}, got {len(sub)}')
+        return sub
+
     specs_364 = [
         ('4-bit 128E (Base)\n15.34 GB', None, '#516379'),
         ('6-bit 64E (Base)\n11.54 GiB', 'final364-6bit-64e', '#08786F'),
         ('8-bit 64E (Base)\n14.76 GiB', 'final364-8bit-64e', '#7C3AED'),
         ('6b-64E + PoC1 (6-bit fuse)\n10.48 GiB', 'final364-6bit-64e-lora-poc1-s4', '#94A3B8'),
         ('6b-64E + PoC1 (bf16 mixed)\n12.31 GiB', 'final364-6bit-64e-lora-poc1-s4-bf16', '#D97706'),
-        ('6b-64E + PoC2 (bf16 mixed)\n12.30 GiB', 'final364-6bit-64e-lora-poc2-s120-bf16', '#DC2626'),
+        ('6b-64E + PoC2 (bf16 mixed)\n12.30 GiB', 'final364-6bit-64e-lora-poc2-s120-bf16', '#EA580C'),
+        ('6b-64E + PoC3 (v2, r32, bf16)\n12.30 GiB', 'all628-6bit-64e-lora-poc3-s300-bf16', '#B91C1C'),
     ]
     labels_364, vals_364, texts_364, cols_364 = [], [], [], []
     for label, folder, color in specs_364:
@@ -197,9 +210,7 @@ def lora_poc():
             vals_364.append(u4_uncap)
             texts_364.append(f'{u4_uncap:.2f}% (cap {u4_cap:.2f}%)\nexact {u4_ex}/364')
         else:
-            rows = json.loads((DATA / folder / 'hiragana_input.json').read_text())
-            if len(rows) != 364:
-                raise ValueError(f'Expected 364 rows: {folder}')
+            rows = load_unseen_364(folder)
             u = 100 * mean(r['cer'] for r in rows)
             ex = sum(r['at1'] for r in rows)
             vals_364.append(u)
@@ -210,7 +221,8 @@ def lora_poc():
         ('6-bit 80E (Base)\n13.71 GiB', 'jwtd-v2-628-6bit-80e', '#0D9488'),
         ('8-bit 64E (Base)\n14.76 GiB', 'jwtd-v2-628-8bit-64e', '#7C3AED'),
         ('6b-48E + LoRA\n(bf16 mixed, 10.14 GiB)', 'all628-6bit-48e-lora-s120-sc1-bf16', '#D97706'),
-        ('6b-64E + LoRA PoC2\n(bf16 mixed, 12.30 GiB)', 'all628-6bit-64e-lora-poc2-s120-bf16', '#DC2626'),
+        ('6b-64E + LoRA PoC2\n(bf16 mixed, 12.30 GiB)', 'all628-6bit-64e-lora-poc2-s120-bf16', '#EA580C'),
+        ('6b-64E + LoRA PoC3\n(v2, r32, bf16, 12.30 GiB)', 'all628-6bit-64e-lora-poc3-s300-bf16', '#B91C1C'),
     ]
     labels_628, vals_628, texts_628, cols_628 = [], [], [], []
     for label, folder, color in specs_628:
@@ -228,13 +240,13 @@ def lora_poc():
         else:
             texts_628.append(f'{c:.2f}%  (exact {ex}/628 = {100*ex/628:.1f}%)')
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.2), layout='constrained')
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 5.7), layout='constrained')
     fig.suptitle('Phase 4: Post-Pruning Japanese IME LoRA on Gemma 4 6-bit 64E (Hiragana, greedy)',
                  weight='bold', fontsize=13)
 
     y1 = range(len(labels_364))
     b1 = ax1.barh(y1, vals_364, height=0.58, color=cols_364)
-    ax1.bar_label(b1, labels=texts_364, padding=5, fontsize=9.6)
+    ax1.bar_label(b1, labels=texts_364, padding=5, fontsize=9.4)
     ax1.set(xlim=(0, 24.5), yticks=y1, yticklabels=labels_364,
             xlabel='Mean MinCER (%)  [lower is better]')
     ax1.set_title('Unseen JWTD_v2 v2-final (364 sentences)', loc='left', weight='bold', fontsize=11.5, pad=8)
@@ -242,12 +254,12 @@ def lora_poc():
     ax1.grid(axis='x', alpha=0.4)
 
     y2 = range(len(labels_628))
-    b2 = ax2.barh(y2, vals_628, height=0.52, color=cols_628)
-    ax2.bar_label(b2, labels=texts_628, padding=5, fontsize=9.4)
+    b2 = ax2.barh(y2, vals_628, height=0.54, color=cols_628)
+    ax2.bar_label(b2, labels=texts_628, padding=5, fontsize=9.2)
     ax2.axvline(8.93, color='#2563EB', ls='--', lw=1.8, alpha=0.85)
-    ax2.text(9.25, 4.62, 'Cloud ref: Gemini 3.5 Flash-Lite (8.93%, 336/628)',
+    ax2.text(9.25, 5.65, 'Cloud ref: Gemini 3.5 Flash-Lite (8.93%, 336/628)',
              color='#1D4ED8', fontsize=9.0, va='center')
-    ax2.set(xlim=(0, 30.0), ylim=(5.0, -0.55), yticks=y2, yticklabels=labels_628,
+    ax2.set(xlim=(0, 30.0), ylim=(6.05, -0.55), yticks=y2, yticklabels=labels_628,
             xlabel='Capped Mean MinCER (%)  [lower is better]')
     ax2.set_title('Full JWTD_v2 (628 sentences, all swapouts=0)', loc='left', weight='bold', fontsize=11.5, pad=8)
     ax2.grid(axis='x', alpha=0.4)
