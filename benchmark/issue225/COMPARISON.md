@@ -5,11 +5,11 @@
 - **4-bit 物理削減（128E → 88E / 80E / 64E）**：元モデル（MLX 4bit・15.34 GB）の平均MinCERは18.68%。4-bitのままでは元モデルからの悪化がひらがなで2ポイント以内だったのは**88Eだけ**（11.32 GB・20.30%）だった。
 - **6-bit・8-bit × Expert 物理削減（6-bit 80E/64E/56E/48E・8-bit 64E/56E）**：同じ 12〜16 GB のメモリ枠で「4-bit のまま全 128E を残す」代わりに「不要 Expert を削って **6-bit / 8-bit 化**する」と、**6-bit 64E（12.36 GB）・6-bit 80E（14.68 GB）・8-bit 64E（15.81 GB）の 3 強がいずれも 4-bit 無剪定（15.34 GB・18.68%）を精度・速度で上回った**。完全未知 364 文（`v2-final`）でも 12.82%〜13.58%（対 4-bit 15.25% / 上限あり 14.09%）と過学習がないことを確認。さらに **`JWTD_v2` 全 628 文（ひらがな）** で 3 強を横並び検証した結果、**6-bit 64E（14.67%・11.54 GiB・中央値 1.67 秒）が 8-bit 64E（14.62%・14.76 GiB・中央値 1.79 秒、文別直接対決 75 勝 76 敗 477 分）と精度完全互角で実用最優秀**となった。削減限界の折れ目はビット幅によらず **64E → 56E** にある。
 
-## 6-bit・8-bit × Expert 物理削減｜4-bit 無剪定を超えるパレート最適解
+## 6-bit・8-bit × Expert 物理削減 ＋ 剪定後 LoRA｜4-bit 無剪定を超えるパレート最適解
 
-![4-bit・6-bit・8-bitの重み容量vs平均MinCER（左：旧200文）および完全未知364文のひらがなMinCER比較（右）。6-bit 64E（12.36 GB）・6-bit 80E（14.68 GB）・8-bit 64E（15.81 GB）が4-bit無剪定（15.34 GB）を上回る](physical-6bit-comparison.png)
+![4-bit・6-bit・8-bitの重み容量vs平均MinCER（左：旧200文）および完全未知364文のひらがなMinCER比較（右）。赤線・赤矢印は6-bit削減版への剪定後LoRAによる移動を示し、6-bit 64E（12.36 GB）→ PoC3 8-bit g32（11.77 GB）では軽量化しつつ旧200文で−3.89 pt（17.51%→13.61%）、未知364文でも−2.12 pt（12.87%→10.76%）、bf16では−2.40 pt（10.48%）改善する](physical-6bit-comparison.png)
 
-[`mlx-community/gemma-4-26b-a4b-it-6bit`](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-6bit)（21.65 GB）および [`mlx-community/gemma-4-26b-a4b-it-8bit`](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-8bit)（27.95 GB、いずれも `group_size=64`・Router 8bit）に対して、[3 方式の選択頻度](JOINT_PROFILE_200.md)から各層均一に物理削減した（`benchmark/gemma4_prune.py --uniform N`）。
+[`mlx-community/gemma-4-26b-a4b-it-6bit`](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-6bit)（21.65 GB）および [`mlx-community/gemma-4-26b-a4b-it-8bit`](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-8bit)（27.95 GB、いずれも `group_size=64`・Router 8bit）に対して、[3 方式の選択頻度](JOINT_PROFILE_200.md)から各層均一に物理削減した（`benchmark/gemma4_prune.py --uniform N`）。さらに 6-bit 64E / 48E へ日本語 IME 向け LoRA（[詳細：LORA_POC.md](LORA_POC.md)）を適用した際の移動を赤色（星印・実線・矢印）で重ねて示した（左図の LoRA 3 点は同一 200 文の `v1` 抽出・greedy `temp=0`、右図は未知 364 文すべて greedy `temp=0`）。
 
 ### ひらがな入力の削減カーブ｜旧 200 文 ＋ 完全未知 364 文（`v2-final`）
 

@@ -101,71 +101,168 @@ def sixbit():
             raise ValueError(f'Input mismatch: 8bit {n}E')
         pts_8bit.append((n, size / 1e9, 100 * mean(r['cer'] for r in rows)))
 
+    # Post-Pruning LoRA points on the exact same 200 v1 sentences (greedy temp=0)
+    lora_specs_200 = [
+        ('48e-bf16', 48, 10.85, 'all628-6bit-48e-lora-s120-sc1-bf16'),
+        ('64e-8bg32', 64, 11.77, 'all628-6bit-64e-lora-poc3-s300-8bit-g32'),
+        ('64e-bf16', 64, 13.21, 'all628-6bit-64e-lora-poc3-s300-bf16'),
+    ]
+    pts_lora = {}
+    for key, n, gb, folder in lora_specs_200:
+        rows = json.loads((DATA / folder / 'hiragana_input.json').read_text())[:200]
+        keys = [(r['henkan_text'], r['surrounding_text'], r['expect']) for r in rows]
+        if keys != reference:
+            raise ValueError(f'Input mismatch: LoRA {key}')
+        pts_lora[key] = (n, gb, 100 * mean(r['cer'] for r in rows))
+
     # Unseen 364 sentences (v2-final, hiragana, greedy)
     fin4 = json.loads((DATA / 'final' / 'hiragana.json').read_text())
     fin4_outs = fin4['results']['baseline']['outputs']
+    final364_ids = set(json.loads((DATA / 'final364-6bit-64e' / 'summary.json').read_text())['case_ids'])
+
+    def load_unseen_364(folder):
+        rows = json.loads((DATA / folder / 'hiragana_input.json').read_text())
+        if len(rows) == 364:
+            return rows
+        cids = json.loads((DATA / folder / 'summary.json').read_text())['case_ids']
+        sub = [r for cid, r in zip(cids, rows) if cid in final364_ids]
+        if len(sub) != 364:
+            raise ValueError(f'Expected 364 unseen rows: {folder}')
+        return sub
+
+    # (label, folder, color, u_val, c_val, base_idx_for_arrow)
     unseen_specs = [
         ('4-bit 128E\n(15.34 GB)', None, '#516379',
          100 * mean(o['min_cer'] for o in fin4_outs),
-         100 * mean(min(1.0, o['min_cer']) for o in fin4_outs)),
-        ('8-bit 64E\n(15.81 GB)', 'final364-8bit-64e', '#7C3AED', None, None),
-        ('6-bit 80E\n(14.68 GB)', 'final364-6bit-80e', '#08786F', None, None),
-        ('6-bit 64E\n(12.36 GB)', 'final364-6bit-64e', '#08786F', None, None),
-        ('8-bit 56E\n(14.30 GB)', 'final364-8bit-56e', '#B794F4', None, None),
-        ('6-bit 56E\n(11.20 GB)', 'final364-6bit-56e', '#8FA9A5', None, None),
-        ('6-bit 48E\n(10.04 GB)', 'final364-6bit-48e', '#8FA9A5', None, None),
+         100 * mean(min(1.0, o['min_cer']) for o in fin4_outs), None),
+        ('8-bit 64E\n(15.81 GB)', 'final364-8bit-64e', '#7C3AED', None, None, None),
+        ('6-bit 80E\n(14.68 GB)', 'final364-6bit-80e', '#08786F', None, None, None),
+        ('6-bit 64E\n(12.36 GB)', 'final364-6bit-64e', '#08786F', None, None, None),
+        ('  + LoRA PoC3 8b-g32\n  (11.77 GB)', 'all628-6bit-64e-lora-poc3-s300-8bit-g32', '#DC2626', None, None, 3),
+        ('  + LoRA PoC3 bf16\n  (13.21 GB)', 'all628-6bit-64e-lora-poc3-s300-bf16', '#991B1B', None, None, 3),
+        ('8-bit 56E\n(14.30 GB)', 'final364-8bit-56e', '#B794F4', None, None, None),
+        ('6-bit 56E\n(11.20 GB)', 'final364-6bit-56e', '#8FA9A5', None, None, None),
+        ('6-bit 48E\n(10.04 GB)', 'final364-6bit-48e', '#8FA9A5', None, None, None),
+        ('  + LoRA bf16\n  (10.85 GB)', 'final364-6bit-48e-lora-s120-sc1-bf16', '#DC2626', None, None, 8),
     ]
-    unseen_labels, unseen_uncapped, unseen_capped, unseen_colors = [], [], [], []
-    for label, folder, color, u_val, c_val in unseen_specs:
+    unseen_labels, unseen_uncapped, unseen_capped, unseen_colors, unseen_base = [], [], [], [], []
+    for label, folder, color, u_val, c_val, base_idx in unseen_specs:
         if folder is not None:
-            rows = json.loads((DATA / folder / 'hiragana_input.json').read_text())
-            if len(rows) != 364:
-                raise ValueError(f'Expected 364 unseen rows: {folder}')
+            rows = load_unseen_364(folder)
             u_val = 100 * mean(r['cer'] for r in rows)
             c_val = 100 * mean(min(1.0, r['cer']) for r in rows)
         unseen_labels.append(label)
         unseen_uncapped.append(u_val)
         unseen_capped.append(c_val)
         unseen_colors.append(color)
+        unseen_base.append(base_idx)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.1), layout='constrained')
-    fig.suptitle('Gemma 4 26B-A4B  |  4-bit vs 6-bit vs 8-bit Expert Pruning (Hiragana)', weight='bold')
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.8), layout='constrained')
+    fig.suptitle('Gemma 4 26B-A4B  |  4-bit vs 6-bit vs 8-bit Pruning + Post-Pruning LoRA (Hiragana)',
+                 weight='bold', fontsize=13)
 
     # Left: Weight vs MinCER Pareto curve (Legacy 200)
     ax1.plot([p[1] for p in pts_4bit], [p[2] for p in pts_4bit],
-             marker='o', lw=2.2, color='#516379', label='MLX 4-bit (128E -> 64E)')
+             marker='o', lw=2.1, color='#516379', label='MLX 4-bit (128E -> 64E)')
     ax1.plot([p[1] for p in pts_6bit], [p[2] for p in pts_6bit],
-             marker='s', lw=2.5, color='#08786F', label='MLX 6-bit (80E -> 48E)')
+             marker='s', lw=2.4, color='#08786F', label='MLX 6-bit (80E -> 48E)')
     ax1.plot([p[1] for p in pts_8bit], [p[2] for p in pts_8bit],
-             marker='D', lw=2.3, color='#7C3AED', label='MLX 8-bit (64E -> 56E)')
-    offsets_4 = {128: (2, 12), 88: (14, 10), 80: (14, 10), 64: (18, 8)}
+             marker='D', lw=2.2, color='#7C3AED', label='MLX 8-bit (64E -> 56E)')
+
+    # Distinct crimson line & markers for Post-Pruning LoRA
+    lora_line = [pts_lora['48e-bf16'], pts_lora['64e-8bg32'], pts_lora['64e-bf16']]
+    ax1.plot([p[1] for p in lora_line], [p[2] for p in lora_line],
+             marker='*', markersize=11.5, lw=2.5, color='#DC2626', zorder=5,
+             label='MLX 6-bit + LoRA (48E -> 64E PoC3)')
+
+    # Improvement arrows from Base 6-bit -> +LoRA
+    base6_map = {n: (gb, cer) for n, gb, cer in pts_6bit}
+    # 1) 6b-48E -> 6b-48E + LoRA
+    b48_x, b48_y = base6_map[48]
+    _, l48_x, l48_y = pts_lora['48e-bf16']
+    ax1.annotate('', xy=(l48_x, l48_y), xytext=(b48_x, b48_y),
+                 arrowprops=dict(arrowstyle='-|>,head_length=0.65,head_width=0.35',
+                                 color='#DC2626', lw=2.0, ls='--', shrinkA=6, shrinkB=7,
+                                 connectionstyle='arc3,rad=0.14'), zorder=4)
+    ax1.text((b48_x + l48_x) / 2 - 0.55, (b48_y + l48_y) / 2 - 0.35,
+             f'{l48_y - b48_y:+.2f} pt', fontsize=8.8, color='#B91C1C', weight='bold',
+             ha='right', bbox=dict(boxstyle='round,pad=0.16', fc='white', ec='#FCA5A5', alpha=0.92))
+
+    # 2) 6b-64E -> 6b-64E + LoRA PoC3 (8b-g32)  [moves down AND left!]
+    b64_x, b64_y = base6_map[64]
+    _, l64_8_x, l64_8_y = pts_lora['64e-8bg32']
+    ax1.annotate('', xy=(l64_8_x, l64_8_y), xytext=(b64_x, b64_y),
+                 arrowprops=dict(arrowstyle='-|>,head_length=0.7,head_width=0.38',
+                                 color='#DC2626', lw=2.3, shrinkA=6, shrinkB=8,
+                                 connectionstyle='arc3,rad=0.14'), zorder=4)
+    ax1.text(12.02, 15.55,
+             f'{l64_8_y - b64_y:+.2f} pt\n({l64_8_x - b64_x:+.2f} GB)', fontsize=8.6,
+             color='#B91C1C', weight='bold', ha='center', va='center', zorder=6,
+             bbox=dict(boxstyle='round,pad=0.16', fc='#FEF2F2', ec='#F87171', alpha=0.96))
+
+    # 3) 6b-64E -> 6b-64E + LoRA PoC3 (bf16)
+    _, l64_16_x, l64_16_y = pts_lora['64e-bf16']
+    ax1.annotate('', xy=(l64_16_x, l64_16_y), xytext=(b64_x, b64_y),
+                 arrowprops=dict(arrowstyle='-|>,head_length=0.6,head_width=0.32',
+                                 color='#991B1B', lw=1.7, ls='--', shrinkA=6, shrinkB=8,
+                                 connectionstyle='arc3,rad=-0.12'), zorder=4)
+    ax1.text((b64_x + l64_16_x) / 2 + 0.45, (b64_y + l64_16_y) / 2 - 0.15,
+             f'{l64_16_y - b64_y:+.2f} pt', fontsize=8.5, color='#991B1B', weight='bold',
+             ha='left', va='center', zorder=6,
+             bbox=dict(boxstyle='round,pad=0.15', fc='white', ec='#FCA5A5', alpha=0.92))
+
+    offsets_4 = {128: (2, 11), 88: (14, 10), 80: (14, 10), 64: (18, 8)}
     for n, gb, cer in pts_4bit:
         ax1.annotate(f'4b-{n}E\n{cer:.2f}%', (gb, cer), xytext=offsets_4[n],
-                     textcoords='offset points', fontsize=9.2, color='#3A4A5B', ha='center')
-    offsets_6 = {80: (-10, -25), 64: (-2, -25), 56: (-30, -18), 48: (-30, -20)}
+                     textcoords='offset points', fontsize=8.8, color='#3A4A5B', ha='center')
+    offsets_6 = {80: (6, -24), 64: (26, 8), 56: (26, 4), 48: (-34, -8)}
     for n, gb, cer in pts_6bit:
         ax1.annotate(f'6b-{n}E\n{cer:.2f}%', (gb, cer), xytext=offsets_6[n],
-                     textcoords='offset points', fontsize=9.2, color='#065F58', weight='bold', ha='center')
-    offsets_8 = {64: (2, -26), 56: (-26, -12)}
+                     textcoords='offset points', fontsize=8.9, color='#065F58', weight='bold', ha='center')
+    offsets_8 = {64: (6, -25), 56: (-26, -12)}
     for n, gb, cer in pts_8bit:
         ax1.annotate(f'8b-{n}E\n{cer:.2f}%', (gb, cer), xytext=offsets_8[n],
-                     textcoords='offset points', fontsize=9.2, color='#6D28D9', weight='bold', ha='center')
-    ax1.set(xlim=(8.1, 16.9), ylim=(14.5, 25.8), xlabel='Model weights (GB, smaller is better)',
-            ylabel='Uncapped Mean MinCER (%)  [lower is better]')
-    ax1.set_title('Legacy AJIMEE-Bench (200 sentences)', loc='left', weight='bold', fontsize=12, pad=8)
-    ax1.grid(True, alpha=0.4)
-    ax1.legend(loc='upper right', frameon=False, fontsize=9.8)
+                     textcoords='offset points', fontsize=8.9, color='#6D28D9', weight='bold', ha='center')
 
-    # Right: Unseen 364 sentences (v2-final)
-    y = range(len(unseen_labels))
-    bars = ax2.barh(y, unseen_uncapped, height=0.58, color=unseen_colors)
-    bar_texts = [f'{unseen_uncapped[0]:.2f}%\n(cap {unseen_capped[0]:.2f}%)'] + [
-        f'{v:.2f}%' for v in unseen_uncapped[1:]
-    ]
-    ax2.bar_label(bars, labels=bar_texts, padding=5, fontsize=10)
-    ax2.set(xlim=(0, 21.8), yticks=y, yticklabels=unseen_labels,
+    ax1.annotate(f'6b-48E + LoRA\n{l48_y:.2f}%', (l48_x, l48_y), xytext=(-46, -18),
+                 textcoords='offset points', fontsize=8.9, color='#B91C1C', weight='bold', ha='center')
+    ax1.annotate(f'6b-64E + PoC3 (8b-g32)\n{l64_8_y:.2f}% (11.77 GB)', (l64_8_x, l64_8_y), xytext=(-42, -29),
+                 textcoords='offset points', fontsize=9.0, color='#B91C1C', weight='bold', ha='center')
+    ax1.annotate(f'6b-64E + PoC3 (bf16)\n{l64_16_y:.2f}% (13.21 GB)', (l64_16_x, l64_16_y), xytext=(52, -26),
+                 textcoords='offset points', fontsize=8.8, color='#991B1B', weight='bold', ha='center')
+
+    ax1.set(xlim=(8.1, 16.9), ylim=(11.5, 25.8), xlabel='Model weights (GB, smaller is better)',
+            ylabel='Uncapped Mean MinCER (%)  [lower is better]')
+    ax1.set_title('Legacy AJIMEE-Bench (200 sentences)', loc='left', weight='bold', fontsize=11.8, pad=8)
+    ax1.grid(True, alpha=0.4)
+    ax1.legend(loc='upper right', frameon=False, fontsize=9.2)
+
+    # Right: Unseen 364 sentences (v2-final) with Base -> +LoRA improvement arrows
+    y = list(range(len(unseen_labels)))
+    bars = ax2.barh(y, unseen_uncapped, height=0.60, color=unseen_colors)
+    for idx_i, (u_val, c_val, base_idx) in enumerate(zip(unseen_uncapped, unseen_capped, unseen_base)):
+        if idx_i == 0:
+            ax2.text(u_val + 0.35, idx_i, f'{u_val:.2f}% (cap {c_val:.2f}%)',
+                     va='center', ha='left', fontsize=9.2)
+        elif base_idx is not None:
+            b_val = unseen_uncapped[base_idx]
+            delta = u_val - b_val
+            # Dashed reference line from Base bar tip down to LoRA bar row
+            ax2.plot([b_val, b_val], [base_idx + 0.30, idx_i + 0.22],
+                     color='#94A3B8', ls=':', lw=1.2, zorder=2)
+            # Crisp left-pointing crimson arrow from Base value -> LoRA bar tip
+            ax2.annotate('', xy=(u_val + 0.08, idx_i), xytext=(b_val, idx_i),
+                         arrowprops=dict(arrowstyle='-|>,head_length=0.55,head_width=0.30',
+                                         color='#DC2626', lw=1.9), zorder=4)
+            ax2.text(b_val + 0.32, idx_i, f'{u_val:.2f}%  ({delta:+.2f} pt)',
+                     va='center', ha='left', fontsize=9.3, color='#B91C1C', weight='bold')
+        else:
+            ax2.text(u_val + 0.35, idx_i, f'{u_val:.2f}%', va='center', ha='left', fontsize=9.3)
+
+    ax2.set(xlim=(0, 22.8), yticks=y, yticklabels=unseen_labels,
             xlabel='Uncapped Mean MinCER (%)  [lower is better]')
-    ax2.set_title('Unseen JWTD_v2 (364 sentences, greedy)', loc='left', weight='bold', fontsize=12, pad=8)
+    ax2.tick_params(axis='y', labelsize=9.3)
+    ax2.set_title('Unseen JWTD_v2 (364 sentences, greedy)', loc='left', weight='bold', fontsize=11.8, pad=8)
     ax2.invert_yaxis()
     ax2.grid(axis='x', alpha=0.4)
 
