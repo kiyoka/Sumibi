@@ -38,6 +38,7 @@ Sumibi 全体のクラウド勢（[JWTD_v2/REPORT.md](../JWTD_v2/REPORT.md)）�
 |---|---:|---:|---:|---:|---:|---:|
 | **6-bit 64E + LoRA PoC3 (`bf16` 混合)** | 13.21 GB（12.30 GiB） | **11.72% / 11.72%** | **227（36.15%）** | 14.00% / **10.66%** | 2.51 / 2.33 / 4.35 秒 | **0.93**（0 / 0 / **0**） |
 | **6-bit 64E + LoRA PoC3 (`8-bit g32` 混合)** | **11.77 GB（10.96 GiB）** | **11.78% / 11.78%** | **227（36.15%）** | **13.61%** / 10.93% | **2.08 / 1.92 / 3.56 秒** | **0.93**（0 / 0 / **0**） |
+| **6-bit 64E + LoRA PoC4 (`8-bit g32`, Mac JSON\*)** | **11.77 GB（10.96 GiB）** | 19.65% / **15.16%** | **185（29.46%）** | 18.66% / 13.52% *(cap)* | **1.18 / 1.03 / 2.12 秒** | 14.15（6 / 3 / **0\*\***） |
 | **6-bit 64E + LoRA PoC2 (`bf16` 混合)** | 13.18 GB（12.30 GiB） | 12.80% / 12.67% | 207（32.96%） | 14.31% / 12.09% | 2.56 / 2.37 / 4.42 秒 | 1.80（1 / 0 / **0**） |
 | **6-bit 48E + LoRA (`bf16` 混合)** | **10.85 GB（10.14 GiB）** | 15.45% / 15.45% | 187（29.78%） | 17.79% / 14.35% | 2.46 / 2.26 / 4.34 秒 | **1.00**（0 / 0 / **0**） |
 | **8-bit 64E** | 15.81 GB（14.76 GiB） | 14.62% / 14.62% | 176（28.03%） | 17.32% / 13.36% | 1.93 / 1.79 / 3.44 秒 | **0.86**（0 / 0 / 0） |
@@ -48,8 +49,8 @@ Sumibi 全体のクラウド勢（[JWTD_v2/REPORT.md](../JWTD_v2/REPORT.md)）�
 
 - 文単位の直接対決（全 628 文）：無学習 3 強は `8-bit 64E` vs `6-bit 64E` が **76 勝 / 75 敗 / 477 分**、`8-bit 64E` vs `6-bit 80E` が **132 勝 / 135 敗 / 361 分**。さらに `6-bit 64E` へ MacBook Air M4 上で日本語 IME 向け LoRA（PoC3：Dataset v2 × `rank=32` × 300 steps、詳細：[LORA_POC.md](LORA_POC.md)）を適用すると、`bf16` 混合で **11.72%・227/628（36.15%）**、さらに高速・省メモリな **`8-bit g32` 混合** でも **11.78%・227/628（36.15%）・中央値 1.92 秒・10.96 GiB**（`bf16` と 26 勝 38 敗 564 分・$p = 0.169$ で統計的無差別、`6-bit 64E Base` に **256 勝 133 敗**、`8-bit 64E Base` に **242 勝 121 敗・RAM −3.80 GiB**）を達成した。
 - **MacBook Air での推奨モデル**：
-  - **総合最優秀デフォルト（16 GiB / 24 GiB 両対応）→ `6-bit 64E + LoRA PoC3 (8-bit g32 混合)`**（**11.77 GB / ロード 10.96 GiB・中央値 1.92 秒**・全 628 文 **11.78%** / 227 一致・未知 364 文 **10.76%** / 134 一致、[詳細](LORA_POC.md)）。無学習 Base 64E より軽く 2 秒切りながら精度 −2.89 pt・完全一致 +60 文。
-  - **精度極限（24 GiB Mac 向け）→ `6-bit 64E + LoRA PoC3 (bf16 混合)`**（13.21 GB / ロード 12.30 GiB・中央値 2.33 秒・全 628 文 **11.72%** / 227 一致・未知 364 文 **10.48%** / 137 一致）。
+  - **Emacs（`sumibi.el` 6-msg 平文）デフォルト（16 GiB / 24 GiB 両対応）→ `6-bit 64E + LoRA PoC3 (8-bit g32 混合)`**（**11.77 GB / ロード 10.96 GiB・中央値 1.92 秒**・全 628 文 **11.78%** / 227 一致・未知 364 文 **10.76%** / 134 一致、[詳細](LORA_POC.md)）。精度極限（24 GiB 向け）は `PoC3 (bf16 混合)`（12.30 GiB・全 628 文 **11.72%**）。
+  - **`Sumibi-mac`（PR #83 2-msg JSON 形式）推奨 → `6-bit 64E + LoRA PoC4 (8-bit g32 混合)`**（**11.77 GB / ロード 10.96 GiB・中央値 1.03 秒**・厳格 JSON **625/628 [99.5%]**・`.alternatives` 無限反復 0 件・現代日本語非 Wiki 146 文 **6.40% [50.0% 一致]**・全 628 文 **15.16% cap** / 185 一致、[詳細](LORA_POC.md)）。\*PoC4 のみ `Sumibi-mac` PR #83 2-msg JSON プロンプト（few-shot 0 例・`max_tokens=256`）で計測（\*\*推論リクエスト中の `swapouts=0`）。
   - **無学習・最速実用 → `6-bit 64E`**（12.36 GB / ロード 11.54 GiB・中央値 1.67 秒）：8-bit 64E と全 628 文で MinCER 0.05 ポイント差の完全互角ながら **3.45 GB（−21.8%）軽量・最速**。
 
 #### 参考：8-bit 64E の 3 入力方式（`JWTD_v2` 全 628 文）
@@ -143,7 +144,7 @@ Gemma 4と同じ200文を、Qwen3.6 35B・Qwen3-Next 80B（未削減MLX 4bit版�
 - 6-bit 削減版（旧 200 文）：[6-bit 80E](ajimee-6bit-80e/summary.json) · [6-bit 64E](ajimee-6bit-64e/summary.json) · [6-bit 56E](ajimee-6bit-56e/summary.json) · [6-bit 48E](ajimee-6bit-48e/summary.json)
 - 8-bit 削減版（旧 200 文）：[8-bit 64E](ajimee-8bit-64e/summary.json) · [8-bit 56E](ajimee-8bit-56e/summary.json)
 - 未知データ（24 文・364 文）：[未知 24 文 6b-80E](val24-6bit-80e/summary.json) · [未知 24 文 6b-64E](val24-6bit-64e/summary.json) · [未知 364 文 8b-64E](final364-8bit-64e/summary.json) · [未知 364 文 8b-56E](final364-8bit-56e/summary.json) · [未知 364 文 6b-80E](final364-6bit-80e/summary.json) · [未知 364 文 6b-64E](final364-6bit-64e/summary.json) · [未知 364 文 6b-56E](final364-6bit-56e/summary.json) · [未知 364 文 6b-48E](final364-6bit-48e/summary.json)
-- `JWTD_v2` 全 628 文：[6-bit 64E + LoRA PoC3 (8-bit g32)](all628-6bit-64e-lora-poc3-s300-8bit-g32/summary.json) · [6-bit 64E + LoRA PoC3 (bf16)](all628-6bit-64e-lora-poc3-s300-bf16/summary.json) · [6-bit 64E + LoRA PoC2 (bf16)](all628-6bit-64e-lora-poc2-s120-bf16/summary.json) · [6-bit 48E + LoRA (bf16)](all628-6bit-48e-lora-s120-sc1-bf16/summary.json) · [8-bit 64E（3 方式）](jwtd-v2-628-8bit-64e/summary.json) · [6-bit 80E（ひらがな）](jwtd-v2-628-6bit-80e/summary.json) · [6-bit 64E（ひらがな）](jwtd-v2-628-6bit-64e/summary.json)
+- `JWTD_v2` 全 628 文：[6-bit 64E + LoRA PoC4 (Mac JSON, 8-bit g32)](all628-6bit-64e-lora-poc4-mac-8bit-g32/summary.json) · [6-bit 64E + LoRA PoC3 (8-bit g32)](all628-6bit-64e-lora-poc3-s300-8bit-g32/summary.json) · [6-bit 64E + LoRA PoC3 (bf16)](all628-6bit-64e-lora-poc3-s300-bf16/summary.json) · [6-bit 64E + LoRA PoC2 (bf16)](all628-6bit-64e-lora-poc2-s120-bf16/summary.json) · [6-bit 48E + LoRA (bf16)](all628-6bit-48e-lora-s120-sc1-bf16/summary.json) · [8-bit 64E（3 方式）](jwtd-v2-628-8bit-64e/summary.json) · [6-bit 80E（ひらがな）](jwtd-v2-628-6bit-80e/summary.json) · [6-bit 64E（ひらがな）](jwtd-v2-628-6bit-64e/summary.json)
 - Phase 4 LoRA PoC：[詳細レポート（LORA_POC.md）](LORA_POC.md) · [未知 364 文 64E PoC2](final364-6bit-64e-lora-poc2-s120-bf16/summary.json) · [未知 364 文 48E LoRA](final364-6bit-48e-lora-s120-sc1-bf16/summary.json) · [未知 364 文 32E Base](final364-6bit-32e/summary.json) · [未知 364 文 32E LoRA](final364-6bit-32e-lora-s150-bf16/summary.json)
 - 4-bit 削減版・その他：[元モデルと88Eの詳細](LM_STUDIO_88E.md) · [88E集計](ajimee-88e-reboot/summary.json) · [80E集計](ajimee-80e/summary.json) · [64E集計](ajimee-64e/summary.json) · [24文の全段階](uniform-validation24/REPORT.md)
 

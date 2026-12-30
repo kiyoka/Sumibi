@@ -2,7 +2,7 @@
 
 Phase 3 で特定した実用最優秀モデル **`sumibi-gemma4-6bit-64e`**（重み 12.36 GB / ロード 11.54 GiB）に対し、**MacBook Air M4（統合メモリ 24 GiB・追加コスト \$0）上の `mlx-lm`** で日本語かな漢字変換向け LoRA を適用し、無学習パレート上限（全 628 文 14.67%・未知 364 文 12.87%）をどこまで引き上げられるか検証した（2026-12-21〜2026-12-23）。
 
-![Phase 4 LoRA PoC 結果：左は未知 JWTD_v2 364 文（v2-final）、右は JWTD_v2 全 628 文。Dataset v2 × rank=32 の PoC3（混合精度 bf16 fuse）により 6-bit 64E Base（14.67%）から 11.72%（完全一致 167→227/628）、未知 364 文でも 12.87%→10.48%（102→137/364）へ大幅改善](lora-poc-comparison.png)
+![Phase 4 LoRA PoC 結果：左は未知 JWTD_v2 364 文（v2-final）、右は JWTD_v2 全 628 文。Emacs 6-msg 形式では PoC3 が 11.72%（bf16）/ 11.78%（8b-g32・227 一致）、Sumibi-mac PR #83 2-msg JSON 形式では PoC4（8b-g32）が 10.96 GiB・中央値 1.03 秒・JSON 99.5%・185 一致を達成](lora-poc-comparison.png)
 
 ---
 
@@ -18,16 +18,19 @@ Phase 3 で特定した実用最優秀モデル **`sumibi-gemma4-6bit-64e`**（�
 - **完全未知 364 文（`v2-final`）** でも **12.87% → 11.76%（PoC2）→ 10.76%（PoC3 `8-bit g32`、134/364）→ 10.48%（PoC3 `bf16`、137/364 = 37.6%）** と過学習なく汎化し、Markdown 構文保持（`#`, `##`, `[](URL)`）・英日翻訳・ローマ字の 6 項目リグレッション確認も `bf16`・`8-bit g32` とも **6 / 6 合格**。
 - 実用上の重要発見として、① 6-bit 再量子化 fuse では LoRA 差分の 61〜81% が丸め消えること（PoC2 `cos = 0.19〜0.24` / PoC3 `cos = 0.39`）、② MoE エキスパート（64E）は 6-bit のまま LoRA 205 モジュール（1.645B 密パラメータ）のみ高精度保存する混合精度 fuse（[fuse_gemma4_mixed.py](../fuse_gemma4_mixed.py)）において、**`bf16`（`cos = 0.991` / 12.30 GiB / 2.33 秒）** に加え、PoC3（`r32, 300 steps`）では **`8-bit group_size=32`（`cos = 0.867` / 10.96 GiB / 1.92 秒）** で精度をほぼ完全に保ちつつ毎トークンの帯域を −1.44 GB 削減できることを実証した。
 
-### PoC1 / PoC2 / PoC3 の比較一覧
+### PoC1 / PoC2 / PoC3 / PoC4 の比較一覧
 
-| 項目 | **PoC1**（初回試行・原因特定） | **PoC2**（学習修正・混合精度確立） | **PoC3**（多ドメイン v2・`rank=32`・高速化） |
-|---|---|---|---|
-| **ねらい** | `6-bit 64E` への初回 LoRA 適用と課題抽出 | PoC1 で判明した 3 課題（損失・`scale`・fuse）の修正 | PoC2 の弱点（数値・技術 Web・文脈依存）解消と高速化 |
-| **学習データ** | Dataset v1（Wikipedia 中心 8,240 件、英数字除外、左文脈 52.7%） | Dataset v1（同左） | **Dataset v2**（11,968 件：Wiki 46% + `oasst1` 29% + `dolly` 21% + 保持 4%、数字/単位 16.5%・英略語 2.9%・左文脈 75.8%） |
-| **LoRA 構成** | `rank=16`, `scale=32.0`（過大）, `default_loss`（`<pad>`+`\n` 偽ロス 66% 混入） | `rank=16`, `scale=2.0`, `lr=1e-4`, `strict_masked_loss` 導入, `router.proj` 除外（18.59M / 0.61%）, `step 120`（960 件） | **`rank=32`**, `scale=2.0`, `lr=8e-5`, `dropout=0.05`（37.17M / 1.22%）, **`step 300`**（2,400 件） |
-| **統合（fuse）方式** | 6-bit 再量子化（差分消失）→ 診断で `s4` + `bf16` 混合精度を発見 | 混合精度 **`bf16`** fuse（13.18 GB / 12.30 GiB） | 混合精度 **`bf16`**（13.21 GB / 12.30 GiB）および **`8-bit g32`**（11.77 GB / **10.96 GiB**・中央値 **1.92 秒**） |
-| **未知 364 文 MinCER** | `15.16%`（s32 6-bit）→ `11.63%`（s4 bf16, 112 一致） | `11.75%`（125 一致） | **`10.48%`**（bf16, 137 一致） / **`10.76%`**（8b-g32, 134 一致） |
-| **全 628 文 MinCER** | 未計測 | `12.67% cap` / `12.80% uncap`（207 一致） | **`11.72%`**（bf16, 227 一致） / **`11.78%`**（8b-g32, 227 一致） |
+| 項目 | **PoC1**（初回試行） | **PoC2**（学習修正） | **PoC3**（Emacs 最高精度） | **PoC4**（`Sumibi-mac` PR #83 JSON ネイティブ） |
+|---|---|---|---|---|
+| **対象プロンプト** | Emacs 6-msg 平文 | Emacs 6-msg 平文 | Emacs 6-msg 平文 | **`Sumibi-mac` 2-msg JSON**（`.first` / `.alternatives`）＋ Emacs 両対応 |
+| **ねらい** | 初回適用と課題抽出 | 損失・`scale`・fuse 修正 | 数値・技術 Web・文脈強化＋高速化 | `Sumibi-mac` JSON 準拠・`.alternatives` 無限反復解消・短単語対応 |
+| **学習データ** | Dataset v1（8,240 件） | Dataset v1（同左） | Dataset v2（11,968 件・多ドメイン） | **Dataset v3**（11,992 件：`mac_first` 70% + `mac_alt` 16% + `emacs` 14%、短単語 30.2%、同音異義語 834 語群） |
+| **LoRA 構成** | `r=16`, `scale=32`, 既定損失 | `r=16`, `scale=2`, `strict_masked_loss`, `s120` | `r=32`, `scale=2`, `lr=8e-5`, `s300` | `r=32`, `scale_override=1.0`, `batch=2×accum=4`（`peak=13.97 GiB`）, `s300` |
+| **統合（fuse）** | 6-bit → `s4` `bf16` 発見 | 混合精度 `bf16`（12.30 GiB） | `bf16`（12.30 GiB） / **`8-bit g32`（10.96 GiB・1.92 秒）** | **`8-bit g32`（11.77 GB / 10.96 GiB・中央値 1.03 秒）** |
+| **未知 364 文 MinCER** | `15.16%` → `11.63%` | `11.75%`（125 一致） | **`10.48%`**（bf16, 137） / **`10.76%`**（8b-g32, 134） | **`13.18% cap`**（115 一致・JSON 99.2%・1.07 秒）\* |
+| **全 628 文 MinCER** | 未計測 | `12.67% cap`（207 一致） | **`11.72%`**（bf16, 227） / **`11.78%`**（8b-g32, 227） | **`15.16% cap`**（185 一致・JSON 99.5%・**1.03 秒**）\* |
+
+\* PoC4 は `Sumibi-mac` PR #83 の **2-message JSON `.first` プロンプト**（few-shot 0 例・JSON 出力制約）での実測値。PoC1〜PoC3 は Emacs `sumibi.el` 6-message 平文プロンプト（few-shot 2 例）での実測値。
 
 ---
 
@@ -165,7 +168,54 @@ PoC2（Dataset v1）で悪化・停滞していた数値表記・技術 Web・�
 
 ---
 
-## 5. 再実行コマンドとデータ
+## 5. `Sumibi-mac` PR #83 ネイティブ対応（PoC4：2-message JSON・`.alternatives` 無限反復解消）
+
+PoC3（`8-bit g32`）を macOS 版 IME [`Sumibi-mac`](https://github.com/kiyoka/Sumibi-mac) で実運用したところ、Emacs（6-message 平文）とは異なる **2 つの構造的不一致** が判明した（2026-12-29〜2026-12-30）：
+
+1. **入力方式の差**：`Sumibi-mac` は当初、訓令式を含む生ローマ字（例：`jituunnyou`）を直接 LLM へ送信していたため誤変換が多発した → ユーザー側で **`Sumibi-mac` PR #83**（送信前のローマ字→ひらがな事前変換＋プロンプト冒頭の「ひらがな・ローマ字と英語を〜」更新）を実装。
+2. **プロンプト形式の差（OOD 崩壊と `.alternatives` 無限反復）**：`Sumibi-mac` は 2-message JSON 形式（`.first`：`{"candidates":["候補1"]}`、`.alternatives`：同音異義語・タイプミス補正・ひらがな・カタカナ・英訳の最大 12 候補 JSON）を使う。
+   - Emacs 平文 100% で学習した **PoC3** は `Sumibi-mac` プロンプトで JSON 形式が完全に崩壊（JSON 適合率 0%・`.alternatives` は番号付き箇条書き化）。
+   - 一方、無学習 **`Base 6-bit 64E`** は `.first` は JSON 100%（`v2-validation24` 11.96%）だったが、**`.alternatives` で `"じつうんよう","じつうんよう",...` と無限反復ループに陥り 20〜30 秒でタイムアウト**した（JSON 1/3・重複なし 0/3）。
+
+### 5.1 Dataset v3（[build_ime_lora_data_mac.py](../build_ime_lora_data_mac.py)）と省メモリ学習
+
+- **ゼロリーク Dataset v3**：`Sumibi-mac` PR #83 の `PromptBuilder`（`Conversion.swift`）にバイト完全一致する **Train 11,992 件／Valid 560 件** を構築（`JWTD_v2` 全 628 文との 8 文字 shingle 重複 0 件・文書分離・JSON 100% 検証済み）。
+  - 形式比：`mac_first` **8,352（70%）** / `mac_alt` **1,896（16%）**（`Sumibi-mac` の `SudachiCandidates.tsv` からコーパス頻度フィルタした現代同音異義語 834 語群を含む） / `emacs` **1,744（14%）**。
+  - 入力比：ひらがな 63% / 訓令式ローマ字 15% / ヘボン式ローマ字 12% / カタカナ 7% / 保持・キュレーション 3%（`<user_dictionary>`・Markdown・英日翻訳・QWERTY タイプミス補正）。日常入力に合わせて **短単語・複合語（2〜6 文字）を 30.2%（3,626 件）** 配合。
+- **長プロンプト学習の省メモリ高速化**：`.alternatives` を含む長プロンプト（`--max-seq-length 608`）では `batch_size=4, grad_accum=2` でスワップが多発したが、**`--batch-size 2 --grad-accum 4`**（実効バッチサイズ 8 維持）へ切り替えたところ **`peak_mlx = 13.97 GiB`・`swapouts = 0`・200 steps 68.4 分** と約 10 倍高速に完走した。
+- **スケール選定と混合精度統合**：Step 100 で再開した影響で AdamW 状態リセットにより `scale=2.0` が過学習したため、`v2-validation24`（`Sumibi-mac` プロンプト）で最適スケールを選定し（Base `11.96%`・`.alternatives` ループ 2/3 → `s300 sc=2.0` `14.57%` → **`s300 sc=1.0` `9.88%`・`.alternatives` 3/3 正常**）、**`8-bit group_size=32`（`--scale-override 1.0`）** で統合した（重み **11.77 GB**／LM Studio ロード **10.96 GiB**）。
+
+### 5.2 実運用・`.alternatives`・保持機能検証（LM Studio 実機）
+
+- **`.first` 実用スモーク（10/10 JSON 準拠・短単語 0.42〜0.85 秒）**：`じつうんよう` → `実運用`（0.42 秒）、`へんかんせいどがわるい` → `変換精度が悪い`（0.82 秒）、Markdown（`#` / `##` / `[](URL)`）3/3・英日翻訳 2/2・`<user_dictionary>`（大文字小文字厳密保持）すべて合格。
+- **`.alternatives` 検証（6/6 JSON 準拠・無限反復 0 件・0.88〜1.18 秒）**：Base で 30 秒タイムアウトした `じつうんよう`・`はし`・`こうえん` 等が 1 秒前後で重複のない同音異義語＋ひらがな＋カタカナ＋英訳 JSON を返却。
+- **`v2-validation24`（LM Studio 8b-g32）**：MinCER **10.77%**（6/24 一致、JSON **24/24**、`gt1=0`、中央値 **1.15 秒**）。実機 `Sumibi-mac` での日常入力試験（長文・Markdown 見出し等）でも実用十分な変換品質を確認した。
+
+### 5.3 `JWTD_v2` 全 628 文・未知 364 文ベンチマーク（`Sumibi-mac` PR #83 `.first` JSON 形式）
+
+[run_sumibi_mac_local.py](../run_sumibi_mac_local.py) により `Sumibi-mac` PR #83 の 2-message JSON `.first` プロンプトそのまま（`temperature=0`, `max_tokens=256`, `ctx=2048`, `parallel=1`, 推論リクエスト中 `swapouts=0`）で全 628 文を計測した：
+
+| 対象セット | MinCER<br>(capped / uncapped) | 完全一致 | 厳格 JSON 準拠 | 平均 / 中央 / p95 | 最大 CER（>100% / 打ち切り） |
+|---|---:|---:|---:|---:|---:|
+| **全 628 文（`v2-all628`）** | **15.16%** / 19.65% | **185 / 628（29.46%）** | **625 / 628（99.52%）** | **1.18 / 1.03 / 2.12 秒** | 14.15（6 / 3） |
+| └ 打ち切り 3 件除く 625 文 | **14.75%** / 14.90% | 185 / 625（29.60%） | **625 / 625（100.0%）** | 1.13 / 1.03 / 2.04 秒 | 1.60（3 / 0） |
+| **未知 364 文（`v2-final`）** | **13.18%** / 20.67% | **115 / 364（31.59%）** | **361 / 364（99.18%）** | **1.25 / 1.07 / 2.12 秒** | 14.15（3 / 3） |
+| `v1` 200 文 / `v2-add` 428 文 | 18.66% / **13.52%** | 55 (27.5%) / **130 (30.4%)** | 200/200 / 425/428 | 中央 0.91 秒 / 1.06 秒 | 1.60 / 14.15 |
+| **現代日本語・非 Wiki 146 文** | **6.40% / 6.40%** | **73 / 146（50.00%）** | **146 / 146（100.0%）** | — | **0.58（0 / 0）** |
+
+- **高速化と完全一致**：プロンプトが短い 2-message 構造により、中央値応答は **`1.03 秒`（p95 `2.12 秒`）** と Emacs 形式の PoC3（`1.92 秒` / p95 `3.57 秒`）から **−46% 高速化**。few-shot 0 例かつ JSON 出力制約がありながら、完全一致は全 628 文 **185/628**（未知 364 文 **115/364**）で無学習 `Base 6-bit 64E`（167/628・102/364）および `Base 8-bit 64E`（176/628・109/364）を上回った（対 `Base 6-bit 64E` ペア比較 198 勝 189 敗 241 分・$p=0.684$）。
+- **日常・現代日本語の強さ**：非 Wiki 146 文では暴走 0 件・JSON 100%・MinCER **6.40%**（完全一致 50.0%）。特に口語チャット **`colloquial-chat`（5.97%）** と口語表現 **`colloquial-form`（4.87%）** では PoC3（6.45% / 5.20%）をも上回り、実運用フィードバック **`production-feedback`（7.70%・24/40 = 60% 一致）** でも高水準を維持した。
+- **PoC3（11.78%）との差の要因と次期 PoC5 への指針**：
+  1. `Sumibi-mac` プロンプトは few-shot 0 例・JSON 制約のため、左文脈参照例のある Emacs 6-msg プロンプトより `context-dependent`（6.97% → 9.55%）や長文 Wikipedia 断片（13.79% → 17.81% cap）が難しい。
+  2. 途中再開による `scale=1.0` 半減と、Dataset v3 の 30% を短単語・30% を `.alternatives`/Emacs へ配分した結果、長文＋左文脈・数値表記への実質学習量が PoC3 の約半分に留まった。
+  3. Wikipedia 長文／大桁数字の 3 件（`[328] エルゴステロール...`、`[406] 80500000...`、`[451] 11888888...`）で `temperature=0` 特有の反復打ち切り（`max_tokens=256`）が発生し uncapped を押し上げた。
+  - 次期 **PoC5** では、① 最初から `batch_size=2, grad_accum=4` で途中再開なしに通し学習（`scale=2.0` 維持）、② 左文脈付き長文と数値表記の比率強化、③ `Sumibi-mac` 側での適切な `max_tokens`／反復抑制設定により、**1.0 秒応答・JSON 100%・`.alternatives` ループ 0 件を維持したまま PoC3 水準（11〜12% 台）へ到達できる**見通しが得られた。
+
+---
+
+## 6. 再実行コマンドとデータ
+
+### Emacs 6-message 形式（PoC3）
 
 ```bash
 # 1. ゼロリーク学習データ v2 生成（Wikimedia jawiki + oasst1-21k-ja + dolly-15k-ja）
@@ -182,14 +232,14 @@ caffeinate -i python3 benchmark/train_gemma4_lora.py \
   --adapter-dir /path/to/lora_poc3 \
   --iters 300 --batch-size 4 --grad-accum 2 --lr 8e-5 --rank 32 --scale 2.0 --dropout 0.05
 
-# 3a. 推奨デフォルト：混合精度 8-bit (group_size=32) fuse（10.96 GiB・中央値 1.92 秒・全 628 文 11.78%）
+# 3a. 推奨デフォルト（Emacs）：混合精度 8-bit (group_size=32) fuse（10.96 GiB・中央値 1.92 秒・全 628 文 11.78%）
 python3 benchmark/fuse_gemma4_mixed.py \
   --model /path/to/sumibi-gemma4-6bit-64e \
   --adapter-path /path/to/lora_poc3 \
   --save-path /path/to/gemma4-6bit-64e-lora-poc3-s300-8bit-g32 \
   --fuse-bits 8 --group-size 32
 
-# 3b. 精度極限：混合精度 bf16 fuse（12.30 GiB・中央値 2.33 秒・全 628 文 11.72%）
+# 3b. 精度極限（Emacs）：混合精度 bf16 fuse（12.30 GiB・中央値 2.33 秒・全 628 文 11.72%）
 python3 benchmark/fuse_gemma4_mixed.py \
   --model /path/to/sumibi-gemma4-6bit-64e \
   --adapter-path /path/to/lora_poc3 \
@@ -197,6 +247,38 @@ python3 benchmark/fuse_gemma4_mixed.py \
   --fuse-bits 16
 ```
 
+### `Sumibi-mac` PR #83 2-message JSON 形式（PoC4）
+
+```bash
+# 1. ゼロリーク学習データ v3 生成（Sumibi-mac .first / .alternatives + Emacs 両対応）
+python3 benchmark/build_ime_lora_data_mac.py \
+  --parquet /path/to/wiki_ja.parquet \
+  --oasst /path/to/oasst1-21k-ja.jsonl \
+  --dolly /path/to/dolly-15k-ja.json \
+  --sudachi-tsv /path/to/Sumibi-mac/App/Resources/SudachiCandidates.tsv \
+  --out-dir /path/to/lora_data_v3
+
+# 2. 省メモリ学習（batch=2 × grad_accum=4, max_seq_length=608, peak ~14 GiB, swapouts=0）
+caffeinate -i python3 benchmark/train_gemma4_lora.py \
+  --model /path/to/sumibi-gemma4-6bit-64e \
+  --data-dir /path/to/lora_data_v3 \
+  --adapter-dir /path/to/lora_poc4 \
+  --iters 300 --batch-size 2 --grad-accum 4 --max-seq-length 608 \
+  --lr 6.5e-5 --rank 32 --scale 2.0 --dropout 0.05
+
+# 3. 混合精度 8-bit g32 fuse（11.77 GB / 10.96 GiB）
+python3 benchmark/fuse_gemma4_mixed.py \
+  --model /path/to/sumibi-gemma4-6bit-64e \
+  --adapter-path /path/to/lora_poc4 \
+  --save-path /path/to/gemma4-6bit-64e-lora-poc4-mac-8bit-g32 \
+  --fuse-bits 8 --group-size 32 --scale-override 1.0
+
+# 4. Sumibi-mac PR #83 JSON 形式での JWTD_v2 全 628 文ベンチマーク
+caffeinate -i python3 benchmark/run_sumibi_mac_local.py \
+  benchmark/issue225/all628-6bit-64e-lora-poc4-mac-8bit-g32 \
+  --model gemma4-64e-lora-poc4-mac-g32 --dataset v2-all628 --mode hiragana_input --temperature 0 --max-tokens 256
+```
+
 - 未知 364 文ログ（`64E`）：[PoC1 s32](final364-6bit-64e-lora-poc1/summary.json) · [PoC1 s4 6-bit](final364-6bit-64e-lora-poc1-s4/summary.json) · [PoC1 s4 bf16](final364-6bit-64e-lora-poc1-s4-bf16/summary.json) · [PoC2 s120 bf16](final364-6bit-64e-lora-poc2-s120-bf16/summary.json)
 - 未知 364 文ログ（`48E` / `32E`）：[48E + LoRA bf16](final364-6bit-48e-lora-s120-sc1-bf16/summary.json) · [32E Base](final364-6bit-32e/summary.json) · [32E + LoRA bf16](final364-6bit-32e-lora-s150-bf16/summary.json)
-- `JWTD_v2` 全 628 文ログ：[64E + LoRA PoC3 8-bit g32 全 628 文](all628-6bit-64e-lora-poc3-s300-8bit-g32/summary.json) · [64E + LoRA PoC3 bf16 全 628 文](all628-6bit-64e-lora-poc3-s300-bf16/summary.json) · [64E + LoRA PoC2 bf16 全 628 文](all628-6bit-64e-lora-poc2-s120-bf16/summary.json) · [48E + LoRA bf16 全 628 文](all628-6bit-48e-lora-s120-sc1-bf16/summary.json)
+- `JWTD_v2` 全 628 文ログ：[64E + LoRA PoC4 Mac JSON 8-bit g32 全 628 文](all628-6bit-64e-lora-poc4-mac-8bit-g32/summary.json) · [64E + LoRA PoC3 8-bit g32 全 628 文](all628-6bit-64e-lora-poc3-s300-8bit-g32/summary.json) · [64E + LoRA PoC3 bf16 全 628 文](all628-6bit-64e-lora-poc3-s300-bf16/summary.json) · [64E + LoRA PoC2 bf16 全 628 文](all628-6bit-64e-lora-poc2-s120-bf16/summary.json) · [48E + LoRA bf16 全 628 文](all628-6bit-48e-lora-s120-sc1-bf16/summary.json)

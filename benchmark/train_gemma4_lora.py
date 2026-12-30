@@ -50,7 +50,9 @@ class SumibiNoThinkDataset:
         with jsonl_path.open("r", encoding="utf-8") as f:
             for line in f:
                 rec = json.loads(line)
-                msgs = conversion_messages(rec["surrounding_text"], rec["henkan_text"])
+                msgs = rec.get("messages") or conversion_messages(
+                    rec["surrounding_text"], rec["henkan_text"]
+                )
                 prompt = tokenizer.apply_chat_template(
                     msgs,
                     tokenize=False,
@@ -88,6 +90,13 @@ def main():
     parser.add_argument("--steps-per-report", type=int, default=10)
     parser.add_argument("--steps-per-eval", type=int, default=30)
     parser.add_argument("--steps-per-save", type=int, default=30)
+    parser.add_argument("--max-seq-length", type=int, default=544)
+    parser.add_argument(
+        "--resume-adapter-file",
+        type=Path,
+        default=None,
+        help="Optional existing adapters.safetensors checkpoint to resume LoRA weights from",
+    )
     args = parser.parse_args()
 
     args.adapter_dir.mkdir(parents=True, exist_ok=True)
@@ -126,6 +135,10 @@ def main():
     num_layers = len(model.layers)
     linear_to_lora_layers(model, num_layers, lora_params)
 
+    if args.resume_adapter_file is not None:
+        print(f"Resuming LoRA weights from: {args.resume_adapter_file}", flush=True)
+        model.load_weights(str(args.resume_adapter_file), strict=False)
+
     n_trainable = sum(v.size for _, v in tree_flatten(model.trainable_parameters()))
     n_total = sum(v.size for _, v in tree_flatten(model.parameters()))
     print(
@@ -149,7 +162,7 @@ def main():
     max_len = max(len(x[0]) for x in train_set.items)
     print(f"Train={len(train_set)}, Valid={len(val_set)}, max_seq_len={max_len}", flush=True)
 
-    warmup_steps = min(40, max(5, args.iters // 10))
+    warmup_steps = min(10 if args.resume_adapter_file else 40, max(5, args.iters // 10))
     warmup = optim.linear_schedule(1e-6, args.lr, warmup_steps)
     cosine = optim.cosine_decay(args.lr, max(1, args.iters - warmup_steps), args.lr * 0.1)
     lr_schedule = optim.join_schedules([warmup, cosine], [warmup_steps])
@@ -162,7 +175,7 @@ def main():
         steps_per_report=args.steps_per_report,
         steps_per_eval=args.steps_per_eval,
         steps_per_save=args.steps_per_save,
-        max_seq_length=min(544, max_len + 16),
+        max_seq_length=min(args.max_seq_length, max_len + 16),
         adapter_file=str(args.adapter_dir / "adapters.safetensors"),
         grad_checkpoint=True,
         grad_accumulation_steps=args.grad_accum,
